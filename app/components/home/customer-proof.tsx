@@ -22,10 +22,10 @@ export function CustomerProof() {
           {REVIEW_QUOTES.map((quote) => (
             <figure key={quote.id} className="border-t border-border-strong py-5">
               <blockquote className="text-lead font-medium leading-normal tracking-tight">
-                “<Placeholder hint="trích lời khách thật">{quote.text}</Placeholder>”
+                “{quote.text}”
               </blockquote>
               <figcaption className="mt-3 text-caption text-muted-foreground">
-                <Placeholder>{quote.who}</Placeholder> · {quote.detail}
+                {quote.who} · {quote.detail}
               </figcaption>
             </figure>
           ))}

@@ -36,19 +36,19 @@ export const CONTACT = {
   maps: "https://maps.app.goo.gl/nerdwNtA6Q3Qv45j7",
 };
 
-/** Lời khách — đang là chỗ trống, chờ trích từ Google Maps / Facebook */
+/** Lời khách — Dun cung cấp 29/11/2026 */
 export const REVIEW_QUOTES = [
   {
     id: "q1",
-    text: "Lời nhận xét thật của khách, lấy từ Google Maps hoặc Facebook.",
-    who: "Tên khách",
-    detail: "iPhone 16 Pro Max Lock",
+    text: "Cửa hàng nhìn trẻ trung mát mẻ, nhân viên nhiệt tình, giá máy hợp lý lắm luôn cả nhà ạ.",
+    who: "Khách mua tại cửa hàng",
+    detail: "TP.HCM",
   },
   {
     id: "q2",
-    text: "Câu nhận xét thứ hai, ưu tiên khách ở tỉnh mua qua ship.",
-    who: "Tên khách",
-    detail: "Đà Nẵng",
+    text: "Ở Bến Tre mua gửi nhà xe xuống nhận trong ngày, shop nhanh gọn hỗ trợ khách online nhiệt tình.",
+    who: "Khách mua online",
+    detail: "Bến Tre",
   },
 ];
 
