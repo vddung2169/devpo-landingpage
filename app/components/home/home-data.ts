@@ -47,7 +47,7 @@ export const REVIEW_QUOTES = [
   {
     id: "q2",
     text: "Ở Bến Tre mua gửi nhà xe xuống nhận trong ngày, shop nhanh gọn hỗ trợ khách online nhiệt tình.",
-    who: "Khách mua online",
+    who: "Anh Phạm Vũ",
     detail: "Bến Tre",
   },
 ];
