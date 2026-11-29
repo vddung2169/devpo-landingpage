@@ -14,9 +14,6 @@ export function CustomerProof() {
         <div className="mb-block flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 id="khach-title" className="text-h2 text-foreground">Khách nhận máy tại cửa hàng</h2>
-            <p className="mt-2 text-muted-foreground">
-              Ảnh thật khách chụp khi nhận máy. <Placeholder hint="số khách đã mua, có nguồn kiểm chứng">[2.800+ khách?]</Placeholder>
-            </p>
           </div>
           <ArrowLink href={CONTACT.tiktok} external>Xem thêm trên TikTok</ArrowLink>
         </div>

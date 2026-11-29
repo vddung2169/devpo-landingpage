@@ -54,6 +54,20 @@ export const REVIEW_QUOTES = [
 
 /** Toàn bộ ảnh khách trong public/feedback (giống dải ảnh trang chủ cũ) */
 export const FEEDBACK_PHOTOS = [
+  "IMG_7046",
+  "IMG_7039",
+  "IMG_7012",
+  "IMG_6943",
+  "IMG_6941",
+  "IMG_6702",
+  "IMG_6700",
+  "IMG_6699",
+  "IMG_6698",
+  "IMG_6107",
+  "IMG_6089",
+  "IMG_5839",
+  "IMG_5838",
+  "IMG_5711",
   "IMG_3592",
   "IMG_3593",
   "IMG_3594",
