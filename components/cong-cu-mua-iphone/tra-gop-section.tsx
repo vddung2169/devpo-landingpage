@@ -77,7 +77,7 @@ export function TraGopSection() {
                 setMethod(m.tab);
                 document.getElementById("tra-gop-chi-tiet")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={`flex cursor-pointer flex-col rounded-xl border p-4 text-left transition hover:border-foreground/40 ${
+              className={`flex min-w-0 cursor-pointer flex-col whitespace-normal rounded-xl border p-4 text-left transition hover:border-foreground/40 ${
                 on ? "border-foreground/60 bg-secondary/60" : "border-border bg-surface"
               }`}
             >
@@ -85,11 +85,11 @@ export function TraGopSection() {
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-foreground text-xs font-bold text-background">
                   {i + 1}
                 </span>
-                <span className="font-semibold text-foreground">{m.title}</span>
+                <span className="min-w-0 whitespace-normal font-semibold text-foreground">{m.title}</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {m.tags.map((t) => (
-                  <Badge key={t} variant="secondary" className="font-normal">
+                  <Badge key={t} variant="secondary" className="border-border bg-background font-normal">
                     {t}
                   </Badge>
                 ))}

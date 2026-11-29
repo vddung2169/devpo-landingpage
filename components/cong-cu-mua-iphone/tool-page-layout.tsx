@@ -54,7 +54,8 @@ export function ToolPageLayout({
       </section>
 
       {/* Thân công cụ */}
-      <div className="py-4">
+      {/* Dưới 1440px không có banner hai bên → chừa lề để nội dung không dính mép màn hình */}
+      <div className="px-4 py-4 sm:px-6 min-[1440px]:px-0">
         {sideBanners ? (
           <WithSideBanners currentPath={sideBanners}>
             <Reveal>{children}</Reveal>
