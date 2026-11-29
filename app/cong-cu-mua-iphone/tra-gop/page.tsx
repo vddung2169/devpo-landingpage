@@ -4,9 +4,9 @@ import { ToolPageLayout } from "@/components/cong-cu-mua-iphone/tool-page-layout
 import { TraGopSection } from "@/components/cong-cu-mua-iphone/tra-gop-section";
 
 export const metadata: Metadata = {
-  title: "Công cụ tính trả góp iPhone — HD Saison, iCloud & thẻ tín dụng",
+  title: "Trả góp iPhone tại Dev Pồ — thẻ tín dụng, HD Saison, Mirae, TPBank, iCloud, SPayLater",
   description:
-    "Ước tính tiền lãi và tổng tiền phải trả khi mua iPhone trả góp qua HD Saison / Mirae Asset, iCloud hoặc thẻ tín dụng ngân hàng. Công cụ tham khảo tại Dev Pồ.",
+    "5 hình thức trả góp tại Dev Pồ: quẹt thẻ tín dụng (Apple Pay, online), HD Saison / Mirae, làm thẻ TPBank, iCloud/MDM cho khách nợ xấu và ví trả sau Shopee SPayLater. Tính nhanh tiền lãi, góp mỗi tháng.",
   alternates: { canonical: "/cong-cu-mua-iphone/tra-gop" },
 };
 
@@ -17,7 +17,7 @@ export default function TraGopPage() {
       eyebrow="Trả góp"
       icon={Calculator}
       title="Ước tính trả góp khi mua iPhone"
-      description="Chọn hình thức, nhập số tiền cần trả góp và kỳ hạn để xem ngay tiền lãi ước tính và tổng tiền phải trả."
+      description="Xem 5 hình thức thanh toán Dev Pồ hỗ trợ, rồi nhập số tiền và kỳ hạn để biết ngay tiền lãi và tổng tiền phải trả."
     >
       <TraGopSection />
     </ToolPageLayout>

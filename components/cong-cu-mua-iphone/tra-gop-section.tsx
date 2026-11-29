@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Info, MessageCircle, Percent, Wallet } from "lucide-react";
+import { Check, Info, MessageCircle, Percent, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,6 +33,7 @@ import {
   HD_MIRAE_MIN_DOWN_PAYMENT,
   hdSaisonMiraeTerms,
   ICLOUD_MIN_DOWN_PAYMENT,
+  PAYMENT_METHODS,
   icloudTerms,
   TRA_GOP_DISCLAIMER,
   type TraGopMethod,
@@ -63,17 +64,63 @@ export function TraGopSection() {
         <span>{TRA_GOP_DISCLAIMER}</span>
       </div>
 
-      <div className="mt-6">
+      {/* Tổng quan mọi hình thức: bấm để mở tab chi tiết */}
+      <h2 className="mt-6 text-lg font-semibold text-foreground">5 hình thức thanh toán tại Dev Pồ</h2>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {PAYMENT_METHODS.map((m, i) => {
+          const on = m.tab === method;
+          return (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => {
+                setMethod(m.tab);
+                document.getElementById("tra-gop-chi-tiet")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className={`flex cursor-pointer flex-col rounded-xl border p-4 text-left transition hover:border-foreground/40 ${
+                on ? "border-foreground/60 bg-secondary/60" : "border-border bg-surface"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-foreground text-xs font-bold text-background">
+                  {i + 1}
+                </span>
+                <span className="font-semibold text-foreground">{m.title}</span>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {m.tags.map((t) => (
+                  <Badge key={t} variant="secondary" className="font-normal">
+                    {t}
+                  </Badge>
+                ))}
+              </div>
+              <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+                {m.points.map((p) => (
+                  <li key={p} className="flex gap-1.5">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground/60" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </button>
+          );
+        })}
+      </div>
+
+      <div id="tra-gop-chi-tiet" className="mt-8 scroll-mt-24">
         <Tabs value={method} onValueChange={(v) => setMethod(v as TraGopMethod)}>
-          <TabsList className="grid h-auto w-full grid-cols-1 gap-1 sm:grid-cols-3">
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
             <TabsTrigger value="hd-mirae" className="cursor-pointer py-2">
               HD Saison / Mirae Asset
             </TabsTrigger>
             <TabsTrigger value="icloud" className="cursor-pointer py-2">
-              Qua iCloud
+              Qua iCloud / MDM
             </TabsTrigger>
             <TabsTrigger value="the-tin-dung" className="cursor-pointer py-2">
-              Thẻ tín dụng
+              Thẻ tín dụng / TPBank
+            </TabsTrigger>
+            <TabsTrigger value="spaylater" className="cursor-pointer py-2">
+              Shopee SPayLater
             </TabsTrigger>
           </TabsList>
 
@@ -116,7 +163,7 @@ export function TraGopSection() {
                 }))}
               />
               <ResultPanel
-                note={`Lãi 8%/tháng trên nợ gốc × ${icloudMonths} tháng. Cần trả trước tối thiểu ${ICLOUD_MIN_DOWN_PAYMENT * 100}% giá trị máy.`}
+                note={`Lãi 8%/tháng trên nợ gốc × ${icloudMonths} tháng. Cần trả trước tối thiểu ${ICLOUD_MIN_DOWN_PAYMENT * 100}% giá trị máy. Hỗ trợ khách nợ xấu, nợ chú ý.`}
                 result={calcICloud(loanAmount, Number(icloudMonths))}
               />
             </CalculatorCard>
@@ -125,6 +172,21 @@ export function TraGopSection() {
           {/* --- Hình thức 3: bảng tham khảo tĩnh --- */}
           <TabsContent value="the-tin-dung" className="mt-6">
             <CreditCardTable />
+          </TabsContent>
+
+          {/* --- Ví trả sau Shopee SPayLater: chỉ thông tin --- */}
+          <TabsContent value="spaylater" className="mt-6">
+            <div className="rounded-media bg-surface p-5 shadow-sm sm:p-6">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <Badge variant="secondary">Ví trả sau</Badge>
+                <span className="text-sm text-muted-foreground">Thanh toán bằng Shopee SPayLater</span>
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-foreground/60" />Dev Pồ nhận thanh toán bằng ví trả sau SPayLater của Shopee.</li>
+                <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-foreground/60" />Hạn mức, kỳ hạn trả và phí do Shopee duyệt theo tài khoản của bạn, xem trong ứng dụng Shopee mục SPayLater.</li>
+                <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-foreground/60" />Nhắn Zalo cho Dev Pồ để được hướng dẫn thanh toán khi chốt máy.</li>
+              </ul>
+            </div>
           </TabsContent>
         </Tabs>
       </div>
@@ -307,6 +369,16 @@ function CreditCardTable() {
         <span className="text-sm text-muted-foreground">
           Trả góp 0% qua thẻ tín dụng — chọn theo ngân hàng phát hành thẻ của bạn.
         </span>
+      </div>
+      <div className="mb-4 grid gap-2 text-sm sm:grid-cols-2">
+        <div className="rounded-lg bg-secondary/60 p-3">
+          <span className="font-semibold text-foreground">Quẹt thẻ tại shop, online hoặc Apple Pay.</span>{" "}
+          <span className="text-muted-foreground">Có hỗ trợ chuyển đổi trả góp theo thẻ.</span>
+        </div>
+        <div className="rounded-lg bg-secondary/60 p-3">
+          <span className="font-semibold text-foreground">Chưa có thẻ?</span>{" "}
+          <span className="text-muted-foreground">Dev Pồ hỗ trợ làm thẻ tín dụng TPBank để trả góp (khách từ đủ 21 tuổi).</span>
+        </div>
       </div>
 
       {/* Bảng cho màn hình lớn */}

@@ -4,8 +4,66 @@
 // LƯU Ý: Toàn bộ con số ở đây chỉ mang tính THAM KHẢO. Số tiền thực tế tùy chính
 // sách từng đối tác/ngân hàng tại thời điểm mua.
 
-/** 3 hình thức trả góp được hỗ trợ trong công cụ. */
-export type TraGopMethod = "hd-mirae" | "icloud" | "the-tin-dung";
+/** Các tab trong công cụ trả góp. */
+export type TraGopMethod = "hd-mirae" | "icloud" | "the-tin-dung" | "spaylater";
+
+/** Toàn bộ hình thức thanh toán / trả góp Dev Pồ đang hỗ trợ (Dun cập nhật 29/11/2026). */
+export interface PaymentMethodInfo {
+  id: string;
+  /** Tab tương ứng trong công cụ (bấm thẻ để mở) */
+  tab: TraGopMethod;
+  title: string;
+  /** Nhãn ngắn: điều kiện, độ tuổi... */
+  tags: string[];
+  points: string[];
+}
+
+export const PAYMENT_METHODS: PaymentMethodInfo[] = [
+  {
+    id: "quet-the",
+    tab: "the-tin-dung",
+    title: "Quẹt thẻ tín dụng",
+    tags: ["Chuyển đổi trả góp", "Quẹt online", "Apple Pay"],
+    points: [
+      "Quẹt thẻ tại cửa hàng hoặc thanh toán online, có nhận Apple Pay.",
+      "Hỗ trợ chuyển đổi trả góp qua thẻ, kỳ hạn phổ biến 3/6/9/12 tháng.",
+    ],
+  },
+  {
+    id: "hd-mirae",
+    tab: "hd-mirae",
+    title: "Công ty tài chính HD Saison, Mirae",
+    tags: ["Từ đủ 18 tuổi", "Trả trước từ 20%"],
+    points: ["Lên hồ sơ ngay tại cửa hàng.", "Kỳ hạn 6/9/12/15/18 tháng, góp đều hàng tháng."],
+  },
+  {
+    id: "tpbank",
+    tab: "the-tin-dung",
+    title: "Làm thẻ tín dụng TPBank",
+    tags: ["Từ đủ 21 tuổi", "0% lãi + phí thấp"],
+    points: [
+      "Chưa có thẻ tín dụng? Dev Pồ hỗ trợ mở thẻ TPBank rồi trả góp qua thẻ.",
+      "Chuyển đổi 0% lãi, phí cố định thấp, kỳ hạn 3/6/9/12 tháng.",
+    ],
+  },
+  {
+    id: "icloud",
+    tab: "icloud",
+    title: "Trả góp qua iCloud / MDM",
+    tags: ["Nhận nợ xấu, nợ chú ý", "Trả trước từ 50%"],
+    points: ["Không xét lịch sử tín dụng ngân hàng.", "Lãi 8%/tháng trên nợ gốc, kỳ hạn 1–6 tháng."],
+  },
+  {
+    id: "spaylater",
+    tab: "spaylater",
+    title: "Ví trả sau Shopee SPayLater",
+    tags: ["Dùng hạn mức Shopee"],
+    points: [
+      "Thanh toán bằng ví trả sau SPayLater trên Shopee.",
+      "Hạn mức, kỳ hạn và phí theo tài khoản Shopee của bạn.",
+    ],
+  },
+];
 
 /* -------------------------------------------------------------------------- */
 /* 1. HD Saison / Mirae Asset                                                  */
