@@ -41,8 +41,8 @@ export const REVIEW_QUOTES = [
   {
     id: "q1",
     text: "Cửa hàng nhìn trẻ trung mát mẻ, nhân viên nhiệt tình, giá máy hợp lý lắm luôn cả nhà ạ.",
-    who: "Khách mua tại cửa hàng",
-    detail: "TP.HCM",
+    who: "Thúy Ngân",
+    detail: "iPhone 16 Pro Max Lock",
   },
   {
     id: "q2",
