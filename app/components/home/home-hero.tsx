@@ -50,8 +50,6 @@ export function HomeHero() {
             className="mt-5 text-[clamp(2.25rem,1.5rem+3vw,4.25rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-balance text-foreground"
           >
             iPhone Lock, Quốc tế và iPad.
-            <br />
-            <span className="text-muted-foreground">Máy zin, giá rõ ràng.</span>
           </h1>
           <p className="text-lead mt-6 max-w-xl text-pretty text-muted-foreground">
             Dev Pồ bán song song ba dòng máy: iPhone Lock giá mềm, iPhone Quốc

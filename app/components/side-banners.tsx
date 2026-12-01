@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, Calculator, MessageCircle, Scale, ShieldCheck, Si
 import { featuredRank, priceToNumber, products, ZALO_LINK, type Product, type ProductCategory } from "@/data/products";
 import { cn, formatVND } from "@/lib/utils";
 import { PromoPopup, type PromoProduct } from "./promo-popup";
+import { SaleGroupsRailButton, SaleGroupsRailCard } from "./sale-groups";
 
 /**
  * Banner dọc hai bên cho các trang nội dung hẹp (fix lỗi, công cụ...).
@@ -91,7 +92,7 @@ export function ProductRail() {
           className={cn(
             "group flex items-center gap-3 rounded-media bg-surface p-2.5 transition-colors hover:bg-secondary",
             // Màn thấp: bớt thẻ cuối để banner không dài quá chiều cao màn hình
-            i === compact.length - 1 && i > 0 && "[@media(max-height:860px)]:hidden",
+            i === compact.length - 1 && i > 0 && "[@media(max-height:960px)]:hidden",
           )}
         >
           <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-background">
@@ -103,6 +104,8 @@ export function ProductRail() {
           </span>
         </Link>
       ))}
+
+      <SaleGroupsRailButton />
 
       <div className="grid grid-cols-2 gap-2 text-center text-[0.8125rem] font-semibold">
         <Link href="/featured-products" className="rounded-full border border-border py-2 transition-colors hover:border-foreground/40">
@@ -153,6 +156,8 @@ export function ExploreRail({ currentPath }: { currentPath?: string }) {
 
   return (
     <aside aria-label="Khám phá thêm" className="flex flex-col gap-3">
+      <SaleGroupsRailCard />
+
       <nav className="rounded-media bg-surface p-2">
         <p className="px-2.5 pb-1 pt-2 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground">
           Khám phá thêm
@@ -178,7 +183,7 @@ export function ExploreRail({ currentPath }: { currentPath?: string }) {
         target="_blank"
         rel="noopener noreferrer"
         // Màn hình thấp: ẩn thẻ này để không đè lên nút chat nổi góc phải (vốn đã có Zalo)
-        className="group block rounded-media border border-border p-4 transition-colors hover:border-foreground/40 [@media(max-height:820px)]:hidden"
+        className="group block rounded-media border border-border p-4 transition-colors hover:border-foreground/40 [@media(max-height:960px)]:hidden"
       >
         <MessageCircle className="size-5 text-foreground" />
         <p className="mt-2 text-sm font-semibold leading-snug text-foreground">{pitch.title}</p>

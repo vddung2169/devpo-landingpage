@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { SALE_GROUPS, SHOP_LINKS_PAGE } from "@/data/sale-groups";
 import { CONTACT } from "./home-data";
 
 const FOOTER_GROUPS = [
   { title: "Mua máy", links: [["iPhone Lock", "/featured-products"], ["iPad", "/ipad"], ["Đặt cọc iPhone 18 Pro", "/dat-coc-18pro"], ["Tính trả góp", "/cong-cu-mua-iphone/tra-gop"]] },
   { title: "Hỗ trợ", links: [["Fix lỗi iPhone Lock", "/fix-loi"], ["Mã IMSI nhà mạng", "/imsi-codes"], ["Bypass MDM", "/cong-cu-mua-iphone/bypass-mdm"]] },
+  { title: "Nhóm deal hot", links: [...SALE_GROUPS.map((g) => [g.name, g.href]), ["Toàn bộ thông tin shop", SHOP_LINKS_PAGE]] },
   { title: "Theo dõi", links: [["TikTok", CONTACT.tiktok], ["YouTube", CONTACT.youtube], ["Facebook", CONTACT.facebook]] },
 ];
 
@@ -28,7 +30,7 @@ export function Closing() {
       </section>
 
       <footer className="border-t border-primary-foreground/15 pb-28 pt-12 text-[0.875rem] lg:pb-12">
-        <div className="container-page grid grid-cols-2 gap-8 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+        <div className="container-page grid grid-cols-2 gap-8 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
           <div className="col-span-2 lg:col-span-1">
             <Image src="/devpo_logo_white.png" alt="Dev Pồ" width={137} height={56} className="mb-3 h-7 w-auto dark:invert" />
             <p className="max-w-xs opacity-70">Cửa hàng iPhone Lock, iPhone Quốc tế và iPad cũ tại TP.HCM.</p>

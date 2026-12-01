@@ -10,6 +10,7 @@ import { HomeHero } from "./components/home/home-hero";
 import { LockCompare } from "./components/home/lock-compare";
 import { ProductShowcase } from "./components/home/product-showcase";
 import { PromiseBand } from "./components/home/promise-band";
+import { SaleGroupsBand } from "./components/sale-groups";
 import { ToolLinks } from "./components/home/tool-links";
 import { VideoPicks } from "./components/home/video-picks";
 
@@ -33,6 +34,7 @@ export default function Home() {
       <PromiseBand />
       <CategoryBand />
       <ProductShowcase />
+      <SaleGroupsBand />
       <LockCompare />
       <BuySteps />
       <ToolLinks />

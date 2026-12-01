@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
 
+import { SaleGroupsPopupStrip } from "./sale-groups";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 export interface PromoProduct {
@@ -157,6 +158,8 @@ export function PromoPopup({ products }: { products: PromoProduct[] }) {
               iPad
             </Link>
           </div>
+
+          <SaleGroupsPopupStrip onNavigate={() => handleOpenChange(false)} />
         </div>
       </DialogContent>
     </Dialog>

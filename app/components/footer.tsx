@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Instagram, MapPin, Phone, Youtube } from "lucide-react";
+import { Facebook, Flame, Instagram, MapPin, Phone, Youtube } from "lucide-react";
+
+import { SaleGroupsFooterList } from "./sale-groups";
 
 /** Icon TikTok và Threads không có trong lucide-react nên vẽ bằng SVG. */
 function TikTokIcon(props: React.ComponentProps<"svg">) {
@@ -135,6 +137,17 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
+
+            <div className="rounded-media border border-[#ff5a1f]/40 bg-[#ff5a1f]/5 p-4">
+              <h3 className="flex items-center gap-1.5 text-body font-semibold text-foreground">
+                <Flame className="size-4 text-[#ff5a1f]" aria-hidden="true" />
+                Vào nhóm nhận deal hot
+              </h3>
+              <SaleGroupsFooterList
+                className="mt-2"
+                itemClassName="text-body text-muted-foreground hover:text-foreground"
+              />
+            </div>
           </div>
 
           {/* --- Hai cột liên kết --- */}
@@ -164,16 +177,16 @@ export function SiteFooter() {
                 />
                 <span className="flex flex-col">
                   <a
-                    href="tel:0399208037"
-                    className="inline-flex min-h-9 items-center transition-colors hover:text-foreground"
-                  >
-                    0399 208 037
-                  </a>
-                  <a
                     href="tel:0909097177"
                     className="inline-flex min-h-9 items-center transition-colors hover:text-foreground"
                   >
                     09 09 09 7177
+                  </a>
+                  <a
+                    href="tel:0399208037"
+                    className="inline-flex min-h-9 items-center transition-colors hover:text-foreground"
+                  >
+                    0399 208 037
                   </a>
                 </span>
               </li>

@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  ArrowUpRight,
   Calculator,
   ChevronDown,
+  Flame,
   Menu,
   Phone,
   ShieldCheck,
@@ -34,6 +36,7 @@ import {
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "./theme-toggle";
 import { GlobalSearch } from "./global-search";
+import { SALE_GROUPS, SALE_PITCH, SHOP_LINKS_PAGE } from "@/data/sale-groups";
 
 /** Số chính của cửa hàng — hiện ở nút gọi trên header mọi trang. */
 const SHOP_PHONE = { label: "090909 7177", tel: "tel:0909097177" };
@@ -230,6 +233,40 @@ export function Header() {
           <GlobalSearch />
           <ThemeToggle />
 
+          {/* Nhóm săn deal — nút cam nổi bật, mở danh sách nhóm Zalo / kênh báo giá */}
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger
+              aria-label="Vào nhóm nhận deal hot"
+              className="inline-flex size-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#ff5a1f] text-caption font-semibold text-white outline-none transition-colors hover:bg-[#e64a12] focus-visible:ring-2 focus-visible:ring-[#ff5a1f]/50 sm:size-auto sm:min-h-10 sm:px-3.5"
+            >
+              <Flame className="size-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Nhóm deal hot</span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={8} className="w-[min(20rem,calc(100vw-1.5rem))] rounded-xl p-2 shadow-e3">
+              <div className="px-2.5 pb-2 pt-1.5">
+                <p className="text-body font-semibold text-foreground">{SALE_PITCH.title}</p>
+                <p className="text-caption text-muted-foreground">{SALE_PITCH.body}</p>
+              </div>
+              {SALE_GROUPS.map((g) => (
+                <DropdownMenuItem key={g.key} asChild className="cursor-pointer rounded-lg p-2.5">
+                  <a href={g.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                    <Image src={g.icon} alt="" width={36} height={36} className="size-9 shrink-0 rounded-full object-cover" />
+                    <span className="flex flex-1 flex-col">
+                      <span className="text-body font-medium text-foreground">{g.name}</span>
+                      <span className="text-caption text-muted-foreground">{g.note}</span>
+                    </span>
+                    <span className="rounded-full bg-foreground px-2.5 py-1 text-caption font-semibold text-background">Vào</span>
+                  </a>
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuItem asChild className="cursor-pointer justify-center rounded-lg p-2.5 text-caption text-muted-foreground">
+                <a href={SHOP_LINKS_PAGE} target="_blank" rel="noopener noreferrer">
+                  Toàn bộ thông tin shop <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           {/* Nút gọi số chính — icon trên mobile, hiện số từ xl */}
           <a
             href={SHOP_PHONE.tel}
@@ -304,6 +341,38 @@ export function Header() {
                     </Link>
                   </SheetClose>
                 ))}
+
+                {/* Nhóm săn deal — khối cam trong menu mobile */}
+                <div className="mx-1 mt-4 rounded-xl bg-[#ff5a1f]/10 p-3">
+                  <p className="flex items-center gap-1.5 text-body font-semibold text-foreground">
+                    <Flame className="size-4 text-[#ff5a1f]" aria-hidden="true" />
+                    {SALE_PITCH.title}
+                  </p>
+                  <p className="mt-0.5 text-caption text-muted-foreground">Giá xả, máy mới về báo trong nhóm trước.</p>
+                  <div className="mt-2 flex flex-col gap-1">
+                    {SALE_GROUPS.map((g) => (
+                      <a
+                        key={g.key}
+                        href={g.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2.5 rounded-lg bg-background px-2.5 py-2 transition-colors hover:bg-surface"
+                      >
+                        <Image src={g.icon} alt="" width={28} height={28} className="size-7 shrink-0 rounded-full object-cover" />
+                        <span className="flex-1 text-body font-medium text-foreground">{g.name}</span>
+                        <span className="text-caption font-semibold text-[#ff5a1f]">Vào</span>
+                      </a>
+                    ))}
+                    <a
+                      href={SHOP_LINKS_PAGE}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1 px-2.5 pt-1.5 text-caption text-muted-foreground hover:text-foreground"
+                    >
+                      Toàn bộ thông tin shop <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
 
                 <p className="px-3 pb-2 pt-5 text-caption font-semibold text-muted-foreground">
                   Trước khi mua

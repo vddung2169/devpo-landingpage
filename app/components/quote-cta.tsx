@@ -14,26 +14,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-// Link 2 kênh chat. Thay bằng link nhóm tương ứng nếu cần.
-const MESSENGER_LINK = "https://www.messenger.com/channel/61576332353912";
-// ZALO_LINK lấy từ data/products (đang là link Zalo liên hệ). Nếu bạn có link
-// NHÓM Zalo riêng thì đổi hằng số dưới đây.
-const ZALO_GROUP_LINK = "https://zalo.me/g/5unozsp2e9ij0s5b37pe";
+import { SALE_GROUPS } from "@/data/sale-groups";
 
-const CHANNELS = [
-  {
-    href: MESSENGER_LINK,
-    image: "/mess.jpg",
-    title: "Nhắn qua Messenger",
-    desc: "Vào nhóm chat Messenger",
-  },
-  {
-    href: ZALO_GROUP_LINK,
-    image: "/zalo.jpg",
-    title: "Nhắn qua Zalo",
-    desc: "Vào nhóm chat Zalo",
-  },
-];
+// Kênh nhận báo giá = các nhóm săn deal (data/sale-groups.ts)
+const CHANNELS = SALE_GROUPS.map((g) => ({ href: g.href, image: g.icon, title: g.name, desc: g.note }));
 
 /**
  * Nút CTA chính "Nhận báo giá" — mở danh sách kênh chat.

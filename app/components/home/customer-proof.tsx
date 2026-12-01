@@ -36,7 +36,7 @@ export function CustomerProof() {
             <span>
               trên Google Maps
               <br />
-              <Placeholder>[số lượt đánh giá]</Placeholder>
+              200+
             </span>
           </div>
         </div>
