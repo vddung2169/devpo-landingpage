@@ -28,8 +28,13 @@ import { ZALO_LINK } from "@/data/products";
 import {
   bankCreditCardOptions,
   calcHdSaisonMirae,
+  calcHomeCredit,
   calcICloud,
   DEFAULT_LOAN_AMOUNT,
+  formatRate,
+  HOME_CREDIT_MIN_DOWN_PAYMENT,
+  HOME_CREDIT_RATES,
+  homeCreditTerms,
   HD_MIRAE_MIN_DOWN_PAYMENT,
   hdSaisonMiraeTerms,
   ICLOUD_MIN_DOWN_PAYMENT,
@@ -52,6 +57,8 @@ export function TraGopSection() {
   // Kỳ hạn được lưu riêng theo từng hình thức có tính toán
   const [hdMonths, setHdMonths] = useState<string>("12");
   const [icloudMonths, setIcloudMonths] = useState<string>("3");
+  const [hcMonths, setHcMonths] = useState<string>("12");
+  const [hcRate, setHcRate] = useState<string>(String(HOME_CREDIT_RATES[0]));
 
   const clampLoan = (value: number) =>
     Math.min(MAX_LOAN, Math.max(MIN_LOAN, Math.round(value)));
@@ -65,7 +72,7 @@ export function TraGopSection() {
       </div>
 
       {/* Tổng quan mọi hình thức: bấm để mở tab chi tiết */}
-      <h2 className="mt-6 text-lg font-semibold text-foreground">5 hình thức thanh toán tại Dev Pồ</h2>
+      <h2 className="mt-6 text-lg font-semibold text-foreground">{PAYMENT_METHODS.length} hình thức thanh toán tại Dev Pồ</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {PAYMENT_METHODS.map((m, i) => {
           const on = m.tab === method;
@@ -109,9 +116,12 @@ export function TraGopSection() {
 
       <div id="tra-gop-chi-tiet" className="mt-8 scroll-mt-24">
         <Tabs value={method} onValueChange={(v) => setMethod(v as TraGopMethod)}>
-          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-5">
             <TabsTrigger value="hd-mirae" className="cursor-pointer py-2">
               HD Saison / Mirae Asset
+            </TabsTrigger>
+            <TabsTrigger value="home-credit" className="cursor-pointer py-2">
+              Home Credit
             </TabsTrigger>
             <TabsTrigger value="icloud" className="cursor-pointer py-2">
               Qua iCloud / MDM
@@ -143,6 +153,39 @@ export function TraGopSection() {
               <ResultPanel
                 note={`Góp/tháng theo bảng lãi HD Saison / Mirae (dư nợ giảm dần), kỳ hạn ${hdMonths} tháng. Cần trả trước tối thiểu ${HD_MIRAE_MIN_DOWN_PAYMENT * 100}% giá trị máy.`}
                 result={calcHdSaisonMirae(loanAmount, Number(hdMonths))}
+              />
+            </CalculatorCard>
+          </TabsContent>
+
+          <TabsContent value="home-credit" className="mt-6">
+            <CalculatorCard
+              loanAmount={loanAmount}
+              onLoanChange={setLoanAmount}
+              clampLoan={clampLoan}
+            >
+              <div className="flex flex-col gap-6">
+                <TermSelect
+                  label="Mức lãi ưu đãi (tuỳ giá trị máy)"
+                  value={hcRate}
+                  onChange={setHcRate}
+                  options={HOME_CREDIT_RATES.map((r) => ({
+                    value: String(r),
+                    label: `${formatRate(r)}/tháng`,
+                  }))}
+                />
+                <TermSelect
+                  label="Kỳ hạn"
+                  value={hcMonths}
+                  onChange={setHcMonths}
+                  options={homeCreditTerms.map((m) => ({
+                    value: String(m),
+                    label: `${m} tháng`,
+                  }))}
+                />
+              </div>
+              <ResultPanel
+                note={`Lãi ${formatRate(Number(hcRate))}/tháng trên số tiền vay × ${hcMonths} tháng. Mức lãi 0.89% / 0.99% / 1.29% tuỳ giá trị máy, nhân viên xác nhận khi lên hồ sơ. Áp dụng nam, nữ từ đủ 18 tuổi, có hỗ trợ làm hồ sơ online. Trả trước từ ${HOME_CREDIT_MIN_DOWN_PAYMENT * 100}% giá trị máy.`}
+                result={calcHomeCredit(loanAmount, Number(hcMonths), Number(hcRate))}
               />
             </CalculatorCard>
           </TabsContent>

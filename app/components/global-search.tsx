@@ -86,27 +86,21 @@ export function GlobalSearch() {
 
   return (
     <>
-      {/* Trigger: desktop hiện như ô input, mobile chỉ là icon */}
+      {/* Trigger: nút icon tròn ở mọi màn hình */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Tìm kiếm"
         className={cn(
           "inline-flex items-center gap-2 rounded-full bg-surface text-muted-foreground transition-colors hover:bg-surface-strong hover:text-foreground",
-          // Tới 1279px: nút icon tròn 44px (đủ chuẩn vùng chạm của Apple).
-          // Chỉ bung thành ô tìm kiếm từ 1280px — vì trong khoảng 1024-1279px
-          // thanh nav đầy đủ đã chiếm gần hết chiều ngang, ô tìm kiếm rộng
-          // 224px sẽ đẩy nav xuống dòng (đúng lỗi đã gặp trên iPad Mini).
-          "h-11 w-11 shrink-0 justify-center xl:h-10 xl:w-64 xl:justify-start xl:px-3",
+          // Luôn là nút icon tròn 44px (đủ chuẩn vùng chạm của Apple). Header
+          // rộng tối đa 1280px, đã có nav + nút "Nhóm deal hot" + số điện thoại;
+          // ô tìm kiếm rộng 256px sẽ đè lên menu "Công cụ" (lỗi 03/12/2026).
+          // Phím tắt ⌘K vẫn mở được tìm kiếm.
+          "h-11 w-11 shrink-0 justify-center",
         )}
       >
         <Search className="h-4 w-4 shrink-0" />
-        <span className="hidden flex-1 truncate whitespace-nowrap text-left text-body xl:inline">
-          Tìm sản phẩm, cẩm nang…
-        </span>
-        <kbd className="hidden items-center gap-0.5 rounded border border-border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground xl:inline-flex">
-          ⌘K
-        </kbd>
       </button>
 
       <CommandDialog

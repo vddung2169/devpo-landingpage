@@ -263,7 +263,7 @@ export default async function ProductDetailPage({
         </div>
       </div>
 
-      {/* --- Tính trả góp: Mirae/HD cho mọi máy, MDM/iCloud chỉ iPhone, thẻ tín dụng mọi máy --- */}
+      {/* --- Tính trả góp: Mirae/HD + Home Credit cho mọi máy, MDM/iCloud chỉ iPhone, thẻ tín dụng mọi máy --- */}
       <ProductInstallment
         price={priceToNumber(product.priceFrom)}
         isIphone={product.category !== "ipad"}

@@ -101,7 +101,7 @@ const staticPages: Omit<SearchDoc, "haystack">[] = [
     id: "page-tools-tra-gop",
     type: "page",
     title: "Công cụ tính trả góp iPhone",
-    subtitle: "Ước tính lãi & tổng tiền: HD Saison, iCloud, thẻ tín dụng",
+    subtitle: "Ước tính lãi & tổng tiền: HD Saison, Home Credit, iCloud, thẻ tín dụng",
     href: "/cong-cu-mua-iphone/tra-gop",
   },
   {

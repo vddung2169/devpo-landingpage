@@ -9,7 +9,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn, formatVND } from "@/lib/utils";
 import {
   calcHdSaisonMirae,
+  calcHomeCredit,
   calcICloud,
+  formatRate,
+  HOME_CREDIT_MIN_DOWN_PAYMENT,
+  HOME_CREDIT_RATES,
+  homeCreditRateFor,
+  homeCreditTerms,
   HD_MIRAE_MIN_DOWN_PAYMENT,
   hdSaisonMiraeTerms,
   ICLOUD_MIN_DOWN_PAYMENT,
@@ -21,11 +27,12 @@ import {
 // Mục "Tính trả góp" ở trang chi tiết từng máy.
 // Quy tắc (theo chủ shop):
 //   - HD Saison / Mirae Asset: áp dụng cho TẤT CẢ máy.
+//   - Home Credit: áp dụng cho TẤT CẢ máy, lãi 0.89/0.99/1.29% tuỳ giá trị máy.
 //   - MDM / iCloud: CHỈ iPhone (ẩn với iPad).
 //   - Quẹt thẻ tín dụng: áp dụng cho tất cả máy, biểu phí theo ngân hàng phát hành thẻ.
 // Lãi suất / kỳ hạn dùng chung lib/tra-gop-data.ts với công cụ /cong-cu-mua-iphone/tra-gop.
 
-type Method = "hd-mirae" | "mdm-icloud" | "the-tin-dung";
+type Method = "hd-mirae" | "home-credit" | "mdm-icloud" | "the-tin-dung";
 
 const SHOP_PHONE = "0909097177";
 const SHOP_PHONE_LABEL = "0909 097 177";
@@ -59,6 +66,7 @@ export function ProductInstallment({
 
   const tabs: { value: Method; label: string }[] = [
     { value: "hd-mirae", label: "Mirae / HD Saison" },
+    { value: "home-credit", label: "Home Credit" },
     ...(isIphone
       ? [{ value: "mdm-icloud" as const, label: "Góp MDM / iCloud" }]
       : []),
@@ -80,7 +88,7 @@ export function ProductInstallment({
           <TabsList
             className={cn(
               "grid h-auto w-full gap-1",
-              tabs.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2",
+              tabs.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-3",
             )}
           >
             {tabs.map((t) => (
@@ -107,6 +115,14 @@ export function ProductInstallment({
                   `Trả trước tối thiểu ${HD_MIRAE_MIN_DOWN_PAYMENT * 100}% giá máy. Góp/tháng theo bảng lãi Mirae Asset / HD Saison (dư nợ giảm dần).`,
                 ]}
               />
+            ) : (
+              <ContactForPrice />
+            )}
+          </TabsContent>
+
+          <TabsContent value="home-credit" className="mt-6">
+            {price > 0 ? (
+              <HomeCreditCalculator price={price} />
             ) : (
               <ContactForPrice />
             )}
@@ -171,7 +187,48 @@ export function ProductInstallment({
 }
 
 /* -------------------------------------------------------------------------- */
-/* Bộ tính chung cho Mirae/HD và MDM/iCloud                                    */
+/* Home Credit: lãi tuỳ giá trị máy                                             */
+/* -------------------------------------------------------------------------- */
+
+function HomeCreditCalculator({ price }: { price: number }) {
+  // Đã có ngưỡng giá thì tự chọn mức lãi; chưa có thì cho khách chọn.
+  const autoRate = homeCreditRateFor(price);
+  const [pickedRate, setPickedRate] = useState(HOME_CREDIT_RATES[0]);
+  const rate = autoRate ?? pickedRate;
+
+  return (
+    <LoanCalculator
+      price={price}
+      minDown={HOME_CREDIT_MIN_DOWN_PAYMENT}
+      terms={homeCreditTerms}
+      defaultTerm={12}
+      calc={(loan, months) => calcHomeCredit(loan, months, rate)}
+      extra={
+        autoRate === null ? (
+          <ChipGroup
+            label="Mức lãi ưu đãi (tuỳ giá trị máy)"
+            options={HOME_CREDIT_RATES.map((r) => ({
+              value: r,
+              label: `${formatRate(r)}/tháng`,
+            }))}
+            value={pickedRate}
+            onChange={setPickedRate}
+          />
+        ) : null
+      }
+      notes={[
+        "Áp dụng cho tất cả máy, nam, nữ từ đủ 18 tuổi. Có hỗ trợ làm hồ sơ online.",
+        autoRate === null
+          ? "Lãi ưu đãi 0.89% / 0.99% / 1.29%/tháng tuỳ giá trị máy, thấp nhất trong các công ty tài chính hiện nay. Nhân viên xác nhận mức lãi khi lên hồ sơ."
+          : `Máy này áp dụng lãi ưu đãi ${formatRate(autoRate)}/tháng, thấp nhất trong các công ty tài chính hiện nay.`,
+        `Trả trước tối thiểu ${HOME_CREDIT_MIN_DOWN_PAYMENT * 100}% giá máy. Lãi tính trên số tiền góp ban đầu.`,
+      ]}
+    />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Bộ tính chung cho Mirae/HD, Home Credit và MDM/iCloud                                    */
 /* -------------------------------------------------------------------------- */
 
 function LoanCalculator({
@@ -181,6 +238,7 @@ function LoanCalculator({
   defaultTerm,
   calc,
   notes,
+  extra,
 }: {
   price: number;
   minDown: number;
@@ -192,6 +250,8 @@ function LoanCalculator({
     monthly: number;
   };
   notes: string[];
+  /** Ô chọn thêm (vd. mức lãi Home Credit), hiện trên phần trả trước. */
+  extra?: React.ReactNode;
 }) {
   const steps = downPaymentSteps(minDown);
   const [downPct, setDownPct] = useState(steps[0]);
@@ -207,6 +267,7 @@ function LoanCalculator({
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
       {/* Đầu vào */}
       <div className="flex flex-col gap-6">
+        {extra}
         <ChipGroup
           label="Trả trước"
           options={steps.map((p) => ({ value: p, label: `${p}%` }))}

@@ -5,7 +5,7 @@
 // sách từng đối tác/ngân hàng tại thời điểm mua.
 
 /** Các tab trong công cụ trả góp. */
-export type TraGopMethod = "hd-mirae" | "icloud" | "the-tin-dung" | "spaylater";
+export type TraGopMethod = "hd-mirae" | "home-credit" | "icloud" | "the-tin-dung" | "spaylater";
 
 /** Toàn bộ hình thức thanh toán / trả góp Dev Pồ đang hỗ trợ (Dun cập nhật 29/11/2026). */
 export interface PaymentMethodInfo {
@@ -35,6 +35,16 @@ export const PAYMENT_METHODS: PaymentMethodInfo[] = [
     title: "Công ty tài chính HD Saison, Mirae",
     tags: ["Từ đủ 18 tuổi", "Trả trước từ 20%"],
     points: ["Lên hồ sơ ngay tại cửa hàng.", "Kỳ hạn 6/9/12/15/18 tháng, góp đều hàng tháng."],
+  },
+  {
+    id: "home-credit",
+    tab: "home-credit",
+    title: "Công ty tài chính Home Credit",
+    tags: ["Nam, nữ từ đủ 18 tuổi", "Lãi từ 0.89%/tháng", "Hỗ trợ online"],
+    points: [
+      "Lãi suất ưu đãi 0.89% / 0.99% / 1.29% tuỳ giá trị máy, thấp nhất trong các công ty tài chính hiện nay.",
+      "Làm hồ sơ tại cửa hàng hoặc online, không cần đến shop.",
+    ],
   },
   {
     id: "tpbank",
@@ -114,6 +124,45 @@ export function calcHdSaisonMirae(loanAmount: number, months: number): TraGopRes
   const interest = Math.max(0, total - loanAmount);
   return { interest, total, monthly };
 }
+
+/* -------------------------------------------------------------------------- */
+/* 1b. Home Credit                                                              */
+/* -------------------------------------------------------------------------- */
+
+/** Các mức lãi ưu đãi Home Credit (%/tháng), tuỳ giá trị máy. */
+export const HOME_CREDIT_RATES: number[] = [0.0089, 0.0099, 0.0129];
+
+/**
+ * Ngưỡng giá máy cho từng mức lãi. CHƯA CÓ SỐ từ chủ shop: khi có, điền dạng
+ *   [{ maxPrice: X, rate: 0.0129 }, { maxPrice: Y, rate: 0.0099 }, { maxPrice: Infinity, rate: 0.0089 }]
+ * Khi mảng rỗng, bộ tính cho khách tự chọn mức lãi.
+ */
+export const HOME_CREDIT_RATE_TIERS: { maxPrice: number; rate: number }[] = [];
+
+/** Tự chọn mức lãi theo giá máy; trả về null nếu chưa cấu hình ngưỡng. */
+export function homeCreditRateFor(price: number): number | null {
+  const tier = HOME_CREDIT_RATE_TIERS.find((t) => price <= t.maxPrice);
+  return tier ? tier.rate : null;
+}
+
+// TẠM THỜI (chờ chủ shop xác nhận): kỳ hạn & trả trước tối thiểu lấy như HD/Mirae.
+export const homeCreditTerms: number[] = [6, 9, 12, 15, 18];
+export const HOME_CREDIT_MIN_DOWN_PAYMENT = 0.2;
+
+/**
+ * Tính trả góp Home Credit theo lãi phẳng (trên số tiền vay ban đầu).
+ *   Tiền lãi  = Khoản vay × lãi/tháng × Số tháng
+ *   Tổng góp  = Khoản vay + Tiền lãi
+ */
+export function calcHomeCredit(loanAmount: number, months: number, rate: number): TraGopResult {
+  const interest = Math.round(loanAmount * rate * months);
+  const total = loanAmount + interest;
+  const monthly = months > 0 ? Math.round(total / months) : 0;
+  return { interest, total, monthly };
+}
+
+/** Hiển thị lãi suất dạng "0.89%". */
+export const formatRate = (rate: number) => `${(rate * 100).toFixed(2)}%`;
 
 /* -------------------------------------------------------------------------- */
 /* 2. Trả góp qua iCloud                                                        */

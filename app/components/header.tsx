@@ -138,7 +138,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full transform-gpu border-b border-border bg-background/95 md:backdrop-blur-xl md:supports-[backdrop-filter]:bg-background/85">
       <div className="site-header-bar container-page flex h-16 items-center justify-between gap-3 lg:h-18">
         {/* --- Logo + menu desktop --- */}
-        <div className="flex min-w-0 items-center gap-4 lg:gap-6 xl:gap-10">
+        <div className="flex min-w-0 items-center gap-4 xl:gap-10">
           <Link
             href="/"
             className="flex shrink-0 items-center rounded-md"
@@ -267,14 +267,14 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Nút gọi số chính — icon trên mobile, hiện số từ xl */}
+          {/* Nút gọi số chính — hiện số từ sm, thu về icon ở lg (nav desktop chiếm chỗ), hiện lại từ xl */}
           <a
             href={SHOP_PHONE.tel}
             aria-label={`Gọi Dev Pồ ${SHOP_PHONE.label}`}
-            className="inline-flex size-10 items-center justify-center gap-2 rounded-full bg-surface font-mono text-caption font-semibold text-foreground transition-colors hover:bg-surface-strong sm:size-auto sm:min-h-10 sm:px-4"
+            className="inline-flex size-10 items-center justify-center gap-2 rounded-full bg-surface font-mono text-caption font-semibold text-foreground transition-colors hover:bg-surface-strong sm:size-auto sm:min-h-10 sm:px-4 lg:size-10 lg:px-0 xl:size-auto xl:px-4"
           >
             <Phone className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">{SHOP_PHONE.label}</span>
+            <span className="hidden sm:inline lg:hidden xl:inline">{SHOP_PHONE.label}</span>
           </a>
 
           {/* Menu mobile dạng Sheet: cao hết màn hình, dễ chạm hơn dropdown nhỏ */}
