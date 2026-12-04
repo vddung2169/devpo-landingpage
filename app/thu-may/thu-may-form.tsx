@@ -30,6 +30,9 @@ export function ThuMayForm() {
     e.preventDefault();
     if (!form.tenMay.trim()) return fail("Vui lòng nhập tên máy.");
     if (!form.dungLuong) return fail("Vui lòng chọn dung lượng.");
+    if (form.kieuThu === "Thu lên đời" && !form.lenDoiMay.trim()) {
+      return fail("Vui lòng nhập máy muốn lên đời.");
+    }
 
     setStatus("sending");
     setError("");
@@ -180,6 +183,16 @@ export function ThuMayForm() {
             onChange={(v) => set("kieuThu", v)}
           />
         </Field>
+        {form.kieuThu === "Thu lên đời" && (
+          <Field label="Lên đời máy gì" required>
+            <Input
+              placeholder="VD: iPhone 16 Pro Max 256GB"
+              value={form.lenDoiMay}
+              onChange={(e) => set("lenDoiMay", e.target.value)}
+              className="h-11"
+            />
+          </Field>
+        )}
       </Section>
 
       <Section title="Lịch sử mua tại shop">
