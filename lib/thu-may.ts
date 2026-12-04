@@ -26,6 +26,8 @@ export type ThuMayPayload = {
   suaChua: "" | "Có" | "Không";
   suaChuaChiTiet: string;
   kieuThu: string;
+  /** Bắt buộc khi kieuThu = "Thu lên đời": khách muốn lên đời máy gì. */
+  lenDoiMay: string;
   daMuaTaiShop: "" | "Có" | "Không";
   giaMua: string;
   tinhTrangLucMua: string;
@@ -46,6 +48,7 @@ export const EMPTY_THU_MAY: ThuMayPayload = {
   suaChua: "",
   suaChuaChiTiet: "",
   kieuThu: "",
+  lenDoiMay: "",
   daMuaTaiShop: "",
   giaMua: "",
   tinhTrangLucMua: "",
@@ -70,6 +73,9 @@ export function cleanPayload(raw: unknown): ThuMayPayload {
 export function validatePayload(p: ThuMayPayload): string | null {
   if (!p.tenMay) return "Vui lòng nhập tên máy.";
   if (!p.dungLuong) return "Vui lòng chọn dung lượng.";
+  if (p.kieuThu === "Thu lên đời" && !p.lenDoiMay) {
+    return "Vui lòng nhập máy muốn lên đời.";
+  }
   if (p.sdt && !/^[0-9+ .-]{8,15}$/.test(p.sdt)) {
     return "Số điện thoại chưa đúng định dạng.";
   }
@@ -103,6 +109,7 @@ export function buildTelegramMessage(p: ThuMayPayload, sentAt = new Date()) {
     `• <b>Hình thức:</b> ${v(hinhThuc)}`,
     `• <b>Sửa chữa/thay linh kiện:</b> ${v(suaChua)}`,
     `• <b>Thu lên đời / Thu thẳng:</b> ${v(p.kieuThu)}`,
+    ...(p.kieuThu === "Thu lên đời" ? [`• <b>Lên đời máy:</b> ${v(p.lenDoiMay)}`] : []),
     "",
     "<b>Lịch sử mua tại shop:</b>",
     `• ${v(p.daMuaTaiShop)}`,
