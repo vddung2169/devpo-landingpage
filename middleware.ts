@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
   NOI_BO_COOKIE,
-  NOI_BO_TOKEN,
   NOI_BO_LOGIN_PATH,
+  isNoiBoAuthed,
   safeNoiBoPath,
 } from "@/lib/noi-bo-auth";
 
@@ -11,7 +11,7 @@ import {
  * chuyển hướng về trang nhập PIN. Việc kiểm tra diễn ra ở server (edge) nên
  * trang nội bộ không hề render khi chưa đăng nhập.
  */
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   if (request.nextUrl.hostname === "devpo.vn") {
     const url = request.nextUrl.clone();
     url.hostname = "www.devpo.vn";
@@ -23,8 +23,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const authed =
-    request.cookies.get(NOI_BO_COOKIE)?.value === NOI_BO_TOKEN;
+  const authed = await isNoiBoAuthed(request.cookies.get(NOI_BO_COOKIE)?.value);
   const isLoginPage = pathname === NOI_BO_LOGIN_PATH;
 
   // Đã mở khoá mà vào lại trang PIN -> đưa thẳng vào khu nội bộ
