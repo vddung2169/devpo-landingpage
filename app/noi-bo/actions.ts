@@ -3,9 +3,9 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import {
-  NOI_BO_PIN,
   NOI_BO_COOKIE,
-  NOI_BO_TOKEN,
+  checkNoiBoPin,
+  noiBoToken,
   safeNoiBoPath,
 } from "@/lib/noi-bo-auth";
 
@@ -21,12 +21,18 @@ export async function verifyPin(
 ): Promise<PinState> {
   const pin = String(formData.get("pin") ?? "").trim();
 
-  if (pin !== NOI_BO_PIN) {
+  const token = await noiBoToken();
+  if (!token) {
+    return { error: "Khu nội bộ chưa được cấu hình. Liên hệ quản trị." };
+  }
+  if (!checkNoiBoPin(pin)) {
+    // Chậm lại một chút để việc dò PIN tốn thời gian hơn.
+    await new Promise((r) => setTimeout(r, 1000));
     return { error: "Mã PIN không đúng. Vui lòng thử lại." };
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(NOI_BO_COOKIE, NOI_BO_TOKEN, {
+  cookieStore.set(NOI_BO_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

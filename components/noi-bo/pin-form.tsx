@@ -10,6 +10,9 @@ import {
 } from "@/components/ui/input-otp";
 import { verifyPin, type PinState } from "@/app/noi-bo/actions";
 
+// Độ dài mã PIN — phải khớp với NOI_BO_PIN đặt trên Vercel.
+const PIN_LENGTH = 6;
+
 export function PinForm({ from }: { from: string }) {
   const [state, formAction, pending] = useActionState<PinState, FormData>(
     verifyPin,
@@ -20,9 +23,9 @@ export function PinForm({ from }: { from: string }) {
   // Nhớ giá trị vừa gửi để không tự submit lặp lại cùng một mã
   const submittedRef = useRef("");
 
-  // Nhập đủ 4 số -> tự động gửi
+  // Nhập đủ số -> tự động gửi
   useEffect(() => {
-    if (pin.length === 4 && !pending && submittedRef.current !== pin) {
+    if (pin.length === PIN_LENGTH && !pending && submittedRef.current !== pin) {
       submittedRef.current = pin;
       formRef.current?.requestSubmit();
     }
@@ -42,7 +45,7 @@ export function PinForm({ from }: { from: string }) {
       <input type="hidden" name="from" value={from} />
 
       <InputOTP
-        maxLength={4}
+        maxLength={PIN_LENGTH}
         value={pin}
         onChange={setPin}
         disabled={pending}
@@ -52,11 +55,11 @@ export function PinForm({ from }: { from: string }) {
         autoFocus
       >
         <InputOTPGroup className="gap-2">
-          {[0, 1, 2, 3].map((i) => (
+          {Array.from({ length: PIN_LENGTH }, (_, i) => (
             <InputOTPSlot
               key={i}
               index={i}
-              className="h-14 w-12 rounded-md border-l text-2xl font-semibold sm:w-14"
+              className="h-14 w-11 rounded-md border-l text-2xl font-semibold sm:w-12"
             />
           ))}
         </InputOTPGroup>
@@ -68,7 +71,7 @@ export function PinForm({ from }: { from: string }) {
         </p>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Nhập mã PIN 4 số để vào khu vực nội bộ.
+          Nhập mã PIN {PIN_LENGTH} số để vào khu vực nội bộ.
         </p>
       )}
 
@@ -76,7 +79,7 @@ export function PinForm({ from }: { from: string }) {
         type="submit"
         size="lg"
         className="h-11 w-full font-semibold"
-        disabled={pending || pin.length < 4}
+        disabled={pending || pin.length < PIN_LENGTH}
       >
         {pending ? (
           <>

@@ -9,7 +9,7 @@ import {
   normalizeInput,
   serviceList,
 } from "@/lib/iunlock";
-import { NOI_BO_COOKIE, NOI_BO_TOKEN } from "@/lib/noi-bo-auth";
+import { NOI_BO_COOKIE, isNoiBoAuthed } from "@/lib/noi-bo-auth";
 import {
   QUOTA_COOKIE,
   QUOTA_WINDOW_MS,
@@ -41,8 +41,8 @@ function fail(message: string, status = 502) {
 }
 
 /** Chỉ phiên đã mở khoá qua /noi-bo mới xem được thông tin tài khoản. */
-function isInternal(req: NextRequest) {
-  return req.cookies.get(NOI_BO_COOKIE)?.value === NOI_BO_TOKEN;
+async function isInternal(req: NextRequest): Promise<boolean> {
+  return isNoiBoAuthed(req.cookies.get(NOI_BO_COOKIE)?.value);
 }
 
 function attachTicket(res: NextResponse, ticket: QuotaTicket) {
@@ -93,12 +93,12 @@ export async function GET(req: NextRequest) {
     // Số dư và danh sách dịch vụ (kèm giá) là thông tin nội bộ — trang public
     // không được thấy.
     if (action === "account") {
-      if (!isInternal(req)) return fail("Không có quyền xem số dư.", 403);
+      if (!(await isInternal(req))) return fail("Không có quyền xem số dư.", 403);
       return NextResponse.json({ ok: true, account: await balance() });
     }
 
     if (action === "services") {
-      if (!isInternal(req)) return fail("Không có quyền xem dịch vụ.", 403);
+      if (!(await isInternal(req))) return fail("Không có quyền xem dịch vụ.", 403);
       return NextResponse.json({
         ok: true,
         current: DEFAULT_SERVICE_ID,
@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
 
     if (action === "diag") {
       // Chứa IP hạ tầng và phản hồi thô của upstream — khoá sau cổng nội bộ.
-      if (!isInternal(req)) return fail("Không có quyền chạy chẩn đoán.", 403);
+      if (!(await isInternal(req))) return fail("Không có quyền chạy chẩn đoán.", 403);
       return NextResponse.json({ ok: true, diag: await diagnose() });
     }
 

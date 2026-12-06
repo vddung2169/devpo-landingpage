@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { NOI_BO_COOKIE, NOI_BO_TOKEN } from "@/lib/noi-bo-auth";
+import { NOI_BO_COOKIE, isNoiBoAuthed } from "@/lib/noi-bo-auth";
 import { mockDraw } from "@/lib/giveaway-mock";
 
 // Quay thưởng — chỉ dành cho admin.
@@ -21,8 +21,8 @@ type DrawResponse = {
   [key: string]: unknown;
 };
 
-function isAdmin(req: NextRequest): boolean {
-  return req.cookies.get(NOI_BO_COOKIE)?.value === NOI_BO_TOKEN;
+async function isAdmin(req: NextRequest): Promise<boolean> {
+  return isNoiBoAuthed(req.cookies.get(NOI_BO_COOKIE)?.value);
 }
 
 function uniqueNames(names: unknown): string[] {
@@ -129,12 +129,12 @@ async function withFallbackNames(data: DrawResponse): Promise<DrawResponse> {
 
 /** GET: client hỏi "tôi có phải admin không" để quyết định hiện nút quay thưởng. */
 export async function GET(req: NextRequest) {
-  return NextResponse.json({ admin: isAdmin(req) });
+  return NextResponse.json({ admin: await isAdmin(req) });
 }
 
 /** POST: thực hiện quay thưởng cho giveawayId. */
 export async function POST(req: NextRequest) {
-  if (!isAdmin(req)) {
+  if (!(await isAdmin(req))) {
     return NextResponse.json(
       { ok: false, error: "Bạn không có quyền quay thưởng." },
       { status: 401 },
