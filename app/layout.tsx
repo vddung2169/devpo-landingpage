@@ -11,6 +11,7 @@ import {
 import { ThemeProvider } from "./components/theme-provider";
 import { JsonLd, storeSchema, websiteSchema } from "@/components/seo/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
+import { TuDongChatbox } from "./components/tudong-chatbox";
 
 // Be Vietnam Pro — font Việt, dấu cân đối ở mọi cỡ chữ. Chỉ tải 4 độ đậm thật
 // sự dùng tới (400 body, 500 nav/nhãn, 600 tiêu đề phụ, 700 tiêu đề chính) để
@@ -141,6 +142,8 @@ export default function RootLayout({
         <JsonLd data={[storeSchema, websiteSchema]} />
         {/* Vercel Web Analytics — đo lượt truy cập & trang được xem nhiều nhất */}
         <Analytics />
+        {/* Chatbox TuDongChat — hiện trên mọi trang */}
+        <TuDongChatbox />
       </body>
     </html>
   );
