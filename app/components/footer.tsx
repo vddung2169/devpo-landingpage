@@ -58,6 +58,7 @@ const SHOP_LINKS = [
 
 const SUPPORT_LINKS = [
   { href: "/guides", label: "Cẩm nang sử dụng" },
+  { href: "/meo-iphone-ipad", label: "Mẹo iPhone iPad" },
   { href: "/news", label: "Tin tức" },
   { href: "/fix-loi", label: "Fix lỗi iPhone Lock" },
   { href: "/imsi-codes", label: "Mã IMSI mới nhất" },

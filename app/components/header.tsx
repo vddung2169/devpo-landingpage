@@ -47,6 +47,8 @@ const NAV_LINKS = [
   { href: "/ipad", label: "iPad" },
   { href: "/#lock", label: "Lock hay Quốc tế" },
   { href: "/guides", label: "Cẩm nang" },
+  // xlOnly: màn 1024–1279px không đủ chỗ, mục này chỉ hiện từ 1280px (vẫn có ở footer)
+  { href: "/meo-iphone-ipad", label: "Mẹo hay", xlOnly: true },
   { href: "/#cua-hang", label: "Cửa hàng" },
 ];
 
@@ -173,6 +175,7 @@ export function Header() {
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
                   "rounded-full px-2.5 py-2 text-body font-medium transition-colors xl:px-3",
+                  "xlOnly" in link && link.xlOnly && "hidden xl:inline-flex",
                   isActive(link.href)
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground",
