@@ -80,7 +80,7 @@ export function MeoContent() {
               rel="noopener noreferrer"
               className="group flex flex-col rounded-[var(--radius-media)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-              <div className="media-frame aspect-[9/16] w-full">
+              <div className="media-frame aspect-[3/4] w-full">
                 <Image
                   src={video.cover}
                   alt={video.title}
@@ -89,20 +89,17 @@ export function MeoContent() {
                   sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 22vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-                {/* Lớp tối dưới đáy để chữ lượt xem luôn đọc được trên mọi ảnh bìa */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/60 to-transparent" />
-                <span className="absolute bottom-2.5 left-3 flex items-center gap-1 text-caption font-medium text-white">
-                  <Play className="size-3.5 fill-current" aria-hidden="true" />
-                  {formatViews(video.views)}
-                  <span className="sr-only"> lượt xem</span>
-                </span>
-                <span className="absolute bottom-2.5 right-3 text-caption font-medium text-white/90">
-                  {formatDuration(video.duration)}
-                </span>
               </div>
 
-              <span className="mt-3 text-caption text-muted-foreground">
+              {/* Lượt xem đặt dưới ảnh: ảnh bìa đã có chữ ở mép dưới, đè lên sẽ khó đọc */}
+              <span className="mt-3 flex flex-wrap items-center gap-x-1.5 text-caption text-muted-foreground">
                 {CATEGORY_LABEL[video.category as Category]}
+                <span aria-hidden="true">·</span>
+                <Play className="size-3 fill-current" aria-hidden="true" />
+                {formatViews(video.views)}
+                <span className="sr-only"> lượt xem</span>
+                <span aria-hidden="true">·</span>
+                {formatDuration(video.duration)}
               </span>
               <h2 className="text-h4 mt-1 line-clamp-2 text-foreground group-hover:underline">
                 {video.title}

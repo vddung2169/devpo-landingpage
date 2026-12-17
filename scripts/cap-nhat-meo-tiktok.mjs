@@ -14,7 +14,7 @@
  *
  * Link rút gọn kiểu https://vt.tiktok.com/... cũng dùng được.
  */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -81,17 +81,33 @@ async function main() {
   await writeFile(LINKS_FILE, `${JSON.stringify(links, null, 2)}\n`);
   await mkdir(COVER_DIR, { recursive: true });
 
+  // Video lỗi lần này thì giữ bản cũ, không để mất khỏi trang
+  const previous = await readFile(OUT_FILE, "utf8").then(JSON.parse).catch(() => []);
   const videos = [];
   for (const url of links) {
     try {
-      const item = await fetchVideo(url);
-      const coverUrl = item.video?.originCover || item.video?.cover;
-      const coverPath = `/meo-iphone/${item.id}.jpg`;
-      if (coverUrl) {
-        const img = await fetch(coverUrl, { headers: { "user-agent": UA } });
-        if (!img.ok) throw new Error(`Không tải được ảnh bìa (${img.status})`);
-        await writeFile(path.join(COVER_DIR, `${item.id}.jpg`), Buffer.from(await img.arrayBuffer()));
+      // TikTok đôi khi trả trang rỗng: thử lại vài lần trước khi bỏ qua
+      let item;
+      for (let attempt = 1; ; attempt++) {
+        try {
+          item = await fetchVideo(url);
+          break;
+        } catch (err) {
+          if (attempt >= 3) throw err;
+          await sleep(2000 * attempt);
+        }
       }
+      // "cover" là ảnh bìa chủ kênh chọn (giống ảnh hiện trên trang kênh); "originCover" chỉ là khung hình gốc
+      const coverUrl = item.video?.cover || item.video?.originCover;
+      if (!coverUrl) throw new Error("Video không có ảnh bìa");
+      const img = await fetch(coverUrl, { headers: { "user-agent": UA } });
+      if (!img.ok) throw new Error(`Không tải được ảnh bìa (${img.status})`);
+      // Ảnh bìa tự chọn thường là PNG, khung hình gốc là JPEG: đặt đuôi theo loại thật
+      const type = img.headers.get("content-type") ?? "";
+      const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : "jpg";
+      for (const old of ["jpg", "png", "webp"]) await rm(path.join(COVER_DIR, `${item.id}.${old}`), { force: true });
+      await writeFile(path.join(COVER_DIR, `${item.id}.${ext}`), Buffer.from(await img.arrayBuffer()));
+      const coverPath = `/meo-iphone/${item.id}.${ext}`;
       videos.push({
         id: item.id,
         url,
@@ -105,7 +121,9 @@ async function main() {
       });
       console.log(`✓ ${item.id}  ${makeTitle(item.desc)}`);
     } catch (err) {
-      console.warn(`✗ ${url}\n  ${err.message}`);
+      const old = previous.find((v) => v.url === url);
+      if (old) videos.push(old);
+      console.warn(`✗ ${url}\n  ${err.message}${old ? " (giữ dữ liệu cũ)" : ""}`);
     }
     await sleep(800); // tránh gọi dồn dập bị TikTok chặn
   }
