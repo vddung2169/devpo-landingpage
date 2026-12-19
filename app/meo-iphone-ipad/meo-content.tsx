@@ -14,12 +14,13 @@ import videos from "@/data/meo-iphone-videos.json";
 
 const TIKTOK_CHANNEL = "https://www.tiktok.com/@duc_dung2169";
 
-type Category = "iphone" | "ipad" | "mua-may-cu" | "canh-giac";
+type Category = "iphone" | "ipad" | "android" | "mua-may-cu" | "canh-giac";
 type FilterValue = "all" | Category;
 
 const CATEGORY_LABEL: Record<Category, string> = {
   iphone: "Mẹo iPhone",
   ipad: "Mẹo iPad",
+  android: "Mẹo Android",
   "mua-may-cu": "Mua máy cũ",
   "canh-giac": "Cảnh giác lừa đảo",
 };

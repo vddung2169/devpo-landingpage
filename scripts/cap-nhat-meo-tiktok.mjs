@@ -20,6 +20,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LINKS_FILE = path.join(ROOT, "data/meo-iphone-links.json");
+// Tiêu đề viết tay cho video mà câu mở đầu mô tả không hợp làm tiêu đề: { "<id>": "Tiêu đề" }
+const TITLES_FILE = path.join(ROOT, "data/meo-iphone-tieu-de.json");
 const OUT_FILE = path.join(ROOT, "data/meo-iphone-videos.json");
 const COVER_DIR = path.join(ROOT, "public/meo-iphone");
 const UA =
@@ -68,12 +70,14 @@ function makeCategory(item) {
   if (tags.some((t) => t.includes("ipad")) || /\bipad\b/.test(item.desc.toLowerCase().split("📍")[0]))
     return "ipad";
   if (/lừa đảo|canhgiac|bẫy|xác minh apple id/.test(text)) return "canh-giac";
-  if (/mua .*cũ|muaiphonecu|android/.test(text)) return "mua-may-cu";
+  if (/mua [^.?!]*cũ|muaiphone|iphonecu|bypass/.test(text)) return "mua-may-cu";
+  if (/android|samsung|xiaomi|oppo|vivo/.test(text)) return "android";
   return "iphone";
 }
 
 async function main() {
   const links = JSON.parse(await readFile(LINKS_FILE, "utf8"));
+  const titles = await readFile(TITLES_FILE, "utf8").then(JSON.parse).catch(() => ({}));
   for (const arg of process.argv.slice(2)) {
     const full = await resolveUrl(arg);
     if (!links.includes(full)) links.unshift(full);
@@ -111,7 +115,7 @@ async function main() {
       videos.push({
         id: item.id,
         url,
-        title: makeTitle(item.desc),
+        title: titles[item.id] ?? makeTitle(item.desc),
         description: item.desc.split("📍")[0].trim(),
         category: makeCategory(item),
         cover: coverPath,
