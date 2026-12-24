@@ -12,6 +12,7 @@ export const metadata: Metadata = {
       "Quay để nhận mã giảm đến 500.000đ, Apple Pencil, AirPods khi mua iPhone/iPad tại DEV PỒ.",
     url: "/event-thang10",
     type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Quay may mắn tại Dev Pồ" }],
   },
 };
 

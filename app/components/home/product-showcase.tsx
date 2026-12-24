@@ -11,8 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CONTACT } from "./home-data";
 import { ArrowLink } from "./arrow-link";
-import { Placeholder } from "./placeholder";
-import { ShowcaseCard } from "./showcase-card";
+import { ProductCard } from "../product-card";
 
 const TABS: { value: ProductCategory; label: string }[] = [
   { value: "lock", label: "iPhone Lock" },
@@ -51,7 +50,7 @@ export function ProductShowcase() {
               Máy đang có ở cửa hàng
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Giá máy Lock đã gồm độ sim.
+              Giá máy Lock đã gồm xử lý sim.
             </p>
           </div>
           <div
@@ -83,41 +82,28 @@ export function ProductShowcase() {
           role="tabpanel"
           className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10 xl:grid-cols-4"
         >
-          {list.length === 0 ? (
-            <div className="col-span-full rounded-media border border-dashed border-border-strong px-6 py-12 text-center">
-              <p className="font-semibold">Chưa có dữ liệu iPhone Quốc tế</p>
-              <p className="mt-1 text-muted-foreground">
-                <Placeholder hint="danh sách máy Quốc tế và giá">
-                  Cần bổ sung danh sách máy Quốc tế
-                </Placeholder>
-              </p>
-            </div>
-          ) : (
-            <>
-              {list.map((p, i) => (
-                <ShowcaseCard key={p.slug} product={p} priority={i < 2} />
-              ))}
-              <a
-                href={CONTACT.zalo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-w-0 flex-col justify-between gap-4 rounded-media border border-dashed border-border-strong p-5 transition-colors hover:border-foreground"
-              >
-                <strong className="text-[1.0625rem] leading-snug">
-                  Không thấy đời máy bạn cần?
-                </strong>
-                <span className="text-caption text-muted-foreground">
-                  Nhắn Dev Pồ đời máy, dung lượng, màu. Máy mới về được báo
-                  trước.
-                </span>
-                <span className="font-semibold">Nhắn Zalo →</span>
-              </a>
-            </>
-          )}
+          {list.map((p, i) => (
+            <ProductCard key={p.slug} product={p} priority={i < 2} />
+          ))}
+          <a
+            href={CONTACT.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-w-0 flex-col justify-between gap-4 rounded-media border border-dashed border-border-strong p-5 transition-colors hover:border-foreground"
+          >
+            <strong className="text-[1.0625rem] leading-snug">
+              Không thấy đời máy bạn cần?
+            </strong>
+            <span className="text-caption text-muted-foreground">
+              Nhắn Dev Pồ đời máy, dung lượng, màu. Máy mới về được báo
+              trước.
+            </span>
+            <span className="font-semibold">Nhắn Zalo →</span>
+          </a>
         </div>
 
         <div className="mt-10 flex justify-center">
-          <ArrowLink href="/featured-products">
+          <ArrowLink href="/products">
             Xem toàn bộ {products.length} mẫu máy
           </ArrowLink>
         </div>

@@ -3,18 +3,16 @@ import type { Metadata } from "next";
 import { Section, SectionHeader } from "@/components/ds/section";
 import { ArticleCard } from "@/components/ds/article-card";
 import { newsGuides } from "@/data/guides";
-import { newsArticles } from "@/lib/data";
 
 // Khai báo SEO riêng cho trang Tin tức
 export const metadata: Metadata = {
-  title: "Tin Tức & Thủ Thuật iPhone Lock - Dev Pồ",
+  title: "Tin tức iPhone Lock: sim ghép, giá máy, kinh nghiệm mua",
   description:
-    "Tổng hợp mã ICCID mới nhất, hướng dẫn ghép sim, fix lỗi và mẹo hay sử dụng iPhone Lock từ chuyên gia, iphone lock, iphone lock mới nhất, iphone lock 2026, mã iccid iphone lock, sim ghép iphone lock, thủ thuật iphone lock",
+    "Tin tức và kinh nghiệm iPhone Lock từ Dev Pồ: iPhone Lock là gì, cách kiểm tra máy, cách chọn nơi mua uy tín tại TP.HCM.",
   alternates: { canonical: "/news" },
 };
 
-// Chuẩn hoá 2 nguồn dữ liệu (bài dài từ data/guides.ts + tin ngắn từ lib/data.ts)
-// về cùng 1 dạng card để hiển thị chung 1 lưới, sắp xếp theo ngày mới nhất.
+// Dữ liệu card cho lưới tin, sắp xếp theo ngày mới nhất.
 interface NewsCard {
   key: string;
   href: string;
@@ -39,12 +37,6 @@ function formatIsoDate(iso: string): string {
   });
 }
 
-// "25/02/2026" -> Date(2026, 1, 25)
-function parseVnDate(vn: string): Date {
-  const [day, month, year] = vn.split("/").map(Number);
-  return new Date(year, month - 1, day);
-}
-
 const newsItems: NewsCard[] = [
   ...newsGuides.map((guide) => ({
     key: `guide-${guide.slug}`,
@@ -57,16 +49,6 @@ const newsItems: NewsCard[] = [
     dateTime: guide.publishedAt,
     readingTime: guide.readingTime,
   })),
-  ...newsArticles.map((article) => ({
-    key: `article-${article.slug}`,
-    href: `/news/${article.slug}`,
-    title: article.title,
-    excerpt: article.excerpt,
-    image: article.image,
-    dateLabel: article.date,
-    sortDate: parseVnDate(article.date),
-    dateTime: parseVnDate(article.date).toISOString().slice(0, 10),
-  })),
 ].sort((a, b) => b.sortDate.getTime() - a.sortDate.getTime());
 
 export default function NewsPage() {
@@ -77,7 +59,7 @@ export default function NewsPage() {
         as="h1"
         eyebrow="Blog"
         title="Tin tức iPhone Lock"
-        description="Cập nhật mã ICCID, tình hình sim ghép, giá máy và những thông tin mới nhất dành cho cộng đồng iPhone Lock."
+        description="Kiến thức cần biết trước khi mua iPhone Lock và kinh nghiệm chọn nơi bán uy tín."
       />
 
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">

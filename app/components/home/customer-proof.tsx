@@ -3,10 +3,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CONTACT, FEEDBACK_PHOTOS, REVIEW_QUOTES } from "./home-data";
 import { ArrowLink } from "./arrow-link";
-import { Placeholder } from "./placeholder";
 import styles from "./home.module.css";
 
-/** Bằng chứng tin cậy: lời khách + điểm Google Maps + dải ảnh khách chạy ngang 1 hàng. */
+/** Bằng chứng tin cậy: lời khách + link đánh giá Google Maps + dải ảnh khách chạy ngang 1 hàng. */
 export function CustomerProof() {
   return (
     <section id="khach" aria-labelledby="khach-title" className="scroll-mt-20 py-section">
@@ -29,15 +28,8 @@ export function CustomerProof() {
               </figcaption>
             </figure>
           ))}
-          <div className="flex items-center gap-3 border-t border-border-strong py-5 text-caption text-muted-foreground">
-            <span className="font-mono text-[2.75rem] font-semibold leading-none text-foreground">
-              <Placeholder hint="điểm Google Maps thật">4.9</Placeholder>
-            </span>
-            <span>
-              trên Google Maps
-              <br />
-              200+
-            </span>
+          <div className="border-t border-border-strong py-5">
+            <ArrowLink href={CONTACT.maps} external>Xem đánh giá trên Google Maps</ArrowLink>
           </div>
         </div>
 

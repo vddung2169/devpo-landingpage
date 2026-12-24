@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { BuySteps } from "./components/home/buy-steps";
 import { CategoryBand } from "./components/home/category-band";
 import { Closing } from "./components/home/closing";
-import { ContactDock } from "./components/home/contact-dock";
 import { CustomerProof } from "./components/home/customer-proof";
 import { FaqStore } from "./components/home/faq-store";
 import { HomeHero } from "./components/home/home-hero";
@@ -23,9 +22,9 @@ export const metadata: Metadata = {
  * hero + so giá → cam kết → 3 dòng máy → máy có sẵn → Lock hay Quốc tế →
  * cách mua → công cụ → khách hàng → video → hỏi đáp + cửa hàng → CTA.
  *
- * Header dùng chung toàn site (app/components/header.tsx). Trang chủ có footer và
- * thanh liên hệ riêng; footer/bong bóng chat chung được ẩn ở "/" (xem conditional-chrome.tsx).
- * Nội dung tạm cần thay nằm trong app/components/home/home-data.ts và các <Placeholder>.
+ * Header dùng chung toàn site (app/components/header.tsx). Trang chủ có footer
+ * riêng; footer chung được ẩn ở "/" (xem conditional-chrome.tsx).
+ * Nội dung chữ nằm trong app/components/home/home-data.ts.
  */
 export default function Home() {
   return (
@@ -42,7 +41,6 @@ export default function Home() {
       <VideoPicks />
       <FaqStore />
       <Closing />
-      <ContactDock />
     </>
   );
 }

@@ -16,7 +16,7 @@ interface FilterChipsProps<T extends string> {
 }
 
 /**
- * FilterChips — dãy chip lọc bo tròn, dùng chung cho /products, /featured-products
+ * FilterChips — dãy chip lọc bo tròn, dùng chung cho /products
  * và /ipad. Trước đây mỗi trang tự dựng bằng <Button> với cỡ chữ và chiều cao
  * khác nhau, nên cùng một bộ lọc mà mỗi trang nhìn một kiểu.
  *

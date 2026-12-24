@@ -4,9 +4,9 @@ import { ToolPageLayout } from "@/components/cong-cu-mua-iphone/tool-page-layout
 import { TraGopSection } from "@/components/cong-cu-mua-iphone/tra-gop-section";
 
 export const metadata: Metadata = {
-  title: "Trả góp iPhone tại Dev Pồ — thẻ tín dụng, HD Saison, Mirae, Home Credit, TPBank, iCloud, SPayLater",
+  title: "Tính trả góp iPhone: thẻ tín dụng 0%, HD Saison",
   description:
-    "6 hình thức trả góp tại Dev Pồ: quẹt thẻ tín dụng (Apple Pay, online), HD Saison / Mirae, Home Credit lãi từ 0.89%, làm thẻ TPBank, iCloud/MDM cho khách nợ xấu và ví trả sau Shopee SPayLater. Tính nhanh tiền lãi, góp mỗi tháng.",
+    "Tính góp mỗi tháng, tiền lãi và tổng tiền khi mua iPhone: thẻ tín dụng 0% lãi, HD Saison, Mirae, Home Credit, TPBank và SPayLater.",
   alternates: { canonical: "/cong-cu-mua-iphone/tra-gop" },
 };
 

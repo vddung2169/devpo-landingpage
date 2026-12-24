@@ -5,7 +5,7 @@ const PROMISES = [
     desc: "Cho máy Lock, kể cả sau khi cập nhật iOS",
   },
   { title: "Free ship", desc: "Giao toàn quốc, kiểm hàng khi nhận" },
-  { title: "Trả góp 0%", desc: "Qua thẻ tín dụng và app tài chính" },
+  { title: "Trả góp 0%", desc: "Qua thẻ tín dụng, phí tuỳ ngân hàng" },
 ];
 
 /** Dải 4 cam kết, đứng yên (thay cho thanh chữ chạy). */

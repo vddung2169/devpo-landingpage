@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 
 import { priceToNumber, products, type ProductCategory } from "@/data/products";
 import { cn, formatVND } from "@/lib/utils";
-import { Placeholder } from "./placeholder";
 import styles from "./home.module.css";
 
 interface Line {
@@ -19,21 +18,21 @@ const LINES: Line[] = [
   {
     category: "lock",
     name: "iPhone Lock",
-    pitch: "Đời cao, giá mềm. Sim ghép cài sẵn, fix lỗi trọn đời.",
+    pitch: "Đời cao, giá mềm. Shop xử lý sim sẵn, fix lỗi sim trọn đời.",
     image: "/products/17promax.png",
-    href: "/featured-products",
+    href: "/iphonelock",
   },
   {
     category: "quocte",
     name: "iPhone Quốc tế",
     pitch: "Lắp sim Viettel, Mobi, Vina là dùng. Không cần sim ghép.",
     image: "/products/16promax.png",
-    href: "/featured-products",
+    href: "/iphone-quoc-te",
   },
   {
     category: "ipad",
     name: "iPad",
-    pitch: "Pro, Air, Mini, Gen. Bản Wi-Fi và 4G, ghi rõ trên từng máy.",
+    pitch: "Pro, Air và Gen. Bản Wi-Fi và 4G, ghi rõ trên từng máy.",
     image: "/products/ipadair5.png",
     href: "/ipad",
   },
@@ -105,9 +104,7 @@ export function CategoryBand() {
                           </span>
                         </>
                       ) : (
-                        <Placeholder hint="danh sách và giá máy Quốc tế">
-                          Cần bổ sung giá
-                        </Placeholder>
+                        "Nhắn Zalo báo giá"
                       )}
                     </span>
                   </span>

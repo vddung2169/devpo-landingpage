@@ -6,7 +6,6 @@ import { Price } from "@/components/ds/price";
 import {
   InstallmentBadge,
   ProductBadge,
-  SaleBadge,
   hasDiscount,
 } from "@/components/ds/product-badge";
 import {
@@ -75,13 +74,12 @@ export function ProductCard({ product, priority, className }: ProductCardProps) 
           priority={priority}
           loading={priority ? undefined : "lazy"}
           sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, (max-width: 1279px) 30vw, 23vw"
-          className="object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-[1.04] sm:p-7"
+          className="product-photo object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
         {/* Nhãn trạng thái — tối đa 2 nhãn để không che mất máy */}
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1">
           {product.badge && <ProductBadge label={product.badge} />}
-          {discounted && <SaleBadge />}
         </div>
       </div>
 

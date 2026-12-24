@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { policies } from "@/data/policies";
 import { SALE_GROUPS, SHOP_LINKS_PAGE } from "@/data/sale-groups";
 import { CONTACT } from "./home-data";
 
 const FOOTER_GROUPS = [
-  { title: "Mua máy", links: [["iPhone Lock", "/featured-products"], ["iPad", "/ipad"], ["Đặt cọc iPhone 18 Pro", "/dat-coc-18pro"], ["Tính trả góp", "/cong-cu-mua-iphone/tra-gop"]] },
-  { title: "Hỗ trợ", links: [["Fix lỗi iPhone Lock", "/fix-loi"], ["Mã IMSI nhà mạng", "/imsi-codes"], ["Bypass MDM", "/cong-cu-mua-iphone/bypass-mdm"]] },
+  { title: "Mua máy", links: [["iPhone Lock", "/iphonelock"], ["iPhone Quốc tế", "/iphone-quoc-te"], ["iPad", "/ipad"], ["Tính trả góp", "/cong-cu-mua-iphone/tra-gop"]] },
+  { title: "Hỗ trợ", links: [["Fix lỗi iPhone Lock", "/fix-loi"], ["Mã IMSI nhà mạng", "/imsi-codes"], ["Bypass MDM", "/cong-cu-mua-iphone/bypass-mdm"], ...policies.map((p) => [p.title, `/chinh-sach/${p.slug}`])] },
   { title: "Nhóm deal hot", links: [...SALE_GROUPS.map((g) => [g.name, g.href]), ["Toàn bộ thông tin shop", SHOP_LINKS_PAGE]] },
   { title: "Theo dõi", links: [["TikTok", CONTACT.tiktok], ["YouTube", CONTACT.youtube], ["Facebook", CONTACT.facebook]] },
 ];
@@ -29,7 +30,7 @@ export function Closing() {
         </div>
       </section>
 
-      <footer className="border-t border-primary-foreground/15 pb-28 pt-12 text-[0.875rem] lg:pb-12">
+      <footer className="border-t border-primary-foreground/15 pb-12 pt-12 text-[0.875rem]">
         <div className="container-page grid grid-cols-2 gap-8 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
           <div className="col-span-2 lg:col-span-1">
             <Image src="/devpo_logo_white.png" alt="Dev Pồ" width={137} height={56} className="mb-3 h-7 w-auto dark:invert" />

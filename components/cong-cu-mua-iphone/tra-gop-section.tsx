@@ -29,7 +29,6 @@ import {
   bankCreditCardOptions,
   calcHdSaisonMirae,
   calcHomeCredit,
-  calcICloud,
   DEFAULT_LOAN_AMOUNT,
   formatRate,
   HOME_CREDIT_MIN_DOWN_PAYMENT,
@@ -37,9 +36,8 @@ import {
   homeCreditTerms,
   HD_MIRAE_MIN_DOWN_PAYMENT,
   hdSaisonMiraeTerms,
-  ICLOUD_MIN_DOWN_PAYMENT,
+  ICLOUD_CONTACT_NOTE,
   PAYMENT_METHODS,
-  icloudTerms,
   TRA_GOP_DISCLAIMER,
   type TraGopMethod,
 } from "@/lib/tra-gop-data";
@@ -51,12 +49,11 @@ const MAX_LOAN = 40_000_000;
 const STEP_LOAN = 500_000;
 
 export function TraGopSection() {
-  const [method, setMethod] = useState<TraGopMethod>("hd-mirae");
+  const [method, setMethod] = useState<TraGopMethod>("the-tin-dung");
   const [loanAmount, setLoanAmount] = useState(DEFAULT_LOAN_AMOUNT);
 
   // Kỳ hạn được lưu riêng theo từng hình thức có tính toán
   const [hdMonths, setHdMonths] = useState<string>("12");
-  const [icloudMonths, setIcloudMonths] = useState<string>("3");
   const [hcMonths, setHcMonths] = useState<string>("12");
   const [hcRate, setHcRate] = useState<string>(String(HOME_CREDIT_RATES[0]));
 
@@ -117,6 +114,9 @@ export function TraGopSection() {
       <div id="tra-gop-chi-tiet" className="mt-8 scroll-mt-24">
         <Tabs value={method} onValueChange={(v) => setMethod(v as TraGopMethod)}>
           <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-5">
+            <TabsTrigger value="the-tin-dung" className="cursor-pointer py-2">
+              Thẻ tín dụng / TPBank
+            </TabsTrigger>
             <TabsTrigger value="hd-mirae" className="cursor-pointer py-2">
               HD Saison / Mirae Asset
             </TabsTrigger>
@@ -125,9 +125,6 @@ export function TraGopSection() {
             </TabsTrigger>
             <TabsTrigger value="icloud" className="cursor-pointer py-2">
               Qua iCloud / MDM
-            </TabsTrigger>
-            <TabsTrigger value="the-tin-dung" className="cursor-pointer py-2">
-              Thẻ tín dụng / TPBank
             </TabsTrigger>
             <TabsTrigger value="spaylater" className="cursor-pointer py-2">
               Shopee SPayLater
@@ -191,25 +188,9 @@ export function TraGopSection() {
           </TabsContent>
 
           <TabsContent value="icloud" className="mt-6">
-            <CalculatorCard
-              loanAmount={loanAmount}
-              onLoanChange={setLoanAmount}
-              clampLoan={clampLoan}
-            >
-              <TermSelect
-                label="Kỳ hạn (1–6 tháng)"
-                value={icloudMonths}
-                onChange={setIcloudMonths}
-                options={icloudTerms.map((m) => ({
-                  value: String(m),
-                  label: `${m} tháng`,
-                }))}
-              />
-              <ResultPanel
-                note={`Lãi 8%/tháng trên nợ gốc × ${icloudMonths} tháng. Cần trả trước tối thiểu ${ICLOUD_MIN_DOWN_PAYMENT * 100}% giá trị máy. Hỗ trợ khách nợ xấu, nợ chú ý.`}
-                result={calcICloud(loanAmount, Number(icloudMonths))}
-              />
-            </CalculatorCard>
+            <p className="rounded-media bg-surface p-5 text-body text-muted-foreground shadow-sm sm:p-6">
+              {ICLOUD_CONTACT_NOTE}
+            </p>
           </TabsContent>
 
           {/* --- Hình thức 3: bảng tham khảo tĩnh --- */}

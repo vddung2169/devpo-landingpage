@@ -22,6 +22,11 @@ import {
 type LineFilter = IpadLine | "all";
 type ConnectivityFilter = "all" | "wifi" | "cellular";
 
+// Chỉ hiện dòng máy đang có hàng: thêm iPad Mini vào data là nút lọc tự hiện lại.
+const availableLines = ipadLines.filter(
+  (l) => l.value === "all" || ipadProducts.some((p) => p.ipadLine === l.value),
+);
+
 export function IpadGrid() {
   const [line, setLine] = useState<LineFilter>("all");
   const [connectivity, setConnectivity] = useState<ConnectivityFilter>("all");
@@ -146,7 +151,7 @@ export function IpadGrid() {
           <FilterChips
             showLabel
             label="Dòng máy"
-            options={ipadLines.map((l) => ({ value: l.value, label: l.label }))}
+            options={availableLines.map((l) => ({ value: l.value, label: l.label }))}
             active={line}
             onChange={setLine}
           />

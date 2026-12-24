@@ -12,7 +12,7 @@ const SITE_URL = "https://www.devpo.vn";
 export const metadata: Metadata = {
   title: "Hướng dẫn fix lỗi iPhone Lock — Không dịch vụ, không có sim",
   description:
-    "Hướng dẫn fix lỗi iPhone Lock chi tiết theo từng loại máy: sim ghép, độ CNC EID và độ E-Sim EID. Xử lý lỗi Không dịch vụ, Không có sim, Sim không hợp lệ ngay tại nhà.",
+    "Fix lỗi iPhone Lock báo Không dịch vụ, Không có sim, Sim không hợp lệ ngay tại nhà. Hướng dẫn riêng cho máy sim ghép, độ CNC EID và E-Sim EID.",
   keywords: [
     "fix lỗi iphone lock",
     "iphone lock không dịch vụ",
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     title: "Hướng dẫn fix lỗi iPhone Lock | Dev Pồ",
     description:
       "Fix lỗi Không dịch vụ, Không có sim, Sim không hợp lệ cho iPhone Lock dùng sim ghép, độ CNC EID và độ E-Sim EID.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Hướng dẫn fix lỗi iPhone Lock" }],
   },
 };
 
@@ -74,6 +75,7 @@ export default function FixLoiPage() {
         icon={Wrench}
         parent={null}
         sideBanners="/fix-loi"
+        popup={false}
         title="Hướng dẫn fix lỗi iPhone Lock"
         description="Máy báo Không dịch vụ, Không có sim hay Sim không hợp lệ? Chọn đúng loại máy và lỗi đang gặp, làm lần lượt các cách bên dưới — phần lớn trường hợp tự xử lý được tại nhà trong vài phút."
       >

@@ -3,14 +3,17 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/ds/section";
+import { Section, SectionHeader } from "@/components/ds/section";
 import { FaqSection } from "@/components/FaqSection";
-import { IphoneLockQuiz } from "./quiz";
+import { JsonLd, breadcrumbSchema } from "@/components/seo/JsonLd";
+import { LOCK_SAVING_RANGE } from "@/lib/lock-savings";
+import { ProductList } from "../components/product-list";
+import { ProductQuiz } from "../components/product-quiz";
 
 export const metadata: Metadata = {
-  title: "iPhone Lock TP.HCM - Giá tốt, bảo hành lỗi sim ghép trọn đời",
+  title: "iPhone Lock TP.HCM - Bảng giá, fix lỗi sim trọn đời",
   description:
-    "Mua iPhone Lock giá rẻ, uy tín tại TP. Hồ Chí Minh. Dev Pồ chuyên iPhone Lock Nhật/Mỹ zin nguyên bản, ghép sim ổn định, fix lỗi & bảo hành trọn đời. Tư vấn iPhone Lock miễn phí.",
+    "Bảng giá iPhone Lock tại Dev Pồ, Tân Bình, TP.HCM. Máy zin nguyên bản, xử lý sim sẵn trước khi giao, fix lỗi sim ghép miễn phí trọn đời.",
   keywords: [
     "iphone lock",
     "iphone lock hcm",
@@ -31,6 +34,7 @@ export const metadata: Metadata = {
     title: "iPhone Lock TP.HCM - Giá tốt, bảo hành trọn đời | Dev Pồ",
     description:
       "Mua iPhone Lock giá rẻ, uy tín tại TP. Hồ Chí Minh. Ghép sim ổn định, fix lỗi & bảo hành trọn đời tại Dev Pồ.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "iPhone Lock tại Dev Pồ" }],
   },
 };
 
@@ -40,8 +44,7 @@ export const metadata: Metadata = {
 const IPHONE_LOCK_FAQS = [
   {
     question: "iPhone Lock là gì?",
-    answer:
-      "iPhone Lock là máy bị khóa mạng bởi nhà mạng nước ngoài (Nhật, Mỹ...), cần dùng sim ghép để hoạt động tại Việt Nam. Giá iPhone Lock thường rẻ hơn bản Quốc tế 20-40% với cùng cấu hình.",
+    answer: `iPhone Lock là máy bị nhà mạng nước ngoài (Nhật, Mỹ...) khoá mạng, cần sim ghép hoặc độ EID để dùng sim Việt Nam. Dev Pồ xử lý sim sẵn trước khi giao. Cùng đời, cùng dung lượng, máy Lock tại Dev Pồ rẻ hơn máy Quốc tế ${LOCK_SAVING_RANGE} đồng.`,
   },
   {
     question: "Mua iPhone Lock ở TP.HCM chỗ nào uy tín?",
@@ -56,7 +59,7 @@ const IPHONE_LOCK_FAQS = [
 ];
 
 const REASONS = [
-  "iPhone Lock giá rẻ hơn bản Quốc tế 20-40% với cùng cấu hình, máy zin nguyên bản.",
+  `Rẻ hơn bản Quốc tế ${LOCK_SAVING_RANGE} đồng tuỳ đời, máy zin nguyên bản.`,
   "Ghép sim ổn định, sóng khỏe, hỗ trợ fix lỗi sim ghép miễn phí sau khi cập nhật iOS.",
   "Bảo hành lỗi sim ghép trọn đời, đổi trả rõ ràng, minh bạch.",
   "Cửa hàng iPhone Lock uy tín tại TP. Hồ Chí Minh, tư vấn tận tâm trước và sau khi mua.",
@@ -65,6 +68,13 @@ const REASONS = [
 export default function IphoneLockPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Trang chủ", url: "https://www.devpo.vn" },
+          { name: "iPhone Lock", url: "https://www.devpo.vn/iphonelock" },
+        ])}
+      />
+
       {/* Hero SEO — chứa H1 nhắm từ khóa chính "iPhone Lock" */}
       <Section tone="surface" containerClassName="max-w-3xl text-center">
         <h1 className="text-h1 text-balance text-foreground">
@@ -83,16 +93,31 @@ export default function IphoneLockPage() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg">
-            <Link href="/products">Xem iPhone Lock đang bán</Link>
+            <Link href="#danh-sach">Xem iPhone Lock đang bán</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="#quiz">Làm trắc nghiệm tư vấn</Link>
+            <Link href="#quiz">Chưa biết chọn đời nào?</Link>
           </Button>
         </div>
       </Section>
 
+      <Section id="danh-sach" tone="plain" size="sm" className="scroll-mt-20">
+        <SectionHeader
+          title="iPhone Lock đang bán"
+          description="Giá đã gồm xử lý sim. Nhắn Zalo để hỏi màu và dung lượng còn hàng."
+        />
+        <ProductList category="lock" />
+      </Section>
+
       {/* Trắc nghiệm tư vấn chọn máy */}
-      <IphoneLockQuiz />
+      <Section id="quiz" tone="surface" containerClassName="max-w-4xl">
+        <SectionHeader
+          align="center"
+          title="Chọn đời máy hợp với bạn"
+          description="Trả lời 3 câu, Dev Pồ gợi ý máy theo ngân sách và nhu cầu."
+        />
+        <ProductQuiz />
+      </Section>
 
       {/* Nội dung SEO — vì sao chọn iPhone Lock tại Dev Pồ */}
       <Section tone="plain" containerClassName="max-w-3xl">

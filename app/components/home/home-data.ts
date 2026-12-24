@@ -23,18 +23,7 @@ export const COMPARE_MODELS: CompareModel[] = [
   { slug: "iphone-14-pro-max-lock", internationalSlug: "iphone-14-pro-max-quoc-te", label: "14 Pro Max" },
 ];
 
-export const CONTACT = {
-  /** Số chính của cửa hàng (Dun xác nhận 21/11/2026) */
-  phone: "0909 097 177",
-  tel: "tel:0909097177",
-  zalo: "https://zalo.me/4289073059490896771",
-  messenger: "https://www.messenger.com/channel/61576332353912",
-  facebook: "https://www.facebook.com/share/1H5cf45rLH/?mibextid=wwXIfr",
-  tiktok: "https://www.tiktok.com/@devpo_iphone",
-  youtube: "https://youtube.com/@devpo-iphonehcm",
-  address: "3/39A Bình Giã, Phường Tân Bình, TP.HCM",
-  maps: "https://maps.app.goo.gl/nerdwNtA6Q3Qv45j7",
-};
+export { CONTACT } from "@/data/contact";
 
 /** Lời khách — Dun cung cấp 29/11/2026 */
 export const REVIEW_QUOTES = [
@@ -166,11 +155,11 @@ export const TOOLS = [
   },
 ] as const;
 
-/** 6 câu hỏi khách hay nhắn nhất. `placeholder` = câu trả lời đang chờ bổ sung */
+/** Những câu khách hay nhắn nhất */
 export const TOP_FAQS = [
   {
     q: "iPhone Lock có dùng được sim Việt Nam không?",
-    a: "Dùng được bình thường như máy Quốc tế: nghe gọi, nhắn tin, 4G/5G như máy Quốc tế. Không giới hạn bất cứ tính năng gì",
+    a: "Dùng được bình thường: nghe gọi, nhắn tin, 4G/5G. Dev Pồ xử lý sim sẵn (sim ghép hoặc độ EID tuỳ máy) trước khi giao, bạn chỉ việc lắp sim.",
   },
   {
     q: "Cập nhật iOS xong bị mất sóng thì sao?",
@@ -178,11 +167,11 @@ export const TOP_FAQS = [
   },
   {
     q: "Mua online có được kiểm tra máy trước không?",
-    a: "Có luôn ạ, Dev Pồ gửi video máy thật trước khi chốt, và bạn kiểm tra máy khi nhận hàng.",
+    a: "Có luôn ạ, Dev Pồ gửi video máy thật trước khi chốt, và bạn kiểm tra máy khi nhận hàng. Kiểm tra trước khi thanh toán tuỳ đơn vị vận chuyển.",
   },
   {
     q: "Có trả góp không?",
-    a: "Có trả góp 0% qua thẻ tín dụng và các app tài chính. Nhắn Zalo để được tính gói phù hợp.",
+    a: "Có. Trả góp 0% áp dụng qua thẻ tín dụng, phí chuyển đổi tuỳ ngân hàng. Góp qua công ty tài chính thì có lãi. Nhắn Zalo để được tính gói phù hợp.",
   },
   {
     q: "Làm sao kiểm tra máy là hàng zin?",

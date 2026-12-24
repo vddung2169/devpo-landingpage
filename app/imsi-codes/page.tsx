@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Bảng mã IMSI iPhone Lock mới nhất 2026",
   alternates: { canonical: "/imsi-codes" },
   description:
-    "Tổng hợp đầy đủ mã IMSI, TMSI, GID1, GID2 của tất cả nhà mạng trên thế giới (AT&T, T-Mobile, Verizon, JP Docomo, Softbank...). Hướng dẫn fix lỗi iPhone Lock cực nhanh.",
+    "Bảng mã IMSI, GID1, GID2 của các nhà mạng AT&T, T-Mobile, Verizon, Docomo, Softbank... dùng khi ghép sim và fix lỗi iPhone Lock.",
   keywords: [
     "imsi",
     "tmsi",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function ImsiCodesPage() {
   return (
-    <WithSideBanners currentPath="/imsi-codes">
+    <WithSideBanners currentPath="/imsi-codes" popup={false}>
       <CarrierTable />
 
       <Section tone="surface" containerClassName="max-w-4xl">

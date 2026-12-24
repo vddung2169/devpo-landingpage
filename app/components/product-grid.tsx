@@ -10,6 +10,7 @@ import {
   products,
   type ProductCategory,
 } from "@/data/products";
+import { normalize } from "@/lib/normalize";
 import { ProductCard } from "./product-card";
 
 type Filter = ProductCategory | "all";
@@ -24,14 +25,12 @@ export function ProductGrid() {
         const matchCategory =
           activeCategory === "all" || product.category === activeCategory;
 
-        const target =
-          `${product.name} ${categoryLabel[product.category]} ${product.storage}`
-            .toLowerCase()
-            .replace(/\s+/g, "");
-        const matchSearch = searchQuery
-          .toLowerCase()
-          .trim()
-          .split(/\s+/)
+        // Bỏ dấu và khoảng trắng: gõ "quoc te" hay "promax" đều ra máy
+        const target = normalize(
+          `${product.name} ${categoryLabel[product.category]} ${product.storage}`,
+        ).replace(/\s+/g, "");
+        const matchSearch = normalize(searchQuery)
+          .split(" ")
           .every((term) => target.includes(term));
 
         return matchCategory && matchSearch;

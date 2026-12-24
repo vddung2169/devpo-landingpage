@@ -47,19 +47,19 @@ export const storeSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/devpo_logo.jpg`,
   image: `${SITE_URL}/og-image.jpg`,
-  telephone: "+84399208037",
+  telephone: "+84909097177",
   // Số phụ – khai báo thêm qua contactPoint
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+84399208037",
+      telephone: "+84909097177",
       contactType: "sales",
       areaServed: "VN",
       availableLanguage: ["vi"],
     },
     {
       "@type": "ContactPoint",
-      telephone: "+84909097177",
+      telephone: "+84399208037",
       contactType: "customer support",
       areaServed: "VN",
       availableLanguage: ["vi"],

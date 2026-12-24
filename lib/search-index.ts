@@ -5,6 +5,8 @@
 // Dữ liệu build sẵn tại module-load nên tìm kiếm chạy tức thì, không cần API.
 // =============================================================================
 
+import { normalize } from "@/lib/normalize";
+import { policies } from "@/data/policies";
 import { products, categoryLabel } from "@/data/products";
 import { guides, guideCategoryLabel, getGuidePath } from "@/data/guides";
 
@@ -24,21 +26,6 @@ export interface SearchDoc {
   haystack: string;
 }
 
-/**
- * Chuẩn hoá chuỗi tiếng Việt để so khớp không phân biệt dấu / hoa-thường:
- * bỏ dấu thanh, đổi đ → d, gộp khoảng trắng. Nhờ vậy gõ "cam nang" vẫn ra
- * "Cẩm nang", "iphone 17" vẫn ra "iPhone 17 Pro Max".
- */
-export function normalize(input: string): string {
-  return input
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "") // bỏ dấu thanh
-    .replace(/đ/g, "d")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 // Các trang tĩnh quan trọng — để người dùng nhảy nhanh tới điểm đến
 const staticPages: Omit<SearchDoc, "haystack">[] = [
   {
@@ -51,15 +38,36 @@ const staticPages: Omit<SearchDoc, "haystack">[] = [
   {
     id: "page-products",
     type: "page",
-    title: "Sản phẩm nổi bật",
+    title: "Tất cả sản phẩm",
     subtitle: "Danh sách iPhone Lock, Quốc tế và iPad",
-    href: "/featured-products",
+    href: "/products",
+  },
+  {
+    id: "page-iphone-lock",
+    type: "page",
+    title: "iPhone Lock",
+    subtitle: "Danh sách và giá iPhone Lock đang bán",
+    href: "/iphonelock",
+  },
+  {
+    id: "page-iphone-quoc-te",
+    type: "page",
+    title: "iPhone Quốc tế",
+    subtitle: "Danh sách và giá iPhone Quốc tế đang bán",
+    href: "/iphone-quoc-te",
+  },
+  {
+    id: "page-meo",
+    type: "page",
+    title: "Mẹo iPhone iPad",
+    subtitle: "Mẹo hay: video thủ thuật ngắn, làm theo được ngay",
+    href: "/meo-iphone-ipad",
   },
   {
     id: "page-ipad",
     type: "page",
     title: "iPad cũ giá tốt",
-    subtitle: "iPad Pro, Air, Mini, Gen — lọc theo dòng máy, Wi-Fi/Cellular, dung lượng",
+    subtitle: "iPad Pro, Air, Gen, lọc theo dòng máy, Wi-Fi/Cellular, dung lượng",
     href: "/ipad",
   },
   {
@@ -101,14 +109,14 @@ const staticPages: Omit<SearchDoc, "haystack">[] = [
     id: "page-tools-tra-gop",
     type: "page",
     title: "Công cụ tính trả góp iPhone",
-    subtitle: "Ước tính lãi & tổng tiền: HD Saison, Home Credit, iCloud, thẻ tín dụng",
+    subtitle: "Ước tính lãi & tổng tiền: thẻ tín dụng 0%, HD Saison, Home Credit",
     href: "/cong-cu-mua-iphone/tra-gop",
   },
   {
     id: "page-tools-bypass-mdm",
     type: "page",
     title: "Bypass MDM iPhone/iPad",
-    subtitle: "Tải tool & hướng dẫn skip khoá quản lý từ xa",
+    subtitle: "Hướng dẫn skip khoá quản lý từ xa",
     href: "/cong-cu-mua-iphone/bypass-mdm",
   },
   {
@@ -158,6 +166,18 @@ export const searchIndex: SearchDoc[] = [
     ),
   ),
   ...staticPages.map((p) => toDoc(p)),
+  ...policies.map((p) =>
+    toDoc(
+      {
+        id: `policy-${p.slug}`,
+        type: "page",
+        title: p.title,
+        subtitle: p.summary,
+        href: `/chinh-sach/${p.slug}`,
+      },
+      ["chính sách"],
+    ),
+  ),
 ];
 
 export interface SearchResult extends SearchDoc {

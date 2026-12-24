@@ -12,9 +12,9 @@ import { ipadProducts } from "@/data/products";
 import { IpadGrid } from "./ipad-grid";
 
 export const metadata: Metadata = {
-  title: "iPad cũ giá tốt TP.HCM - iPad Pro, Air, Mini, Gen nguyên zin",
+  title: "iPad cũ giá tốt TP.HCM - iPad Pro, Air, Gen nguyên zin",
   description:
-    "Mua iPad cũ giá tốt tại TP.HCM: iPad Pro, iPad Air, iPad Mini và iPad Gen nguyên zin. Lọc nhanh theo dòng máy, bản Wi-Fi hay Wi-Fi + Cellular, dung lượng và tình trạng máy. Kiểm tra iCloud, bảo hành tại cửa hàng, trả góp 0% tại Dev Pồ.",
+    "iPad Pro, iPad Air và iPad Gen cũ nguyên zin tại TP.HCM. Lọc theo Wi-Fi, Cellular, dung lượng. Kiểm tra iCloud, bảo hành tại cửa hàng Dev Pồ.",
   keywords: [
     "ipad cũ",
     "ipad cũ giá rẻ",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     url: "https://www.devpo.vn/ipad",
     siteName: "Dev Pồ - DevpoStore",
-    title: "iPad cũ giá tốt TP.HCM - iPad Pro, Air, Mini, Gen | Dev Pồ",
+    title: "iPad cũ giá tốt TP.HCM - iPad Pro, Air, Gen | Dev Pồ",
     description:
       "iPad cũ nguyên zin tại Dev Pồ: lọc theo dòng máy, Wi-Fi / Cellular, dung lượng và tình trạng. Kiểm tra iCloud kỹ, bảo hành tại cửa hàng, trả góp 0%.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "iPad cũ giá tốt tại Dev Pồ" }],
@@ -88,7 +88,7 @@ const collectionSchema = {
   url: `${SITE_URL}/ipad`,
   name: "iPad cũ giá tốt tại Dev Pồ",
   description:
-    "Danh mục iPad Pro, iPad Air, iPad Mini và iPad Gen cũ nguyên zin tại TP.HCM, lọc theo dòng máy, kết nối Wi-Fi / Cellular, dung lượng và tình trạng máy.",
+    "Danh mục iPad Pro, iPad Air và iPad Gen cũ nguyên zin tại TP.HCM, lọc theo dòng máy, kết nối Wi-Fi / Cellular, dung lượng và tình trạng máy.",
   mainEntity: {
     "@type": "ItemList",
     numberOfItems: ipadProducts.length,
@@ -144,7 +144,7 @@ export default function IpadPage() {
           iPad cũ giá tốt TP. Hồ Chí Minh
         </h1>
         <p className="text-lead mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
-          iPad Pro, iPad Air, iPad Mini và iPad Gen đã qua kiểm tra kỹ màn hình,
+          iPad Pro, iPad Air và iPad Gen đã qua kiểm tra kỹ màn hình,
           cảm ứng, pin, khe SIM và tình trạng iCloud. Lọc nhanh theo dòng máy,
           bản Wi-Fi hay Wi-Fi + Cellular, dung lượng và tình trạng máy để tìm
           đúng chiếc hợp với bạn.
@@ -253,7 +253,7 @@ export default function IpadPage() {
             Giá iPad cũ dao động theo tình trạng máy và dung lượng, nên bảng giá
             trên trang là mức khởi điểm. Nhắn Zalo để được báo giá chính xác theo
             đúng cấu hình bạn cần, kèm tư vấn nên lấy bản Wi-Fi hay Cellular. Cửa
-            hàng hỗ trợ trả góp 0%, giao hàng toàn quốc và bảo hành tại cửa hàng.
+            hàng hỗ trợ trả góp 0% qua thẻ tín dụng, giao hàng toàn quốc và bảo hành tại cửa hàng.
           </p>
         </div>
 

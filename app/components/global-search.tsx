@@ -18,6 +18,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
+import { OPEN_SEARCH_EVENT } from "./open-search-button";
 import {
   searchDocs,
   searchIndex,
@@ -35,7 +36,7 @@ const TYPE_META: Record<
   page: { label: "Trang", icon: FileText },
 };
 
-// Thứ tự hiển thị nhóm trong kết quả
+// Thứ tự hiển thị nhóm gợi ý; khi đang tìm thì nhóm khớp nhất lên trước
 const GROUP_ORDER: SearchDocType[] = ["product", "guide", "page"];
 
 // Gợi ý khi ô tìm kiếm còn trống: vài trang tĩnh + sản phẩm/bài viết đầu tiên
@@ -62,15 +63,25 @@ export function GlobalSearch() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Trang 404 mở ô tìm kiếm qua sự kiện này
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
+  }, []);
+
   // Reset truy vấn mỗi khi đóng để lần mở sau bắt đầu sạch
   useEffect(() => {
     if (!open) setQuery("");
   }, [open]);
 
   const results = useMemo(() => {
-    const docs = query.trim() ? searchDocs(query, 12) : SUGGESTIONS;
+    const searching = query.trim().length > 0;
+    const docs = searching ? searchDocs(query, 12) : SUGGESTIONS;
+    // docs đã xếp theo điểm, nên nhóm của kết quả đầu tiên là nhóm khớp nhất
+    const order = searching ? [...new Set(docs.map((d) => d.type))] : GROUP_ORDER;
     // Gom theo loại để render thành từng nhóm có tiêu đề
-    return GROUP_ORDER.map((type) => ({
+    return order.map((type) => ({
       type,
       items: docs.filter((d) => d.type === type),
     })).filter((g) => g.items.length > 0);

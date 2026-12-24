@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  Download,
   ShieldCheck,
   ImageOff,
   MessageCircle,
@@ -18,20 +17,15 @@ import {
 import { ZALO_LINK } from "@/data/products";
 
 // =============================================================================
-// Mục "Bypass MDM": nút tải tool (Google Drive) + hướng dẫn skip bằng hình ảnh.
+// Mục "Bypass MDM": nút nhắn Zalo hỗ trợ + hướng dẫn skip bằng hình ảnh.
 // =============================================================================
-
-// Link tải tool. Dùng dạng direct-download của Google Drive (bấm là tải luôn).
-// Đổi link: thay FILE_ID trong URL, hoặc để "#" nếu chưa cấu hình.
-const DRIVE_LINK: string =
-  "https://www.dropbox.com/scl/fo/sed30z0qncabuljsg6clz/ALrPSvmXCjxZuMlOb9ApYzE?rlkey=0oo2otuzezcy2wxp5rhu3yd6q&st=s0p1f3f0&dl=0";
 
 // Các bước hướng dẫn. Ảnh đặt trong /public/bypass-mdm/ theo tên đã khai báo.
 // Ảnh chưa có sẽ hiện ô placeholder, không làm vỡ layout.
 const STEPS: { title: string; desc: string; image: string }[] = [
   {
-    title: "Tải và giải nén tool",
-    desc: "Bấm nút tải phía trên để tải file zip từ Google Drive, sau đó giải nén ra thư mục trên máy tính.",
+    title: "Nhận và giải nén tool",
+    desc: "Nhắn Zalo để kỹ thuật Dev Pồ hỗ trợ tool phù hợp với máy của bạn, sau đó giải nén ra thư mục trên máy tính.",
     image: "/bypass-mdm/step-1.png",
   },
   {
@@ -61,8 +55,6 @@ const STEPS: { title: string; desc: string; image: string }[] = [
   },
 ];
 
-const isDriveConfigured = DRIVE_LINK !== "#" && DRIVE_LINK.length > 0;
-
 export function MdmBypass() {
   return (
     <div className="grid gap-6 rounded-media bg-surface p-5 shadow-sm sm:p-8">
@@ -73,7 +65,7 @@ export function MdmBypass() {
             <ShieldCheck className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="font-semibold text-foreground">Tool Bypass MDM</h3>
+            <h3 className="font-semibold text-foreground">Hỗ trợ Bypass MDM</h3>
             <p className="mt-1 text-sm text-muted-foreground">
               Bỏ qua màn hình khoá quản lý từ xa (Remote Management) trên iPhone/iPad
             </p>
@@ -83,25 +75,14 @@ export function MdmBypass() {
         <Button
           asChild
           size="lg"
-          className="h-12 w-full shrink-0 font-semibold sm:w-auto aria-disabled:pointer-events-none aria-disabled:opacity-50"
+          className="h-12 w-full shrink-0 font-semibold sm:w-auto"
         >
-          <a
-            href={DRIVE_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={!isDriveConfigured}
-          >
-            <Download className="mr-2 h-5 w-5" />
-            Tải tool MDM
+          <a href={ZALO_LINK} target="_blank" rel="noopener noreferrer">
+            <MessageCircle className="mr-2 h-5 w-5" />
+            Nhắn Zalo để được hỗ trợ
           </a>
         </Button>
       </div>
-
-      {!isDriveConfigured && (
-        <p className="-mt-2 text-center text-xs text-muted-foreground sm:text-left">
-          * Link tải đang được cập nhật.
-        </p>
-      )}
 
       {/* Hướng dẫn skip — accordion */}
       <div>

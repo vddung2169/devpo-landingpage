@@ -14,6 +14,7 @@ export function ToolPageLayout({
   parent = { href: "/cong-cu-mua-iphone", label: "Công cụ mua iPhone" },
   children,
   sideBanners,
+  popup = true,
 }: {
   eyebrow: string;
   title: string;
@@ -24,6 +25,8 @@ export function ToolPageLayout({
   children: React.ReactNode;
   /** Bật banner dọc hai bên (chỉ hiện trên màn hình ≥1440px). Truyền đường dẫn trang hiện tại. */
   sideBanners?: string;
+  /** Tắt cửa sổ quảng cáo ở màn nhỏ, dùng cho trang khách đang cần sửa máy. */
+  popup?: boolean;
 }) {
   return (
     <>
@@ -57,7 +60,7 @@ export function ToolPageLayout({
       {/* Dưới 1440px không có banner hai bên → chừa lề để nội dung không dính mép màn hình */}
       <div className="px-4 py-4 sm:px-6 min-[1440px]:px-0">
         {sideBanners ? (
-          <WithSideBanners currentPath={sideBanners}>
+          <WithSideBanners currentPath={sideBanners} popup={popup}>
             <Reveal>{children}</Reveal>
           </WithSideBanners>
         ) : (

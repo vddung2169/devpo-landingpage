@@ -12,6 +12,7 @@ export const metadata: Metadata = {
       "Để lại họ tên và số điện thoại để nhận vé may mắn. Kết quả công bố công khai tại Dev Pồ.",
     url: "/give-away",
     type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Giveaway Dev Pồ" }],
   },
 };
 

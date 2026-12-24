@@ -36,7 +36,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: guide.publishedAt,
       modifiedTime: guide.updatedAt,
-      images: [{ url: guide.imageUrl, width: 1200, height: 630, alt: guide.title }],
+      images: [{ url: guide.imageUrl, alt: guide.title }],
     },
     twitter: {
       card: "summary_large_image",

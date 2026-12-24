@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cẩm nang iPhone Lock & iPad - Hướng dẫn chọn máy, fix lỗi",
   description:
-    "Tổng hợp cẩm nang iPhone Lock (ghép sim, fix lỗi sim ghép, cập nhật iOS an toàn) và cẩm nang iPad (chọn dòng máy, dung lượng, Apple Pencil, kiểm tra iCloud) tại Dev Pồ.",
+    "Cẩm nang iPhone Lock: ghép sim, fix lỗi, cập nhật iOS. Cẩm nang iPad: chọn dòng máy, dung lượng, Apple Pencil và kiểm tra iCloud máy cũ.",
   alternates: { canonical: "/guides" },
 };
 

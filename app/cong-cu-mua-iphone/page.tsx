@@ -5,9 +5,9 @@ import { Calculator, ChevronRight, ShieldCheck, Sparkles } from "lucide-react";
 import { Breadcrumbs } from "@/components/ds/breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Công cụ mua iPhone thông minh — Trả góp, Bypass MDM & Tư vấn máy",
+  title: "Công cụ mua iPhone: trả góp, tư vấn chọn máy",
   description:
-    "Bộ công cụ mua iPhone tại Dev Pồ: tính trả góp iPhone, tool Bypass MDM (skip khoá quản lý từ xa) kèm hướng dẫn bằng hình ảnh và quiz tư vấn chọn máy 3 câu hỏi.",
+    "Công cụ miễn phí của Dev Pồ: tính trả góp iPhone, tư vấn chọn máy theo ngân sách với 3 câu hỏi và hướng dẫn Bypass MDM bằng hình ảnh.",
   alternates: { canonical: "/cong-cu-mua-iphone" },
 };
 
@@ -23,7 +23,7 @@ const TOOLS = [
     href: "/cong-cu-mua-iphone/bypass-mdm",
     icon: ShieldCheck,
     title: "Bypass MDM",
-    desc: "Tải tool & hướng dẫn skip khoá quản lý",
+    desc: "Hướng dẫn skip khoá quản lý từ xa",
   },
   {
     href: "/cong-cu-mua-iphone/tu-van-may",

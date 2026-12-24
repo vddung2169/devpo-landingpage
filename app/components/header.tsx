@@ -36,16 +36,14 @@ import {
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "./theme-toggle";
 import { GlobalSearch } from "./global-search";
+import { CONTACT } from "@/data/contact";
 import { SALE_GROUPS, SALE_PITCH, SHOP_LINKS_PAGE } from "@/data/sale-groups";
-
-/** Số chính của cửa hàng — hiện ở nút gọi trên header mọi trang. */
-const SHOP_PHONE = { label: "090909 7177", tel: "tel:0909097177" };
 
 /** Liên kết chính — mua máy trước, nội dung sau. "/#..." nhảy tới khối trên trang chủ. */
 const NAV_LINKS = [
-  { href: "/featured-products", label: "iPhone" },
+  { href: "/iphonelock", label: "iPhone Lock" },
+  { href: "/iphone-quoc-te", label: "iPhone Quốc tế" },
   { href: "/ipad", label: "iPad" },
-  { href: "/#lock", label: "Lock hay Quốc tế" },
   { href: "/guides", label: "Cẩm nang" },
   // xlOnly: màn 1024–1279px không đủ chỗ, mục này chỉ hiện từ 1280px (vẫn có ở footer)
   { href: "/meo-iphone-ipad", label: "Mẹo hay", xlOnly: true },
@@ -53,7 +51,10 @@ const NAV_LINKS = [
 ];
 
 /** Chỉ hiện trong menu mobile (desktop đã có ở footer) */
-const MOBILE_EXTRA_LINKS = [{ href: "/news", label: "Tin tức" }];
+const MOBILE_EXTRA_LINKS = [
+  { href: "/#lock", label: "Lock hay Quốc tế" },
+  { href: "/news", label: "Tin tức" },
+];
 
 // 3 công cụ con — dùng chung cho dropdown desktop lẫn menu mobile
 const TOOL_LINKS = [
@@ -140,7 +141,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full transform-gpu border-b border-border bg-background/95 md:backdrop-blur-xl md:supports-[backdrop-filter]:bg-background/85">
       <div className="site-header-bar container-page flex h-16 items-center justify-between gap-3 lg:h-18">
         {/* --- Logo + menu desktop --- */}
-        <div className="flex min-w-0 items-center gap-4 xl:gap-10">
+        <div className="flex min-w-0 items-center gap-2 xl:gap-6">
           <Link
             href="/"
             className="flex shrink-0 items-center rounded-md"
@@ -174,7 +175,7 @@ export function Header() {
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-2.5 py-2 text-body font-medium transition-colors xl:px-3",
+                  "rounded-full px-2 py-2 text-body font-medium transition-colors xl:px-2.5",
                   "xlOnly" in link && link.xlOnly && "hidden xl:inline-flex",
                   isActive(link.href)
                     ? "text-foreground"
@@ -190,7 +191,7 @@ export function Header() {
                 lên <body>, làm header sticky "rơi" về đầu trang khi đang cuộn
                 giữa trang -> menu bị đẩy ra ngoài màn hình, không bấm được. */}
             <DropdownMenu modal={false}>
-              <DropdownMenuTrigger className="group flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-body font-medium text-muted-foreground outline-none transition-colors hover:text-foreground data-[state=open]:text-foreground xl:px-3">
+              <DropdownMenuTrigger className="group flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-body font-medium text-muted-foreground outline-none transition-colors hover:text-foreground data-[state=open]:text-foreground xl:px-2.5">
                 Công cụ
                 <ChevronDown
                   className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180"
@@ -270,14 +271,14 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Nút gọi số chính — hiện số từ sm, thu về icon ở lg (nav desktop chiếm chỗ), hiện lại từ xl */}
+          {/* Nút gọi số chính — hiện số từ sm, thu về icon ở lg (nav desktop chiếm chỗ), hiện lại từ xl. Máy hẹp dưới 360px thì ẩn, đã có nút Gọi ở thanh dưới màn hình */}
           <a
-            href={SHOP_PHONE.tel}
-            aria-label={`Gọi Dev Pồ ${SHOP_PHONE.label}`}
-            className="inline-flex size-10 items-center justify-center gap-2 rounded-full bg-surface font-mono text-caption font-semibold text-foreground transition-colors hover:bg-surface-strong sm:size-auto sm:min-h-10 sm:px-4 lg:size-10 lg:px-0 xl:size-auto xl:px-4"
+            href={CONTACT.tel}
+            aria-label={`Gọi Dev Pồ ${CONTACT.phone}`}
+            className="inline-flex size-10 max-[359px]:hidden items-center justify-center gap-2 rounded-full bg-surface font-mono text-caption font-semibold text-foreground transition-colors hover:bg-surface-strong sm:size-auto sm:min-h-10 sm:px-4 lg:size-10 lg:px-0 xl:size-auto xl:px-4"
           >
             <Phone className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline lg:hidden xl:inline">{SHOP_PHONE.label}</span>
+            <span className="hidden sm:inline lg:hidden xl:inline">{CONTACT.phone}</span>
           </a>
 
           {/* Menu mobile dạng Sheet: cao hết màn hình, dễ chạm hơn dropdown nhỏ */}

@@ -144,11 +144,11 @@ export function PromoPopup({ products }: { products: PromoProduct[] }) {
 
           <div className="mt-3 grid grid-cols-2 gap-2 text-center text-[0.8125rem] font-semibold">
             <Link
-              href="/featured-products"
+              href="/products"
               onClick={() => handleOpenChange(false)}
               className="rounded-full border border-background/25 py-2.5 transition-colors hover:border-background/60"
             >
-              Tất cả iPhone
+              Tất cả máy
             </Link>
             <Link
               href="/ipad"

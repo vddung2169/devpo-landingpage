@@ -6,11 +6,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ProductCard } from "./product-card";
-import { priceToNumber, products, type ProductCategory } from "@/data/products";
+import { CONTACT } from "@/data/contact";
+import { priceToNumber, products, type Product, type ProductCategory } from "@/data/products";
+import { LOCK_SAVING_RANGE } from "@/lib/lock-savings";
 
 // ============================================================================
 // Quiz 3 câu: ngân sách -> nhu cầu sử dụng -> loại máy ưu tiên
-// -> chấm điểm toàn bộ sản phẩm (trừ iPad) và gợi ý 2 máy phù hợp nhất.
+// -> chỉ xét đúng loại máy khách chọn và máy có giá, ưu tiên trong ngân sách.
+// Không có máy trong ngân sách thì nói rõ, gợi ý máy gần nhất và máy Lock vừa tiền.
 // ============================================================================
 
 type BudgetKey = "under10" | "10to15" | "15to20" | "over20";
@@ -45,13 +48,13 @@ const NEED_OPTIONS: { key: NeedKey; label: string; desc: string }[] = [
 const CATEGORY_OPTIONS: { key: CategoryPref; label: string; desc: string }[] = [
   {
     key: "lock",
-    label: "iPhone Lock — giá tốt hơn",
-    desc: "Tiết kiệm 3–10 triệu, chấp nhận máy đã ghép sim.",
+    label: "iPhone Lock: giá tốt hơn",
+    desc: `Rẻ hơn Quốc tế ${LOCK_SAVING_RANGE} tuỳ đời, shop xử lý sim sẵn.`,
   },
   {
     key: "quocte",
-    label: "iPhone Quốc tế — ổn định tuyệt đối",
-    desc: "Cắm sim dùng ngay, không cần ghép sim.",
+    label: "iPhone Quốc tế: lắp sim là dùng",
+    desc: "Không cần xử lý sim, cập nhật iOS thoải mái.",
   },
   {
     key: "any",
@@ -60,38 +63,83 @@ const CATEGORY_OPTIONS: { key: CategoryPref; label: string; desc: string }[] = [
   },
 ];
 
-function scoreProduct(
-  priceFrom: string,
-  category: ProductCategory,
-  name: string,
-  budget: (typeof BUDGET_OPTIONS)[number],
-  need: NeedKey,
-  categoryPref: CategoryPref,
-): number {
-  let score = 0;
-  const price = priceToNumber(priceFrom);
+type Budget = (typeof BUDGET_OPTIONS)[number];
 
-  // Phù hợp ngân sách là yếu tố quan trọng nhất
-  if (price >= budget.min && price <= budget.max) {
-    score += 30;
-  } else {
-    const distance = price < budget.min ? budget.min - price : price - budget.max;
-    score -= Math.min(25, distance / 400_000);
+interface Suggestion {
+  product: Product;
+  reason: string;
+}
+
+const isPro = (p: Product) => /Pro/i.test(p.name);
+const isBig = (p: Product) => /(Plus|Pro Max)/i.test(p.name);
+
+function matchesNeed(p: Product, need: NeedKey): boolean {
+  if (need === "pro") return isPro(p);
+  if (need === "plus") return isBig(p);
+  return !isPro(p) && !isBig(p);
+}
+
+function inBudget(p: Product, budget: Budget): boolean {
+  const price = priceToNumber(p.priceFrom);
+  return price >= budget.min && price <= budget.max;
+}
+
+/** Số tiền lệch khỏi khoảng ngân sách, 0 nếu nằm trong khoảng. */
+function budgetGap(p: Product, budget: Budget): number {
+  const price = priceToNumber(p.priceFrom);
+  if (price < budget.min) return budget.min - price;
+  if (price > budget.max) return price - budget.max;
+  return 0;
+}
+
+function reasonFor(p: Product, budget: Budget, need: NeedKey): string {
+  const price = priceToNumber(p.priceFrom);
+  const money = inBudget(p, budget)
+    ? "Đúng tầm tiền"
+    : price < budget.min
+      ? "Rẻ hơn tầm tiền bạn chọn"
+      : "Cao hơn tầm tiền bạn chọn";
+  if (!matchesNeed(p, need)) return money;
+  const fit = {
+    pro: "dòng Pro, camera và chip mạnh",
+    plus: "màn hình lớn, pin lâu",
+    basic: "máy gọn, đủ dùng hằng ngày",
+  }[need];
+  return `${money}, ${fit}`;
+}
+
+function suggest(budget: Budget, need: NeedKey, pref: CategoryPref) {
+  const pick = (category: CategoryPref, count: number): Suggestion[] =>
+    products
+      .filter(
+        (p) =>
+          p.category !== "ipad" &&
+          priceToNumber(p.priceFrom) > 0 &&
+          (category === "any" || p.category === category),
+      )
+      .sort(
+        (a, b) =>
+          Number(inBudget(b, budget)) - Number(inBudget(a, budget)) ||
+          // Trong ngân sách thì xét nhu cầu trước; ngoài ngân sách thì xét giá trước
+          (inBudget(a, budget)
+            ? Number(matchesNeed(b, need)) - Number(matchesNeed(a, need))
+            : budgetGap(a, budget) - budgetGap(b, budget)) ||
+          // Cùng điều kiện: "tiết kiệm nhất" lấy máy rẻ hơn, còn lại lấy máy đời cao hơn
+          (need === "basic" ? 1 : -1) * (priceToNumber(a.priceFrom) - priceToNumber(b.priceFrom)),
+      )
+      .slice(0, count)
+      .map((product) => ({ product, reason: reasonFor(product, budget, need) }));
+
+  const items = pick(pref, 2);
+  if (pref !== "quocte" || items.some(({ product }) => inBudget(product, budget))) {
+    return { items, note: "" };
   }
 
-  // Loại máy ưu tiên
-  if (categoryPref === "any") score += 5;
-  else if (category === categoryPref) score += 20;
-  else score -= 15;
-
-  // Nhu cầu sử dụng, suy ra từ tên dòng máy
-  const isPro = /Pro/i.test(name);
-  const isPlus = /(Plus|Pro Max)/i.test(name);
-  if (need === "pro" && isPro) score += 15;
-  if (need === "plus" && isPlus) score += 15;
-  if (need === "basic" && !isPro && !isPlus) score += 15;
-
-  return score;
+  // Khách muốn máy Quốc tế nhưng không có máy trong tầm tiền: nói rõ, đưa thêm máy Lock
+  return {
+    items: [...items.slice(0, 1), ...pick("lock", 1)],
+    note: `Dev Pồ chưa có iPhone Quốc tế trong tầm ${budget.label.toLowerCase()}. Dưới đây là máy Quốc tế gần nhất, và một máy Lock vừa tầm tiền để bạn so.`,
+  };
 }
 
 export function ProductQuiz() {
@@ -100,18 +148,10 @@ export function ProductQuiz() {
   const [needKey, setNeedKey] = useState<NeedKey | null>(null);
   const [categoryPref, setCategoryPref] = useState<CategoryPref | null>(null);
 
-  const recommendations = useMemo(() => {
-    if (!budgetKey || !needKey || !categoryPref) return [];
-    const budget = BUDGET_OPTIONS.find((b) => b.key === budgetKey)!;
-    return products
-      .filter((p) => p.category !== "ipad")
-      .map((p) => ({
-        product: p,
-        score: scoreProduct(p.priceFrom, p.category, p.name, budget, needKey, categoryPref),
-      }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 2)
-      .map((r) => r.product);
+  const { items, note } = useMemo(() => {
+    const budget = BUDGET_OPTIONS.find((b) => b.key === budgetKey);
+    if (!budget || !needKey || !categoryPref) return { items: [], note: "" };
+    return suggest(budget, needKey, categoryPref);
   }, [budgetKey, needKey, categoryPref]);
 
   function reset() {
@@ -229,17 +269,26 @@ export function ProductQuiz() {
             <h3 className="text-h2 text-foreground">2 mẫu máy hợp với bạn nhất</h3>
           </div>
 
-          {recommendations.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2">
-              {recommendations.map((p) => (
-                <ProductCard key={p.slug} product={p} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-center text-muted-foreground">
-              Chưa tìm được máy phù hợp, hãy thử lại với lựa chọn khác nhé.
+          {note && (
+            <p className="mx-auto max-w-xl rounded-xl bg-surface p-4 text-center text-body text-foreground">
+              {note}
             </p>
           )}
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            {items.map(({ product, reason }) => (
+              <div key={product.slug} className="flex flex-col gap-3">
+                <p className="text-body font-medium text-foreground">{reason}</p>
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+
+          <Button asChild size="lg" className="mx-auto">
+            <a href={CONTACT.zalo} target="_blank" rel="noopener noreferrer">
+              Nhắn Zalo hỏi máy này
+            </a>
+          </Button>
 
           <Button variant="ghost" className="mx-auto" onClick={reset}>
             <RotateCcw className="mr-2 h-4 w-4" /> Làm lại quiz

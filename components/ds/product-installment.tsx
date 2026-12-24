@@ -6,21 +6,19 @@ import { CreditCard, Info, MessageCircle, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CONTACT } from "@/data/contact";
 import { cn, formatVND } from "@/lib/utils";
 import {
   calcHdSaisonMirae,
   calcHomeCredit,
-  calcICloud,
   formatRate,
   HOME_CREDIT_MIN_DOWN_PAYMENT,
+  ICLOUD_CONTACT_NOTE,
   HOME_CREDIT_RATES,
   homeCreditRateFor,
   homeCreditTerms,
   HD_MIRAE_MIN_DOWN_PAYMENT,
   hdSaisonMiraeTerms,
-  ICLOUD_MIN_DOWN_PAYMENT,
-  ICLOUD_MONTHLY_RATE,
-  icloudTerms,
   TRA_GOP_DISCLAIMER,
 } from "@/lib/tra-gop-data";
 
@@ -33,9 +31,6 @@ import {
 // Lãi suất / kỳ hạn dùng chung lib/tra-gop-data.ts với công cụ /cong-cu-mua-iphone/tra-gop.
 
 type Method = "hd-mirae" | "home-credit" | "mdm-icloud" | "the-tin-dung";
-
-const SHOP_PHONE = "0909097177";
-const SHOP_PHONE_LABEL = "0909 097 177";
 
 /** Các mức trả trước cho khách chọn nhanh, bắt đầu từ mức tối thiểu. */
 function downPaymentSteps(min: number): number[] {
@@ -62,15 +57,15 @@ export function ProductInstallment({
   productName: string;
   zaloLink: string;
 }) {
-  const [method, setMethod] = useState<Method>("hd-mirae");
+  const [method, setMethod] = useState<Method>("the-tin-dung");
 
   const tabs: { value: Method; label: string }[] = [
+    { value: "the-tin-dung", label: "Thẻ tín dụng (0%)" },
     { value: "hd-mirae", label: "Mirae / HD Saison" },
     { value: "home-credit", label: "Home Credit" },
     ...(isIphone
       ? [{ value: "mdm-icloud" as const, label: "Góp MDM / iCloud" }]
       : []),
-    { value: "the-tin-dung", label: "Quẹt thẻ tín dụng" },
   ];
 
   return (
@@ -130,21 +125,9 @@ export function ProductInstallment({
 
           {isIphone && (
             <TabsContent value="mdm-icloud" className="mt-6">
-              {price > 0 ? (
-                <LoanCalculator
-                  price={price}
-                  minDown={ICLOUD_MIN_DOWN_PAYMENT}
-                  terms={icloudTerms}
-                  defaultTerm={3}
-                  calc={calcICloud}
-                  notes={[
-                    "Chỉ áp dụng cho iPhone.",
-                    `Trả trước tối thiểu ${ICLOUD_MIN_DOWN_PAYMENT * 100}% giá máy. Lãi ${ICLOUD_MONTHLY_RATE * 100}%/tháng trên số tiền góp, kỳ hạn ${icloudTerms[0]}–${icloudTerms[icloudTerms.length - 1]} tháng.`,
-                  ]}
-                />
-              ) : (
-                <ContactForPrice />
-              )}
+              <p className="rounded-xl bg-background p-5 text-body text-muted-foreground">
+                {ICLOUD_CONTACT_NOTE}
+              </p>
             </TabsContent>
           )}
 
@@ -166,9 +149,9 @@ export function ProductInstallment({
             </a>
           </Button>
           <Button asChild size="lg" variant="outline" className="flex-1">
-            <a href={`tel:${SHOP_PHONE}`}>
+            <a href={CONTACT.tel}>
               <Phone className="size-5" aria-hidden="true" />
-              Gọi {SHOP_PHONE_LABEL}
+              Gọi {CONTACT.phone}
             </a>
           </Button>
         </div>
@@ -228,7 +211,7 @@ function HomeCreditCalculator({ price }: { price: number }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Bộ tính chung cho Mirae/HD, Home Credit và MDM/iCloud                                    */
+/* Bộ tính chung cho Mirae/HD, Home Credit                                    */
 /* -------------------------------------------------------------------------- */
 
 function LoanCalculator({
@@ -386,7 +369,8 @@ function CreditCardInfo({ price }: { price: number }) {
   const rows = [
     ...(price > 0 ? [{ label: "Giá máy", value: formatVND(price) }] : []),
     { label: "Áp dụng", value: "Tất cả máy tại Dev Pồ" },
-    { label: "Biểu phí", value: "Áp dụng theo ngân hàng phát hành thẻ" },
+    { label: "Lãi suất", value: "0%" },
+    { label: "Phí chuyển đổi", value: "Tuỳ ngân hàng phát hành thẻ" },
   ];
 
   return (

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Facebook, Flame, Instagram, MapPin, Phone, Youtube } from "lucide-react";
 
+import { CONTACT } from "@/data/contact";
+import { policies } from "@/data/policies";
 import { SaleGroupsFooterList } from "./sale-groups";
 
 /** Icon TikTok và Threads không có trong lucide-react nên vẽ bằng SVG. */
@@ -50,8 +52,9 @@ const SOCIALS = [
 ];
 
 const SHOP_LINKS = [
-  { href: "/featured-products", label: "Tất cả sản phẩm" },
+  { href: "/products", label: "Tất cả sản phẩm" },
   { href: "/iphonelock", label: "iPhone Lock" },
+  { href: "/iphone-quoc-te", label: "iPhone Quốc tế" },
   { href: "/ipad", label: "iPad cũ giá tốt" },
   { href: "/cong-cu-mua-iphone/tra-gop", label: "Tính trả góp" },
 ];
@@ -64,6 +67,11 @@ const SUPPORT_LINKS = [
   { href: "/imsi-codes", label: "Mã IMSI mới nhất" },
   { href: "/cong-cu-mua-iphone/bypass-mdm", label: "Bypass MDM" },
 ];
+
+const POLICY_LINKS = policies.map((p) => ({
+  href: `/chinh-sach/${p.slug}`,
+  label: p.title,
+}));
 
 /** Một cột liên kết trong footer. */
 function LinkColumn({
@@ -120,7 +128,7 @@ export function SiteFooter() {
 
             <p className="max-w-sm text-body text-muted-foreground">
               Chuyên iPhone Lock, iPhone Quốc tế và iPad — máy zin nguyên bản,
-              giá tốt nhất thị trường kèm dịch vụ hỗ trợ trọn đời.
+              giá tốt, máy Lock được fix lỗi sim trọn đời.
             </p>
 
             <ul className="flex flex-wrap items-center gap-1">
@@ -153,7 +161,10 @@ export function SiteFooter() {
 
           {/* --- Hai cột liên kết --- */}
           <div className="grid grid-cols-2 gap-8 xl:col-span-4">
-            <LinkColumn title="Mua sắm" links={SHOP_LINKS} />
+            <div className="flex flex-col gap-8">
+              <LinkColumn title="Mua sắm" links={SHOP_LINKS} />
+              <LinkColumn title="Chính sách" links={POLICY_LINKS} />
+            </div>
             <LinkColumn title="Hỗ trợ" links={SUPPORT_LINKS} />
           </div>
 
@@ -178,16 +189,16 @@ export function SiteFooter() {
                 />
                 <span className="flex flex-col">
                   <a
-                    href="tel:0909097177"
+                    href={CONTACT.tel}
                     className="inline-flex min-h-9 items-center transition-colors hover:text-foreground"
                   >
-                    09 09 09 7177
+                    {CONTACT.phone}
                   </a>
                   <a
-                    href="tel:0399208037"
+                    href={CONTACT.tel2}
                     className="inline-flex min-h-9 items-center transition-colors hover:text-foreground"
                   >
-                    0399 208 037
+                    {CONTACT.phone2}
                   </a>
                 </span>
               </li>

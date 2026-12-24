@@ -2,9 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import { SiteFooter } from "./footer";
+import { ContactDock } from "./contact-dock";
 import { FloatingContacts } from "./floating-contacts";
 
-// Trang chủ tự có footer và thanh liên hệ riêng (app/components/home/).
+// Trang chủ tự có footer riêng (app/components/home/closing.tsx).
 const isHome = (pathname: string) => pathname === "/";
 
 // Các route "gọn" — ẩn ticker + footer để hạn chế scroll (công cụ nội bộ, giveaway).
@@ -22,7 +23,16 @@ export function ConditionalFooter() {
   return isChromeless(usePathname()) ? null : <SiteFooter />;
 }
 
-/** Bong bóng chat nổi — ẩn ở trang chủ (đã có thanh liên hệ dưới đáy). */
-export function ConditionalFloatingContacts() {
-  return isHome(usePathname()) ? null : <FloatingContacts />;
+/**
+ * Một cụm liên hệ duy nhất cho mỗi cỡ màn hình:
+ * dưới 1024px là thanh dưới đáy, từ 1024px là nút nổi góc phải. Ẩn ở khu nội bộ.
+ */
+export function ConditionalContacts() {
+  if (matches(usePathname(), "/noi-bo")) return null;
+  return (
+    <>
+      <ContactDock />
+      <FloatingContacts />
+    </>
+  );
 }

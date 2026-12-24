@@ -6,7 +6,7 @@ import { Header } from "./components/header";
 // Thanh chữ chạy (Ticker) đã bỏ khỏi giao diện mới — cam kết nằm ở dải đen trên trang chủ.
 import {
   ConditionalFooter,
-  ConditionalFloatingContacts,
+  ConditionalContacts,
 } from "./components/conditional-chrome";
 import { ThemeProvider } from "./components/theme-provider";
 import { JsonLd, storeSchema, websiteSchema } from "@/components/seo/JsonLd";
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     template: "%s | Dev Pồ",
   },
   description:
-    "Dev Pồ chuyên iPhone Lock, iPhone Quốc tế và iPad cũ giá tốt tại TP.HCM. Máy zin nguyên bản, kiểm tra kỹ trước khi giao, hỗ trợ fix lỗi sim ghép trọn đời và bảo hành tận tâm.",
+    "Dev Pồ chuyên iPhone Lock, iPhone Quốc tế và iPad cũ giá tốt tại TP.HCM. Kiểm tra máy cùng bạn trước khi giao, fix lỗi sim ghép trọn đời.",
   keywords: [
     "iPhone Lock",
     "iPhone Quốc tế",
@@ -133,7 +133,7 @@ export default function RootLayout({
           <main className="h-full">{children}</main>
 
           <ConditionalFooter />
-          <ConditionalFloatingContacts />
+          <ConditionalContacts />
           {/* Popup quảng cáo — đang TẮT; bỏ comment dòng dưới (và import ở đầu file) để bật lại */}
           {/* <PromoBanner /> */}
         </ThemeProvider>

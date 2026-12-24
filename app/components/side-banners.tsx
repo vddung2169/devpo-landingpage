@@ -108,8 +108,8 @@ export function ProductRail() {
       <SaleGroupsRailButton />
 
       <div className="grid grid-cols-2 gap-2 text-center text-[0.8125rem] font-semibold">
-        <Link href="/featured-products" className="rounded-full border border-border py-2 transition-colors hover:border-foreground/40">
-          iPhone
+        <Link href="/iphonelock" className="rounded-full border border-border py-2 transition-colors hover:border-foreground/40">
+          iPhone Lock
         </Link>
         <Link href="/ipad" className="rounded-full border border-border py-2 transition-colors hover:border-foreground/40">
           iPad
@@ -120,7 +120,7 @@ export function ProductRail() {
 }
 
 const EXPLORE_LINKS = [
-  { href: "/cong-cu-mua-iphone/tra-gop", label: "Tính trả góp 0%", icon: Calculator },
+  { href: "/cong-cu-mua-iphone/tra-gop", label: "Tính trả góp", icon: Calculator },
   { href: "/cong-cu-mua-iphone/tu-van-may", label: "Tư vấn chọn máy", icon: Sparkles },
   { href: "/#lock", label: "Lock hay Quốc tế?", icon: Scale },
   { href: "/fix-loi", label: "Fix lỗi iPhone Lock", icon: Wrench },

@@ -2,39 +2,48 @@
 
 import Image from "next/image";
 
-// Cụm nút chat nổi. Vị trí + kích thước khi xoay ngang màn hình thấp được xử lý
-// ở `.floating-contacts` trong globals.css (xếp ngang, thu nhỏ, sát mép dưới).
+import { CONTACT } from "@/data/contact";
+import { cn } from "@/lib/utils";
+
+// Nút chat nổi cho máy tính; điện thoại và tablet dùng ContactDock.
+// 1024–1439px lề hẹp nên chỉ giữ Zalo, từ 1440px hiện đủ cả ba nút.
 const CONTACTS = [
   {
-    href: "https://www.facebook.com/share/1H5cf45rLH/?mibextid=wwXIfr",
+    href: CONTACT.messenger,
     src: "/mess.jpg",
     alt: "Liên hệ Dev Pồ qua Messenger",
     label: "Nhắn tin cho Dev Pồ qua Messenger",
+    wideOnly: true,
   },
   {
-    href: "https://zalo.me/4289073059490896771",
+    href: CONTACT.zalo,
     src: "/zalo.jpg",
     alt: "Chat Zalo Dev Pồ",
     label: "Nhắn tin cho Dev Pồ qua Zalo",
+    wideOnly: false,
   },
   {
-    href: "https://www.tiktok.com/@devpo_iphone?_r=1&_t=ZG-94CpQsluzJY",
+    href: CONTACT.tiktok,
     src: "/tiktok.svg",
     alt: "TikTok Dev Pồ iPhone Lock",
     label: "Theo dõi Dev Pồ trên TikTok",
+    wideOnly: true,
   },
 ];
 
 export function FloatingContacts() {
   return (
-    <div className="floating-contacts fixed right-4 z-50 flex flex-col gap-3 sm:right-6">
+    <div className="floating-contacts fixed right-4 z-40 hidden flex-col gap-3 lg:flex min-[1440px]:right-6">
       {CONTACTS.map((c) => (
         <a
           key={c.href}
           href={c.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background shadow-e2 transition-transform hover:scale-110"
+          className={cn(
+            "group relative size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background shadow-e2 transition-transform hover:scale-110",
+            c.wideOnly ? "hidden min-[1440px]:flex" : "flex",
+          )}
           aria-label={c.label}
         >
           {/* inset-0 + object-contain: ảnh luôn vừa khít nút, kể cả khi nút thu nhỏ

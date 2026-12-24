@@ -5,13 +5,12 @@ import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CONTACT, TOP_FAQS } from "./home-data";
 import { ArrowLink } from "./arrow-link";
-import { Placeholder } from "./placeholder";
 
-// FAQPage cho Google — sinh từ đúng các câu đang hiển thị, bỏ qua câu còn là chỗ trống.
+// FAQPage cho Google — sinh từ đúng các câu đang hiển thị.
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: TOP_FAQS.filter((item) => !("placeholder" in item)).map(
+  mainEntity: TOP_FAQS.map(
     (item) => ({
       "@type": "Question",
       name: item.q,
@@ -20,7 +19,7 @@ const faqSchema = {
   ),
 };
 
-/** 6 câu hỏi hay gặp + thẻ cửa hàng (ảnh thật, địa chỉ, giờ, số điện thoại). */
+/** Câu hỏi hay gặp + thẻ cửa hàng (ảnh thật, địa chỉ, giờ, số điện thoại). */
 export function FaqStore() {
   return (
     <section
@@ -44,11 +43,7 @@ export function FaqStore() {
                   />
                 </summary>
                 <p className="max-w-2xl pb-4 text-muted-foreground">
-                  {"placeholder" in item && item.placeholder ? (
-                    <Placeholder>{item.a}</Placeholder>
-                  ) : (
-                    item.a
-                  )}
+                  {item.a}
                 </p>
               </details>
             ))}
@@ -73,8 +68,7 @@ export function FaqStore() {
             <h3 className="text-h3 text-foreground">Ghé Dev Pồ</h3>
             <p className="text-muted-foreground">{CONTACT.address}</p>
             <p className="text-muted-foreground">
-              Mở cửa:{" "}
-              <Placeholder hint="giờ mở cửa">[9:00 – 21:00]</Placeholder>
+              Mở cửa: {CONTACT.hours}
             </p>
             <p className="text-muted-foreground">
               Hotline:{" "}

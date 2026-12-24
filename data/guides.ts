@@ -49,7 +49,7 @@ export const guides: Guide[] = [
     slug: "iphone-lock-la-gi",
     title: "iPhone Lock Là Gì? Cách Nhận Biết Và Có Nên Mua 2026",
     excerpt:
-      "iPhone Lock là gì, vì sao giá rẻ hơn 3-10 triệu so với bản Quốc tế? Cách kiểm tra Carrier Lock, ICCID, IMEI và có nên mua tại Dev Pồ năm 2026.",
+      "iPhone Lock là gì, vì sao giá rẻ hơn bản Quốc tế? Cách kiểm tra Carrier Lock, ICCID, IMEI và có nên mua tại Dev Pồ năm 2026.",
     content: `
 <p>Nếu bạn đang tìm mua iPhone với mức giá "mềm" hơn hẳn so với thị trường, chắc hẳn đã ít nhất một lần nghe đến cụm từ <strong>iPhone Lock</strong>. Đây là dòng máy được rao bán rất phổ biến tại Việt Nam, đặc biệt ở TP.HCM, nhưng cũng khiến không ít người mua bối rối vì chưa hiểu rõ bản chất. Bài viết này giải thích chính xác iPhone Lock là gì, cách phân biệt với iPhone Quốc tế, và những điều cần biết trước khi xuống tiền.</p>
 
@@ -59,7 +59,7 @@ export const guides: Guide[] = [
 <p>Điều quan trọng cần hiểu: <strong>iPhone Lock không phải là hàng nhái, hàng dựng hay hàng lỗi.</strong> Về phần cứng, chip xử lý, camera, màn hình, pin và hệ điều hành iOS, máy Lock giống 100% bản Quốc tế vì đều xuất xưởng từ cùng dây chuyền của Apple. Sự khác biệt duy nhất nằm ở chính sách khóa mạng do nhà mạng áp đặt, không phải do Apple can thiệp vào phần cứng.</p>
 
 <h2>2. Vì sao iPhone Lock có giá rẻ hơn?</h2>
-<p>Nhà mạng nước ngoài trợ giá sâu cho máy khi bán kèm gói cước dài hạn (thường 2 năm), đổi lại họ khóa máy để giữ chân thuê bao. Khi các hợp đồng này được thu gom và xuất khẩu sang thị trường như Việt Nam, mức giá vẫn thấp hơn đáng kể so với bản Quốc tế mua trực tiếp — thông thường chênh lệch từ <strong>3 đến 10 triệu đồng</strong> tùy dòng máy và dung lượng.</p>
+<p>Nhà mạng nước ngoài trợ giá sâu cho máy khi bán kèm gói cước dài hạn (thường 2 năm), đổi lại họ khóa máy để giữ chân thuê bao. Khi các hợp đồng này được thu gom và xuất khẩu sang thị trường như Việt Nam, mức giá vẫn thấp hơn đáng kể so với bản Quốc tế mua trực tiếp — chênh lệch tại Dev Pồ hiện từ <strong>1 đến 11 triệu đồng</strong> tuỳ đời máy.</p>
 
 <h2>3. Cách kiểm tra iPhone Lock nhanh trong 30 giây</h2>
 <h3>Cách 1: Kiểm tra mục Carrier Lock trong Cài đặt</h3>
@@ -87,7 +87,7 @@ export const guides: Guide[] = [
     <tr><th>Ưu điểm</th><th>Nhược điểm cần cân nhắc</th></tr>
   </thead>
   <tbody>
-    <tr><td>Rẻ hơn bản Quốc tế 3–10 triệu đồng</td><td>Phụ thuộc chất lượng SIM ghép</td></tr>
+    <tr><td>Rẻ hơn bản Quốc tế 1–11 triệu đồng tuỳ đời</td><td>Phụ thuộc chất lượng SIM ghép</td></tr>
     <tr><td>Phần cứng giống 100% bản Quốc tế</td><td>Có thể mất sóng tạm thời sau khi cập nhật iOS</td></tr>
     <tr><td>Dễ tiếp cận iPhone Pro Max đời mới</td><td>iMessage/FaceTime đôi khi báo "đang chờ kích hoạt"</td></tr>
     <tr><td>Đầy đủ tính năng iOS, App Store, iCloud</td><td>Apple không bảo hành khóa mạng tại Việt Nam</td></tr>
@@ -143,7 +143,7 @@ export const guides: Guide[] = [
 <p>Khi mua iPhone, nhiều người phân vân giữa bản Lock giá rẻ và bản Quốc tế nguyên bản. Bài viết này so sánh hai loại trên các tiêu chí quan trọng nhất.</p>
 
 <h2>Về giá bán</h2>
-<p>iPhone Lock rẻ hơn Quốc tế từ 2 đến 5 triệu đồng tùy dòng. Với các dòng Pro Max đời mới, mức chênh lệch có thể lớn hơn — đây là lý do chính khiến nhiều người chọn Lock.</p>
+<p>Tại Dev Pồ, iPhone Lock đang rẻ hơn máy Quốc tế cùng đời từ 1 đến 11 triệu đồng. Đây là lý do chính khiến nhiều người chọn Lock. Xem giá từng máy ở trang <a href="/iphonelock">iPhone Lock</a> và <a href="/iphone-quoc-te">iPhone Quốc tế</a>.</p>
 
 <h2>Về tính năng và phần cứng</h2>
 <p>Hai loại có phần cứng <strong>tương đương hoàn toàn</strong>. Sau khi ghép sim, iPhone Lock nghe gọi, nhắn tin, dùng 4G/5G và 2 sim 2 sóng bình thường như Quốc tế.</p>
@@ -161,7 +161,7 @@ export const guides: Guide[] = [
 </ul>
 `,
     publishedAt: "2025-02-02",
-    updatedAt: "2025-03-12",
+    updatedAt: "2026-12-24",
     category: "so-sanh",
     tags: ["iPhone Lock", "iPhone Quốc tế", "so sánh"],
     readingTime: 6,
@@ -170,7 +170,7 @@ export const guides: Guide[] = [
   {
     id: "3",
     slug: "huong-dan-ghep-sim-iphone-lock",
-    title: "Hướng dẫn ghép sim iPhone Lock chi tiết từ A-Z 2025",
+    title: "Hướng dẫn ghép sim iPhone Lock chi tiết từ A-Z 2026",
     excerpt:
       "Các bước ghép sim iPhone Lock đúng cách, chọn loại sim ghép phù hợp và xử lý các lỗi thường gặp trong quá trình kích hoạt.",
     content: `
@@ -182,6 +182,14 @@ export const guides: Guide[] = [
   <li>Sim Việt Nam (Viettel, Mobifone, Vinaphone...).</li>
   <li>Cây lấy sim.</li>
 </ul>
+
+<h2>Nên chọn loại sim ghép nào?</h2>
+<ul>
+  <li><strong>Pro New:</strong> dễ ghép, tự nhận sóng, hợp với người mới.</li>
+  <li><strong>Bison:</strong> sóng khoẻ, hợp với các đời từ iPhone 12 Pro Max trở lên.</li>
+  <li><strong>QPE:</strong> dùng cho các nhà mạng khó nhận như Tracfone, Sprint.</li>
+</ul>
+<p>Mỗi máy hợp với một loại khác nhau. Nhắn Dev Pồ đời máy, nhà mạng gốc và phiên bản iOS để được chọn đúng loại.</p>
 
 <h2>Các bước ghép sim</h2>
 <p>Thực hiện tuần tự như sau:</p>
@@ -198,12 +206,14 @@ export const guides: Guide[] = [
   <li><strong>Mất sóng:</strong> chọn lại mã ICCID hoặc respring máy.</li>
   <li><strong>Không gọi được:</strong> kiểm tra lại vị trí sim ghép.</li>
   <li><strong>Mất danh bạ:</strong> bật lại sim trong phần Cài đặt.</li>
+  <li><strong>Có người gọi nhưng chỉ hiện số, không hiện tên:</strong> máy nhận số gọi đến ở dạng +84. Mở danh bạ, đổi số 0 ở đầu thành +84 (ví dụ 0909… thành +84909…). Danh bạ nhiều số thì dùng ứng dụng sửa danh bạ hàng loạt trên App Store, nhớ sao lưu trước.</li>
 </ul>
+<p>Máy báo Không dịch vụ, Không có sim hoặc Sim không hợp lệ thì làm theo trang <a href="/fix-loi">Fix lỗi iPhone Lock</a>. Cần tra mã nhà mạng thì xem <a href="/imsi-codes">bảng mã IMSI</a>.</p>
 
 <p>Nếu thao tác chưa quen, bạn có thể mang máy đến Dev Pồ để được ghép sim và kiểm tra miễn phí.</p>
 `,
     publishedAt: "2025-02-20",
-    updatedAt: "2025-04-01",
+    updatedAt: "2026-12-24",
     category: "huong-dan",
     tags: ["ghép sim", "iPhone Lock", "hướng dẫn"],
     readingTime: 7,
@@ -212,34 +222,40 @@ export const guides: Guide[] = [
   {
     id: "4",
     slug: "top-iphone-lock-gia-re-2025",
-    title: "Top 5 iPhone Lock đáng mua nhất năm 2025 giá dưới 20 triệu",
+    title: "Top 5 iPhone Lock đáng mua năm 2026, giá dưới 20 triệu",
     excerpt:
-      "Gợi ý 5 mẫu iPhone Lock có hiệu năng tốt, pin ổn và mức giá dưới 20 triệu đồng — lựa chọn đáng tiền trong tầm giá năm 2025.",
+      "5 mẫu iPhone Lock dưới 20 triệu đồng đang bán tại Dev Pồ, mỗi máy hợp với một kiểu người dùng: chụp ảnh, pin lâu, màn lớn hay tiết kiệm.",
     content: `
-<p>Tầm giá dưới 20 triệu đồng có rất nhiều lựa chọn iPhone Lock đáng mua. Dưới đây là 5 gợi ý cân bằng giữa hiệu năng, pin và mức giá.</p>
+<p>Dưới 20 triệu đồng bạn mua được từ iPhone 13 tới iPhone 16 Pro Max bản Lock. Dưới đây là 5 máy đang bán tại Dev Pồ, xếp từ cao xuống thấp. Giá đổi theo tình trạng máy, bấm vào tên máy để xem giá hiện tại.</p>
 
-<h2>1. iPhone 13 Pro Max Lock</h2>
-<p>Màn hình 120Hz, pin trâu, hiệu năng vẫn dư dùng cho mọi tác vụ năm 2025. Một trong những lựa chọn đáng tiền nhất tầm giá.</p>
+<h2>1. iPhone 16 Pro Max Lock: chụp ảnh, quay video</h2>
+<p>Màn hình 6.9 inch, chip A18 Pro và nút Điều khiển Camera. Hợp với người quay chụp nhiều và muốn dùng lâu năm. Xem <a href="/products/iphone-16-pro-max-lock">iPhone 16 Pro Max Lock</a>.</p>
 
-<h2>2. iPhone 14 Pro Lock</h2>
-<p>Thiết kế Dynamic Island, camera nâng cấp, kích thước gọn gàng dễ cầm.</p>
+<h2>2. iPhone 15 Pro Max Lock: máy Pro Max cổng USB-C, dễ mua hơn</h2>
+<p>Khung titan, camera zoom quang 5x và cổng USB-C dùng chung sạc với laptop, iPad. Xem <a href="/products/iphone-15-pro-max-lock">iPhone 15 Pro Max Lock</a>.</p>
 
-<h2>3. iPhone 13 Lock</h2>
-<p>Lựa chọn quốc dân: pin tốt, hiệu năng ổn, giá mềm nhất trong danh sách.</p>
+<h2>3. iPhone 14 Pro Max Lock: màn 120Hz, tầm trung</h2>
+<p>Có Dynamic Island, màn hình luôn bật và camera chính 48MP. Hợp với người chơi game, xem phim nhiều. Xem <a href="/products/iphone-14-pro-max-lock">iPhone 14 Pro Max Lock</a>.</p>
 
-<h2>4. iPhone 12 Pro Max Lock</h2>
-<p>Màn hình lớn, camera chất lượng, phù hợp người thích máy màn to mà tiết kiệm.</p>
+<h2>4. iPhone 15 Plus Lock: pin lâu, màn lớn</h2>
+<p>Màn hình 6.7 inch, máy nhẹ hơn dòng Pro Max, có cổng USB-C. Hợp với người cần pin cả ngày hơn là camera zoom. Xem <a href="/products/iphone-15-plus-lock">iPhone 15 Plus Lock</a>.</p>
 
-<h2>5. iPhone 14 Lock</h2>
-<p>Máy đời mới, pin khỏe, hợp với người dùng phổ thông cần độ ổn định lâu dài.</p>
+<h2>5. iPhone 13 Lock: tiết kiệm nhất</h2>
+<p>Máy gọn, đủ mượt cho mạng xã hội, học tập và làm việc hằng ngày. Hợp với học sinh, sinh viên hoặc làm máy phụ. Xem <a href="/products/iphone-13-lock">iPhone 13 Lock</a>.</p>
 
-<h2>Lời khuyên khi chọn mua</h2>
-<p>Hãy ưu tiên máy có tình trạng pin tốt, hình thức đẹp và được bảo hành lỗi sim ghép. Liên hệ Dev Pồ để được tư vấn mẫu phù hợp nhất với nhu cầu và ngân sách của bạn.</p>
+<h2>Kiểm tra gì trước khi chốt máy?</h2>
+<ul>
+  <li>Tình trạng pin, màn hình, camera, loa và Face ID.</li>
+  <li>Máy sạch iCloud và không dính MDM.</li>
+  <li>Gọi thử, bật 4G/5G bằng chính sim của bạn.</li>
+  <li>Hỏi rõ bảo hành phần cứng và bảo hành lỗi sim. Dev Pồ fix lỗi sim ghép miễn phí trọn đời.</li>
+</ul>
+<p>Xem đủ các đời đang bán ở <a href="/iphonelock">bảng giá iPhone Lock</a>, hoặc trả lời 3 câu hỏi ở công cụ <a href="/cong-cu-mua-iphone/tu-van-may">tư vấn chọn máy</a>.</p>
 `,
     publishedAt: "2025-03-05",
-    updatedAt: "2025-04-18",
+    updatedAt: "2026-12-24",
     category: "so-sanh",
-    tags: ["iPhone Lock giá rẻ", "top iPhone", "2025"],
+    tags: ["iPhone Lock giá rẻ", "top iPhone", "2026"],
     readingTime: 6,
     imageUrl: "/products/15promax.png",
   },
@@ -289,7 +305,7 @@ export const guides: Guide[] = [
 
 <h2>1. iPhone Lock là gì? (Tóm tắt)</h2>
 <p>iPhone Lock là iPhone chính hãng Apple được nhà mạng nước ngoài (Mỹ, Nhật, Canada, Hàn Quốc...) bán độc quyền kèm hợp đồng thuê bao, dẫn đến máy bị khóa mạng — chỉ nhận đúng SIM của nhà mạng phát hành trừ khi được mở khóa hoặc ghép SIM. Về phần cứng, chip, camera, pin và hệ điều hành, máy Lock <strong>giống 100%</strong> bản Quốc tế vì cùng xuất xưởng từ Apple.</p>
-<p>Nhờ được nhà mạng trợ giá sâu, iPhone Lock rẻ hơn bản Quốc tế từ <strong>3–10 triệu đồng</strong> tùy dòng máy và dung lượng.</p>
+<p>Nhờ được nhà mạng trợ giá sâu, iPhone Lock rẻ hơn bản Quốc tế từ <strong>1–11 triệu đồng</strong> tuỳ đời máy.</p>
 <p>👉 Xem phân tích chi tiết, cách kiểm tra máy Lock trong 30 giây tại: <a href="/news/iphone-lock-la-gi">iPhone Lock là gì? Cách nhận biết và có nên mua</a>.</p>
 
 <h2>2. Phân loại iPhone Lock theo nhà mạng</h2>
@@ -313,7 +329,7 @@ export const guides: Guide[] = [
 <p>Vì bị khóa mạng gốc, máy cần một trong các phương pháp sau để dùng SIM Việt Nam bình thường: SIM ghép, chip ICCID (Rsim/GPP), hoặc gia công khay SIM vật lý với các đời máy chỉ có eSIM. Xem hướng dẫn từng bước tại <a href="/guides/huong-dan-ghep-sim-iphone-lock">Hướng dẫn ghép sim iPhone Lock chi tiết từ A-Z</a>.</p>
 
 <h2>4. Ưu và nhược điểm của iPhone Lock</h2>
-<p><strong>Ưu điểm:</strong> giá rẻ hơn 3–10 triệu, phần cứng giống 100% bản Quốc tế, dễ tiếp cận các dòng Pro/Pro Max đời mới.</p>
+<p><strong>Ưu điểm:</strong> giá rẻ hơn 1–11 triệu tuỳ đời, phần cứng giống 100% bản Quốc tế, dễ tiếp cận các dòng Pro/Pro Max đời mới.</p>
 <p><strong>Nhược điểm:</strong> phụ thuộc chất lượng SIM ghép, có thể ảnh hưởng sóng/pin sau khi cập nhật iOS nếu không được hỗ trợ kỹ thuật kịp thời, không có bảo hành khóa mạng chính hãng từ Apple tại Việt Nam. Phần lớn nhược điểm này được khắc phục hoàn toàn nếu bạn mua tại nơi có chính sách bảo hành lỗi sim ghép trọn đời.</p>
 
 <h2>5. iPhone Lock vs iPhone Quốc tế: Nên chọn loại nào?</h2>
@@ -328,11 +344,11 @@ export const guides: Guide[] = [
   <li><strong>Cam kết hàng zin chuẩn:</strong> không tháo lắp, không thay linh kiện trôi nổi.</li>
   <li><strong>Bảo hành trọn đời lỗi sim ghép:</strong> hỗ trợ kỹ thuật 24/7, kể cả sau khi cập nhật iOS.</li>
   <li><strong>Free ship toàn quốc</strong>, hỗ trợ kiểm tra máy trước khi thanh toán tùy đơn vị vận chuyển.</li>
-  <li><strong>Trả góp 0%</strong> qua thẻ tín dụng và các app tài chính, thủ tục nhanh gọn.</li>
-  <li>Hơn <strong>2.800 khách hàng</strong> đã trải nghiệm, đánh giá trung bình <strong>9.9/10</strong>.</li>
+  <li><strong>Trả góp 0%</strong> qua thẻ tín dụng, hoặc góp có lãi qua công ty tài chính.</li>
+  <li>Đánh giá của khách xem công khai trên <a href="https://maps.app.goo.gl/nerdwNtA6Q3Qv45j7" target="_blank" rel="noopener noreferrer">Google Maps của Dev Pồ</a>.</li>
   <li>Địa chỉ trực tiếp tại <strong>3/39A Bình Giã, P.Tân Bình, TP. Hồ Chí Minh</strong>.</li>
 </ul>
-<p>Xem bảng giá và các mẫu máy hiện có tại <a href="/featured-products">Sản phẩm iPhone Lock</a>.</p>
+<p>Xem bảng giá và các mẫu máy hiện có tại <a href="/iphonelock">bảng giá iPhone Lock</a>.</p>
 `,
     publishedAt: "2026-07-03",
     updatedAt: "2026-07-03",
@@ -370,7 +386,7 @@ export const guides: Guide[] = [
     excerpt:
       "7 tiêu chí chọn mua iPhone Lock uy tín, cách nhận biết lừa đảo, checklist kiểm tra máy trước khi thanh toán và địa chỉ uy tín tại TP.HCM.",
     content: `
-<p>iPhone Lock hấp dẫn nhờ mức giá rẻ hơn 3–10 triệu so với bản Quốc tế, nhưng đây cũng là phân khúc dễ gặp rủi ro nhất nếu mua nhầm nơi thiếu uy tín — từ máy đã tháo lắp linh kiện, SIM ghép kém chất lượng, đến việc "mất hút" bảo hành sau khi nhận tiền. Bài viết này tổng hợp các tiêu chí thực tế giúp bạn chọn đúng nơi mua iPhone Lock uy tín, tránh mất tiền oan.</p>
+<p>iPhone Lock hấp dẫn nhờ mức giá rẻ hơn 1–11 triệu so với bản Quốc tế, nhưng đây cũng là phân khúc dễ gặp rủi ro nhất nếu mua nhầm nơi thiếu uy tín — từ máy đã tháo lắp linh kiện, SIM ghép kém chất lượng, đến việc "mất hút" bảo hành sau khi nhận tiền. Bài viết này tổng hợp các tiêu chí thực tế giúp bạn chọn đúng nơi mua iPhone Lock uy tín, tránh mất tiền oan.</p>
 
 <h2>1. Vì sao cần đặc biệt cẩn trọng khi mua iPhone Lock?</h2>
 <p>Khác với iPhone Quốc tế (cắm SIM là dùng ngay), iPhone Lock cần được xử lý kỹ thuật (ghép SIM) để hoạt động tại Việt Nam. Điều này đồng nghĩa <strong>chất lượng trải nghiệm phụ thuộc rất lớn vào tay nghề và sự tận tâm của nơi bán</strong> — không chỉ là chất lượng phần cứng của chính chiếc máy.</p>
@@ -416,11 +432,11 @@ export const guides: Guide[] = [
   <li><strong>Cam kết hàng zin chuẩn</strong>, không tháo lắp linh kiện trôi nổi, công khai tình trạng máy (Likenew/Newbody/Fullbox) và % pin trước khi giao dịch.</li>
   <li><strong>Bảo hành trọn đời lỗi sim ghép</strong>, đội ngũ kỹ thuật hỗ trợ 24/7 — kể cả khi máy gặp lỗi sau khi cập nhật iOS.</li>
   <li>Cho khách <strong>kiểm tra máy trực tiếp tại cửa hàng</strong> trước khi thanh toán.</li>
-  <li><strong>Free ship toàn quốc</strong>, hỗ trợ <strong>trả góp 0%</strong> qua thẻ tín dụng và app tài chính.</li>
-  <li>Đã phục vụ hơn <strong>1.800 khách hàng</strong>, đánh giá trung bình <strong>9.9/10</strong>.</li>
+  <li><strong>Free ship toàn quốc</strong>, hỗ trợ <strong>trả góp 0%</strong> qua thẻ tín dụng.</li>
+  <li>Đánh giá của khách xem công khai trên <a href="https://maps.app.goo.gl/nerdwNtA6Q3Qv45j7" target="_blank" rel="noopener noreferrer">Google Maps của Dev Pồ</a>.</li>
   <li>Địa chỉ: <strong>3/39A Bình Giã, Phường Tân Bình, TP. Hồ Chí Minh.</strong></li>
 </ul>
-<p>Bạn có thể xem thêm bảng mã IMSI theo từng nhà mạng tại <a href="/imsi-codes">trang mã IMSI</a>, hoặc tìm hiểu kỹ hơn về khái niệm và cách vận hành của dòng máy này tại <a href="/news/iphone-lock-la-gi">iPhone Lock là gì?</a> trước khi tham khảo <a href="/featured-products">danh sách sản phẩm iPhone Lock</a> hiện có tại shop.</p>
+<p>Bạn có thể xem thêm bảng mã IMSI theo từng nhà mạng tại <a href="/imsi-codes">trang mã IMSI</a>, hoặc tìm hiểu kỹ hơn về khái niệm và cách vận hành của dòng máy này tại <a href="/news/iphone-lock-la-gi">iPhone Lock là gì?</a> trước khi tham khảo <a href="/iphonelock">danh sách iPhone Lock</a> hiện có tại shop.</p>
 `,
     publishedAt: "2026-07-03",
     updatedAt: "2026-07-03",
@@ -447,7 +463,7 @@ export const guides: Guide[] = [
       {
         question: "Có nên mua iPhone Lock trả góp không?",
         answer:
-          "Có thể cân nhắc nếu cửa hàng hỗ trợ trả góp 0% lãi suất qua thẻ tín dụng hoặc app tài chính uy tín, giúp giảm áp lực tài chính khi mua máy đời mới.",
+          "Có thể cân nhắc nếu cửa hàng hỗ trợ trả góp 0% lãi suất qua thẻ tín dụng, giúp giảm áp lực tài chính khi mua máy đời mới.",
       },
     ],
   },
@@ -472,7 +488,7 @@ export const guides: Guide[] = [
 <h3>1. Sim ghép lắp lệch, chưa khớp khe</h3>
 <p>Đây là nguyên nhân phổ biến và... dễ chịu nhất. Sim ghép rất mỏng, chỉ cần lắp lệch một chút hoặc để bị cong là mất tiếp xúc. Va đập nhẹ khi để trong túi quần cũng có thể làm khay sim xê dịch.</p>
 <h3>2. Sim ghép lỗi hoặc kém chất lượng</h3>
-<p>Sim ghép giá rẻ trôi nổi rất hay hỏng sau vài tháng, đặc biệt là phần chip tiếp xúc. Một chiếc sim ghép chất lượng thấp cũng có thể không tương thích với model máy hoặc phiên bản iOS của bạn. Tham khảo <a href="/news/top-3-sim-ghep-tot-nhat">các loại sim ghép tốt nhất cho iPhone Lock</a> trước khi thay mới.</p>
+<p>Sim ghép giá rẻ trôi nổi rất hay hỏng sau vài tháng, đặc biệt là phần chip tiếp xúc. Một chiếc sim ghép chất lượng thấp cũng có thể không tương thích với model máy hoặc phiên bản iOS của bạn. Tham khảo <a href="/guides/huong-dan-ghep-sim-iphone-lock">các loại sim ghép tốt nhất cho iPhone Lock</a> trước khi thay mới.</p>
 <h3>3. Sai mã ICCID</h3>
 <p>ICCID là dãy mã kích hoạt giúp "biến" iPhone Lock hoạt động như bản quốc tế. Cộng đồng iPhone Lock cập nhật mã này khá thường xuyên. Nếu bạn đang dùng mã cũ đã bị Apple chặn, máy sẽ không nhận sim dù sim ghép hoàn toàn tốt.</p>
 <h3>4. Xung đột phần mềm sau khi cập nhật hoặc reset</h3>
@@ -514,7 +530,7 @@ export const guides: Guide[] = [
 
 <h2>Cần hỗ trợ trực tiếp?</h2>
 <p>Nếu bạn đã thử hết mà máy vẫn "cứng đầu", đội kỹ thuật Dev Pồ tại TP.HCM có thể kiểm tra và gửi bạn mã ICCID mới nhất phù hợp với đúng model và nhà mạng của máy. Nhắn tin cho Dev Pồ kèm thông tin máy để được hỗ trợ nhanh nhất.</p>
-<p>👉 Xem thêm: <a href="/imsi-codes">Tổng hợp mã ICCID &amp; IMSI tất cả nhà mạng mới nhất</a> · <a href="/news/top-3-sim-ghep-tot-nhat">Sim ghép loại nào tốt nhất cho iPhone Lock</a> · <a href="/news/iphone-lock-la-gi">Có nên mua iPhone Lock không?</a></p>
+<p>👉 Xem thêm: <a href="/imsi-codes">Tổng hợp mã ICCID &amp; IMSI tất cả nhà mạng mới nhất</a> · <a href="/guides/huong-dan-ghep-sim-iphone-lock">Sim ghép loại nào tốt nhất cho iPhone Lock</a> · <a href="/news/iphone-lock-la-gi">Có nên mua iPhone Lock không?</a></p>
 `,
     publishedAt: "2026-07-07",
     updatedAt: "2026-07-07",

@@ -53,14 +53,14 @@ function SaleBadge({
   );
 }
 
-/** Nhãn "Trả góp 0%" — áp dụng cho mọi máy, dùng ở card và trang chi tiết. */
+/** Nhãn "Trả góp 0% qua thẻ": 0% chỉ áp dụng qua thẻ tín dụng, góp qua công ty tài chính có lãi. */
 function InstallmentBadge({
   tint = "soft",
   size = "sm",
 }: { tint?: Tint; size?: Size }) {
   return (
     <Badge variant="success" tint={tint} size={size}>
-      Trả góp 0%
+      Trả góp 0% qua thẻ
     </Badge>
   );
 }

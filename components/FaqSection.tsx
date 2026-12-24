@@ -17,7 +17,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "iPhone Lock và iPhone Quốc tế khác nhau như thế nào?",
     answer:
-      "Hai loại có chất lượng phần cứng và tính năng tương đương nhau. Khác biệt chính là iPhone Lock bị khóa mạng nên cần ghép sim để dùng tại Việt Nam, đổi lại giá rẻ hơn iPhone Quốc tế từ 2 đến 5 triệu đồng tùy dòng máy. iPhone Quốc tế dùng sim trực tiếp, không cần ghép, giá cao hơn.",
+      "Hai loại có chất lượng phần cứng và tính năng tương đương nhau. Khác biệt chính là iPhone Lock bị khóa mạng nên cần ghép sim để dùng tại Việt Nam, đổi lại giá rẻ hơn iPhone Quốc tế từ 1 đến 11 triệu đồng tuỳ đời. iPhone Quốc tế dùng sim trực tiếp, không cần ghép, giá cao hơn.",
   },
   {
     question: "Mua iPhone Lock tại Dev Pồ có bảo hành không?",
@@ -37,7 +37,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "Có hỗ trợ trả góp không?",
     answer:
-      "Có. Dev Pồ hỗ trợ trả góp 0% qua thẻ tín dụng và các app tài chính, thủ tục nhanh gọn. Vui lòng liên hệ Zalo hoặc Messenger để được tư vấn gói trả góp phù hợp.",
+      "Có. Trả góp 0% áp dụng qua thẻ tín dụng, góp qua công ty tài chính thì có lãi. Vui lòng liên hệ Zalo hoặc Messenger để được tư vấn gói trả góp phù hợp.",
   },
   {
     question: "Làm sao kiểm tra iPhone Lock chính hãng?",

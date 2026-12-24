@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Plus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { LOCK_SAVING_RANGE } from "@/lib/lock-savings";
 import { ArrowLink } from "./arrow-link";
 
 interface CompareRow {
@@ -33,7 +34,7 @@ const ROWS: CompareRow[] = [
   {
     label: "Lắp sim Việt Nam",
     international: "Lắp thẳng",
-    lock: "Lắp thẳng",
+    lock: "Lắp là dùng, shop xử lý sim sẵn",
     differs: true,
   },
   {
@@ -45,7 +46,7 @@ const ROWS: CompareRow[] = [
   {
     label: "Giá cùng đời, cùng dung lượng",
     international: "Cao hơn",
-    lock: <strong className="text-sale-ink">Rẻ hơn 3 – 10 triệu</strong>,
+    lock: <strong className="text-sale-ink">Rẻ hơn {LOCK_SAVING_RANGE}</strong>,
     differs: true,
     highlight: true,
   },
@@ -79,15 +80,15 @@ export function LockCompare() {
           </h2>
           <p className="text-lead mt-5 text-pretty text-muted-foreground">
             Cả hai đều do Apple sản xuất, chip, camera, màn hình, iCloud như
-            nhau. Bản Quốc tế. Bản Lock nay xài 2 sim 2 sóng chuẩn Quốc tế, có
-            thể xài cả sim vật lý và e-sim, đổi lại rẻ hơn 3-10 triệu tùy dòng
-            máy.
+            nhau. Bản Quốc tế lắp sim là dùng. Bản Lock bị nhà mạng nước ngoài
+            khoá mạng nên cần sim ghép hoặc độ EID, phần này Dev Pồ làm sẵn
+            trước khi giao. Đổi lại máy rẻ hơn {LOCK_SAVING_RANGE} tuỳ đời.
           </p>
           <ul className="mt-5 space-y-2 text-body">
             <li>
               <strong>Chọn Quốc tế</strong>{" "}
               <span className="text-muted-foreground">
-                nếu muốn lắp sim là chạy, không phải nghĩ tới sim ghép.
+                nếu muốn lắp sim là chạy, không phải nghĩ tới xử lý sim.
               </span>
             </li>
             <li>

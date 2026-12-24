@@ -1,10 +1,9 @@
 import { CONTACT } from "./home-data";
-import { Placeholder } from "./placeholder";
 
 const STEPS = [
   { n: "01", title: "Nhắn đời máy bạn muốn", body: <>Qua Zalo hoặc Messenger. Dev Pồ gửi ảnh, video máy thật kèm giá chốt, không báo giá ảo.</> },
   { n: "02", title: "Xem máy, test sóng", body: <>Ghé {CONTACT.address.split(",")[0]}, hoặc gọi video để xem máy, kiểm tra IMEI, pin, sóng sim của bạn.</> },
-  { n: "03", title: "Nhận máy, trả tiền sau", body: <>Lấy tại cửa hàng hoặc ship toàn quốc miễn phí. Kiểm tra máy rồi mới thanh toán <Placeholder hint="có áp dụng với mọi đơn vị vận chuyển?">[xác nhận]</Placeholder>.</> },
+  { n: "03", title: "Nhận máy, kiểm tra lại", body: <>Lấy tại cửa hàng hoặc ship toàn quốc miễn phí. Ở cửa hàng, bạn kiểm tra máy rồi mới thanh toán. Mua ship thì tuỳ đơn vị vận chuyển.</> },
   { n: "04", title: "Lỗi sim? Dev Pồ fix", body: <>Mất sóng sau khi cập nhật iOS, lỗi sim ghép: được xử lý miễn phí trọn đời máy.</> },
 ];
 

@@ -657,9 +657,36 @@
   }
 }
 
-/* Cụm nút chat nổi — chừa chỗ cho thanh Home ảo của iPhone. */
+/* Ảnh máy có nền sáng riêng: hoà vào khung xám để không thành hai lớp hộp. */
+.product-photo {
+  mix-blend-mode: multiply;
+}
+
+.dark .product-photo {
+  mix-blend-mode: normal;
+}
+
+/* Nút chat nổi trên máy tính. */
 .floating-contacts {
-  bottom: calc(env(safe-area-inset-bottom) + 5rem);
+  bottom: 1.875rem;
+}
+
+/* Khung chat TuDongChat tự thêm 3 nút Facebook, gọi, Zalo trùng với cụm liên hệ
+   của web nên ẩn đi, chỉ giữ nút "Tư vấn". Dưới 1024px nâng nút này lên trên
+   thanh liên hệ dưới đáy. */
+.tudongchat-icon-group > .tdc-clicker {
+  display: none !important;
+}
+
+@media (width < 64rem) {
+  .tudongchat-icon-group {
+    bottom: calc(env(safe-area-inset-bottom) + 3.25rem) !important;
+  }
+
+  /* Chừa chỗ cuối trang để thanh liên hệ không che dòng cuối. */
+  body:has(.contact-dock) {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 5rem);
+  }
 }
 
 /* ==========================================================================
@@ -680,18 +707,6 @@
     padding-block: 0.25rem;
   }
 
-  /* Cụm nút chat nổi: xếp ngang, nhỏ lại, nằm sát mép dưới để chừa chỗ đọc nội dung. */
-  .floating-contacts {
-    right: calc(env(safe-area-inset-right) + 0.75rem);
-    bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
-    flex-direction: row;
-    gap: 0.5rem;
-  }
-
-  .floating-contacts a {
-    height: 2.75rem;
-    width: 2.75rem;
-  }
 }
 
 /* Modal/dialog khi xoay ngang: giới hạn theo chiều cao khung nhìn và cho cuộn,

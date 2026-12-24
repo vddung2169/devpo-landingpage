@@ -60,8 +60,8 @@ export const PAYMENT_METHODS: PaymentMethodInfo[] = [
     id: "icloud",
     tab: "icloud",
     title: "Trả góp qua iCloud / MDM",
-    tags: ["Nhận nợ xấu, nợ chú ý", "Trả trước từ 50%"],
-    points: ["Không xét lịch sử tín dụng ngân hàng.", "Lãi 8%/tháng trên nợ gốc, kỳ hạn 1–6 tháng."],
+    tags: ["Chỉ áp dụng iPhone"],
+    points: ["Điều kiện, chi phí và tổng tiền phải trả: nhắn Zalo để được báo trước khi chốt."],
   },
   {
     id: "spaylater",
@@ -168,7 +168,11 @@ export const formatRate = (rate: number) => `${(rate * 100).toFixed(2)}%`;
 /* 2. Trả góp qua iCloud                                                        */
 /* -------------------------------------------------------------------------- */
 
-/** Lãi suất iCloud: 8%/tháng trên nợ gốc. */
+/** Câu hiển thị công khai cho hình thức iCloud / MDM: không đăng mức lãi lên web. */
+export const ICLOUD_CONTACT_NOTE =
+  "Hình thức này chỉ áp dụng cho iPhone. Nhắn Zalo để Dev Pồ báo điều kiện, chi phí và tổng tiền phải trả trước khi bạn quyết định.";
+
+/** Lãi suất iCloud: 8%/tháng trên nợ gốc. CHỈ dùng ở trang nội bộ (/noi-bo/tra-gop). */
 export const ICLOUD_MONTHLY_RATE = 0.08;
 
 /** Mức trả trước tối thiểu khi góp qua iCloud. */

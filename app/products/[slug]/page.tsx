@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Facebook, MessageCircle } from "lucide-react";
 
+import { RelatedProducts } from "@/app/components/related-products";
 import { Button } from "@/components/ui/button";
 import { Price } from "@/components/ds/price";
 import { Breadcrumbs } from "@/components/ds/breadcrumbs";
@@ -10,7 +12,6 @@ import { ProductInstallment } from "@/components/ds/product-installment";
 import {
   InstallmentBadge,
   ProductBadge,
-  SaleBadge,
   hasDiscount,
 } from "@/components/ds/product-badge";
 import {
@@ -18,16 +19,13 @@ import {
   breadcrumbSchema,
   productSchema,
 } from "@/components/seo/JsonLd";
+import { CONTACT } from "@/data/contact";
 import {
   categoryLabel,
   getProductBySlug,
   priceToNumber,
   products,
 } from "@/data/products";
-
-// Link Messenger dùng chung toàn site (trùng với floating-contacts)
-const MESSENGER_LINK =
-  "https://www.facebook.com/share/1H5cf45rLH/?mibextid=wwXIfr";
 
 function productSeoDescription(product: NonNullable<ReturnType<typeof getProductBySlug>>) {
   // iPad không liên quan tới sim ghép — dùng câu chốt riêng cho đúng ngữ cảnh
@@ -167,20 +165,19 @@ export default async function ProductDetailPage({
         ]}
       />
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="grid gap-8 md:grid-cols-2 md:gap-10 lg:gap-16">
         {/* --- Cột ảnh: nền xám, máy nằm trọn trong khung, không bị cắt --- */}
-        <div className="media-frame aspect-square w-full lg:sticky lg:top-24">
+        <div className="media-frame aspect-square w-full self-start md:sticky md:top-24 landscape:max-lg:max-h-[calc(100dvh-6rem)]">
           <Image
             src={product.image}
             alt={`${product.name} ${product.storage} chính hãng giá tốt tại Dev Pồ TP.HCM`}
             fill
             priority
-            sizes="(max-width: 1023px) 92vw, 46vw"
-            className="object-contain p-8 sm:p-12"
+            sizes="(max-width: 767px) 92vw, 46vw"
+            className="product-photo object-contain"
           />
           <div className="absolute left-4 top-4 flex flex-wrap gap-2">
             {product.badge && <ProductBadge label={product.badge} />}
-            {hasDiscount(product) && <SaleBadge />}
           </div>
         </div>
 
@@ -222,8 +219,8 @@ export default async function ProductDetailPage({
           </ul>
 
           {/* CTA — hai kênh chat chính của cửa hàng */}
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="flex-1">
+          <div className="flex flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
+            <Button asChild size="lg" className="flex-1 md:flex-none lg:flex-1">
               <a
                 href={product.zaloLink}
                 target="_blank"
@@ -233,8 +230,8 @@ export default async function ProductDetailPage({
                 Nhắn Zalo báo giá
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="flex-1">
-              <a href={MESSENGER_LINK} target="_blank" rel="noopener noreferrer">
+            <Button asChild size="lg" variant="outline" className="flex-1 md:flex-none lg:flex-1">
+              <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">
                 <Facebook className="size-5" aria-hidden="true" />
                 Chat Messenger
               </a>
@@ -260,6 +257,18 @@ export default async function ProductDetailPage({
               ))}
             </dl>
           </div>
+
+          <p className="text-caption text-muted-foreground">
+            Xem{" "}
+            <Link href="/chinh-sach/bao-hanh-doi-tra" className="font-medium text-foreground underline underline-offset-4">
+              bảo hành và đổi trả
+            </Link>
+            ,{" "}
+            <Link href="/chinh-sach/giao-hang-thanh-toan" className="font-medium text-foreground underline underline-offset-4">
+              giao hàng và thanh toán
+            </Link>
+            .
+          </p>
         </div>
       </div>
 
@@ -312,6 +321,8 @@ export default async function ProductDetailPage({
           <p>{product.description}</p>
         </div>
       </section>
+
+      <RelatedProducts product={product} />
     </main>
   );
 }

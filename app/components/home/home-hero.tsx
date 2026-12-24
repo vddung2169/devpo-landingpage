@@ -3,7 +3,6 @@ import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getProductBySlug, priceToNumber } from "@/data/products";
 import { COMPARE_MODELS, CONTACT } from "./home-data";
-import { Placeholder } from "./placeholder";
 import { PriceReceipt, type ReceiptModel } from "./price-receipt";
 
 /** Ghép giá Quốc tế với giá Lock cùng đời, đều lấy từ data/products.ts */
@@ -75,11 +74,7 @@ export function HomeHero() {
             </Button>
           </div>
           <p className="mt-5 text-caption text-muted-foreground">
-            Phản hồi trong giờ mở cửa{" "}
-            <Placeholder hint="thời gian phản hồi trung bình">
-              ~5 phút?
-            </Placeholder>{" "}
-            · Ship toàn quốc · Trả góp 0%
+            Mở cửa {CONTACT.hours} · Ship toàn quốc · Trả góp 0% qua thẻ tín dụng
           </p>
         </div>
 

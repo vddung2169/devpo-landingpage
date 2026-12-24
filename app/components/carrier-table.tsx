@@ -196,6 +196,7 @@ export function CarrierTable() {
   return (
     <Section id="carriers" tone="plain" containerClassName="max-w-4xl">
       <SectionHeader
+        as="h1"
         align="center"
         title="Danh sách mã IMSI nhà mạng iPhone Lock"
         description="Tra nhanh mã IMSI, GID1 và GID2 của từng nhà mạng để chọn đúng sim ghép."

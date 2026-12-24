@@ -131,8 +131,10 @@ export function GuideArticle({ guide }: { guide: Guide }) {
           </span>
           <span className="flex items-center gap-1.5">
             <Calendar className="size-4" aria-hidden="true" />
-            <time dateTime={guide.publishedAt}>
-              {formatDate(guide.publishedAt)}
+            {/* Bài đã sửa thì hiện ngày cập nhật, để khách biết nội dung còn mới */}
+            <time dateTime={guide.updatedAt}>
+              {guide.updatedAt !== guide.publishedAt && "Cập nhật "}
+              {formatDate(guide.updatedAt)}
             </time>
           </span>
           <span className="flex items-center gap-1.5">
