@@ -3691,7 +3691,7 @@ const derivedInputs: DerivedInput[] = [
     category: "ipad",
     badge: "Bán Chạy",
     priceFrom: "Từ 8.990.000đ",
-    priceOriginal: "1.990.000đ",
+    priceOriginal: "10.990.000đ",
     storage: "64GB / 256GB - Wifi / 4G",
     simType: "Bản Wi-Fi hoặc Wi-Fi + 5G (1 Nano SIM)",
     condition: "Hình thức 98-99%",
