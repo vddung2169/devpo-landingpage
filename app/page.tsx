@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { products } from "@/data/products";
 import { BuySteps } from "./components/home/buy-steps";
 import { CategoryBand } from "./components/home/category-band";
 import { Closing } from "./components/home/closing";
@@ -9,9 +10,12 @@ import { HomeHero } from "./components/home/home-hero";
 import { LockCompare } from "./components/home/lock-compare";
 import { ProductShowcase } from "./components/home/product-showcase";
 import { PromiseBand } from "./components/home/promise-band";
+import { RecentProducts } from "./components/recent-products";
 import { SaleGroupsBand } from "./components/sale-groups";
 import { ToolLinks } from "./components/home/tool-links";
 import { VideoPicks } from "./components/home/video-picks";
+
+const recentItems = products.map(({ slug, name, image, priceFrom }) => ({ slug, name, image, priceFrom }));
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -32,6 +36,7 @@ export default function Home() {
       <HomeHero />
       <PromiseBand />
       <CategoryBand />
+      <RecentProducts items={recentItems} className="container-page pt-section" />
       <ProductShowcase />
       <SaleGroupsBand />
       <LockCompare />

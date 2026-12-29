@@ -160,7 +160,7 @@ export function Header() {
               alt="Dev Pồ - Cửa hàng iPhone Lock, iPhone Quốc tế và iPad tại TP.HCM"
               width={137}
               height={56}
-              priority
+              loading="lazy" // chỉ hiện ở giao diện tối
               className="site-header-logo hidden h-7 w-auto dark:block"
             />
           </Link>

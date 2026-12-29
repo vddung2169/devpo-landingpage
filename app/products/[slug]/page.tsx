@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Facebook, MessageCircle } from "lucide-react";
 
+import { RecentProducts } from "@/app/components/recent-products";
 import { RelatedProducts } from "@/app/components/related-products";
 import { Button } from "@/components/ui/button";
 import { Price } from "@/components/ds/price";
@@ -26,6 +27,8 @@ import {
   priceToNumber,
   products,
 } from "@/data/products";
+
+const recentItems = products.map(({ slug, name, image, priceFrom }) => ({ slug, name, image, priceFrom }));
 
 function productSeoDescription(product: NonNullable<ReturnType<typeof getProductBySlug>>) {
   // iPad không liên quan tới sim ghép — dùng câu chốt riêng cho đúng ngữ cảnh
@@ -323,6 +326,8 @@ export default async function ProductDetailPage({
       </section>
 
       <RelatedProducts product={product} />
+
+      <RecentProducts items={recentItems} currentSlug={product.slug} className="mt-section" />
     </main>
   );
 }

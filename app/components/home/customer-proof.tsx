@@ -1,9 +1,6 @@
-import Image from "next/image";
-
-import { cn } from "@/lib/utils";
-import { CONTACT, FEEDBACK_PHOTOS, REVIEW_QUOTES } from "./home-data";
+import { CONTACT, REVIEW_QUOTES } from "./home-data";
 import { ArrowLink } from "./arrow-link";
-import styles from "./home.module.css";
+import { PhotoStrip } from "./photo-strip";
 
 /** Bằng chứng tin cậy: lời khách + link đánh giá Google Maps + dải ảnh khách chạy ngang 1 hàng. */
 export function CustomerProof() {
@@ -35,28 +32,7 @@ export function CustomerProof() {
 
       </div>
 
-      {/* Dải ảnh tràn hết bề ngang màn hình, chạy chậm, rê chuột thì dừng */}
-      <div className={cn("overflow-hidden", styles.marquee)}>
-        <ul className={styles.marqueeTrack}>
-          {[...FEEDBACK_PHOTOS, ...FEEDBACK_PHOTOS].map((file, i) => {
-            const isCopy = i >= FEEDBACK_PHOTOS.length;
-            return (
-              <li key={`${file}-${isCopy ? "b" : "a"}`} aria-hidden={isCopy || undefined} className="shrink-0 pr-4 md:pr-5">
-                <span className="relative block h-64 w-48 overflow-hidden rounded-xl bg-surface md:h-80 md:w-60">
-                  <Image
-                    src={`/feedback/${file}.JPG`}
-                    alt={isCopy ? "" : `Khách nhận máy tại Dev Pồ, ảnh ${(i % FEEDBACK_PHOTOS.length) + 1}`}
-                    fill
-                    sizes="(max-width: 767px) 192px, 240px"
-                    loading="lazy"
-                    className="object-cover"
-                  />
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <PhotoStrip />
     </section>
   );
 }

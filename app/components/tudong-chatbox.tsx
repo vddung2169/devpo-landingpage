@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Script from "next/script";
 
+import { whenQuiet } from "@/lib/when-quiet";
+
 // Chatbox TuDongChat — hiện trên mọi trang (gắn ở app/layout.tsx).
-// Tải chatbox.js sau khi trang tương tác được, rồi mới khởi tạo để không
-// chậm lần hiển thị đầu. Cờ window.__tudongChatInit tránh khởi tạo 2 lần.
+// Trang tải xong khoảng 3 giây và khách không đang cuộn thì mới tải chatbox.js,
+// để không giành mạng với nội dung và không làm khựng lúc cuộn. Cờ window.__tudongChatInit tránh khởi tạo 2 lần.
 const TUDONG_CHAT_ID = "gsJtZNz6NAJoBiQY5jYvC";
 
 declare global {
@@ -15,6 +18,10 @@ declare global {
 }
 
 export function TuDongChatbox() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => whenQuiet(() => setReady(true), 3000), []);
+  if (!ready) return null;
+
   return (
     <Script
       id="tudongchat-chatbox"

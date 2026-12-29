@@ -27,6 +27,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false, // chỉ dùng cho vài con số nhỏ, không giành mạng với font chính
   display: "swap",
 });
 

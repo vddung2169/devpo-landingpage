@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 
+import { useQueryFilters } from "@/lib/use-query-filters";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ds/section";
@@ -27,11 +28,22 @@ const availableLines = ipadLines.filter(
   (l) => l.value === "all" || ipadProducts.some((p) => p.ipadLine === l.value),
 );
 
+const DEFAULT_FILTERS = {
+  dong: "all" as LineFilter,
+  ketnoi: "all" as ConnectivityFilter,
+  dungluong: "all",
+  tinhtrang: "all",
+};
+const ALLOWED = {
+  dong: availableLines.map((l) => l.value),
+  ketnoi: ipadConnectivityFilters.map((f) => f.value),
+  dungluong: ipadStorageOptions,
+  tinhtrang: ipadConditionOptions,
+};
+
 export function IpadGrid() {
-  const [line, setLine] = useState<LineFilter>("all");
-  const [connectivity, setConnectivity] = useState<ConnectivityFilter>("all");
-  const [storage, setStorage] = useState<string>("all");
-  const [condition, setCondition] = useState<string>("all");
+  const [filters, setFilters] = useQueryFilters(DEFAULT_FILTERS, ALLOWED);
+  const { dong: line, ketnoi: connectivity, dungluong: storage, tinhtrang: condition } = filters;
   // Chỉ dùng cho mobile: từ breakpoint sm trở lên panel luôn mở (xem class bên dưới)
   const [showFilters, setShowFilters] = useState(false);
 
@@ -80,12 +92,7 @@ export function IpadGrid() {
 
   const hasFilter = activeLabels.length > 0;
 
-  const resetFilters = () => {
-    setLine("all");
-    setConnectivity("all");
-    setStorage("all");
-    setCondition("all");
-  };
+  const resetFilters = () => setFilters(DEFAULT_FILTERS);
 
   return (
     <Section id="danh-sach-ipad" tone="plain" size="sm">
@@ -153,28 +160,28 @@ export function IpadGrid() {
             label="Dòng máy"
             options={availableLines.map((l) => ({ value: l.value, label: l.label }))}
             active={line}
-            onChange={setLine}
+            onChange={(dong) => setFilters({ dong })}
           />
           <FilterChips
             showLabel
             label="Kết nối"
             options={ipadConnectivityFilters}
             active={connectivity}
-            onChange={setConnectivity}
+            onChange={(ketnoi) => setFilters({ ketnoi })}
           />
           <FilterChips
             showLabel
             label="Dung lượng"
             options={storageFilters}
             active={storage}
-            onChange={setStorage}
+            onChange={(dungluong) => setFilters({ dungluong })}
           />
           <FilterChips
             showLabel
             label="Tình trạng"
             options={conditionFilters}
             active={condition}
-            onChange={setCondition}
+            onChange={(tinhtrang) => setFilters({ tinhtrang })}
           />
         </div>
       </div>

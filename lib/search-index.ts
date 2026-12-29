@@ -7,8 +7,8 @@
 
 import { CONTACT } from "@/data/contact";
 import { policies } from "@/data/policies";
-import { products, categoryLabel, priceToNumber, type Product } from "@/data/products";
-import { modelName } from "@/lib/lock-savings";
+import { products, categoryLabel } from "@/data/products";
+import { productFields } from "@/lib/product-search";
 import {
   indexDoc,
   search,
@@ -157,16 +157,6 @@ const indexed: IndexedDoc<SearchDoc>[] = [];
 function add(doc: SearchDoc, fields: SearchFields) {
   searchIndex.push(doc);
   indexed.push(indexDoc(doc, fields));
-}
-
-/** Trường tìm kiếm của một máy. Tên luôn kèm Lock / Quốc tế, kể cả máy có tên không ghi. */
-export function productFields(p: Product): SearchFields {
-  return {
-    title: p.category === "ipad" ? p.name : `${modelName(p)} ${p.category === "lock" ? "Lock" : "Quốc tế"}`,
-    keywords: [p.storage, p.simType, p.condition, p.battery, ...(p.storageOptions ?? [])].join(" "),
-    body: [p.description, ...p.features].join(" "),
-    price: priceToNumber(p.priceFrom),
-  };
 }
 
 for (const p of products) {

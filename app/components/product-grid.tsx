@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { Section } from "@/components/ds/section";
 import { EmptyState, FilterChips, SearchField } from "@/components/ds/filters";
@@ -10,16 +10,22 @@ import {
   type ProductCategory,
 } from "@/data/products";
 import { indexDoc, search } from "@/lib/search-engine";
-import { productFields } from "@/lib/search-index";
+import { productFields } from "@/lib/product-search";
+import { useQueryFilters } from "@/lib/use-query-filters";
 import { ProductCard } from "./product-card";
 
 type Filter = ProductCategory | "all";
 
+const DEFAULT_FILTERS = { loai: "all" as Filter, tim: "" };
+const ALLOWED = { loai: productCategories.map((c) => c.value) };
+
 const productDocs = products.map((p) => indexDoc(p, productFields(p)));
 
 export function ProductGrid() {
-  const [activeCategory, setActiveCategory] = useState<Filter>("all");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [{ loai: activeCategory, tim: searchQuery }, setFilters] = useQueryFilters(
+    DEFAULT_FILTERS,
+    ALLOWED,
+  );
 
   const { items: filteredProducts, exact } = useMemo(() => {
     // Chưa gõ gì thì giữ thứ tự danh mục, có gõ thì máy khớp nhất đứng đầu
@@ -39,14 +45,14 @@ export function ProductGrid() {
           label="Lọc theo loại máy"
           options={productCategories}
           active={activeCategory}
-          onChange={setActiveCategory}
+          onChange={(loai) => setFilters({ loai })}
         />
 
         <SearchField
           label="Tìm kiếm sản phẩm"
           placeholder="Tìm iPhone, iPad…"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={(e) => setFilters({ tim: e.target.value })}
           className="md:max-w-xs"
         />
       </div>

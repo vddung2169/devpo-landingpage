@@ -82,8 +82,8 @@ export function ProductShowcase() {
           role="tabpanel"
           className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10 xl:grid-cols-4"
         >
-          {list.map((p, i) => (
-            <ProductCard key={p.slug} product={p} priority={i < 2} />
+          {list.map((p) => (
+            <ProductCard key={p.slug} product={p} />
           ))}
           <a
             href={CONTACT.zalo}
