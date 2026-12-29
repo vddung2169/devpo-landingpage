@@ -42,7 +42,7 @@ export function HomeHero() {
               className="size-2 rounded-full bg-success ring-4 ring-success/20"
               aria-hidden="true"
             />
-            iPhone Lock · iPhone Quốc tế · iPad, tại Tân Bình, TP.Hồ Chí Minh
+            iPhone Lock · Quốc tế · iPad tại Tân Bình, TP.HCM
           </p>
           <h1
             id="hero-title"
