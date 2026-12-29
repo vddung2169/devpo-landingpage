@@ -33,9 +33,9 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="overflow-hidden bg-surface py-[clamp(2.5rem,1.5rem+4vw,5.5rem)]"
+      className="overflow-hidden bg-surface py-[clamp(1.75rem,0.75rem+4vw,5.5rem)]"
     >
-      <div className="container-page grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div className="container-page grid items-center gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <p className="inline-flex items-center gap-2 text-caption font-medium text-muted-foreground">
             <span
@@ -46,17 +46,16 @@ export function HomeHero() {
           </p>
           <h1
             id="hero-title"
-            className="mt-5 text-[clamp(2.25rem,1.5rem+3vw,4.25rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-balance text-foreground"
+            className="mt-4 text-[clamp(2.25rem,1.5rem+3vw,4.25rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-balance text-foreground"
           >
             iPhone Lock, Quốc tế và iPad.
           </h1>
-          <p className="text-lead mt-6 max-w-xl text-pretty text-muted-foreground">
-            Dev Pồ bán song song ba dòng máy: iPhone Lock giá mềm, iPhone Quốc
-            tế, và iPad cũ đủ đời. Máy nào cũng được kiểm tra cùng bạn trước khi
-            nhận, máy Lock fix lỗi sim sóng trọn đời.
+          <p className="text-lead mt-4 max-w-xl lg:mt-6 text-pretty text-muted-foreground">
+            Máy nào cũng được kiểm tra cùng bạn trước khi nhận. Máy Lock fix lỗi
+            sim sóng trọn đời.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="xl" className="w-full sm:w-auto">
+          <div className="mt-6 grid min-[360px]:grid-cols-2 gap-2 sm:flex sm:gap-3 lg:mt-8">
+            <Button asChild size="xl" className="px-3 text-base sm:px-8">
               <a href={CONTACT.zalo} target="_blank" rel="noopener noreferrer">
                 Nhắn Zalo báo giá
               </a>
@@ -65,10 +64,10 @@ export function HomeHero() {
               asChild
               size="xl"
               variant="outline"
-              className="w-full sm:w-auto"
+              className="px-3 text-base has-[>svg]:px-3 sm:has-[>svg]:px-7"
             >
               <a href="#may">
-                Xem máy đang có
+                Xem máy
                 <ArrowDown className="size-5" aria-hidden="true" />
               </a>
             </Button>

@@ -51,7 +51,7 @@ function Price({
       className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-1", className)}
       {...props}
     >
-      <span className={cn("font-bold tracking-tight text-price", cls.now)}>
+      <span className={cn("font-bold tracking-tight tabular-nums text-price", cls.now)}>
         {value}
       </span>
 

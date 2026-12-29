@@ -3,11 +3,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { Price } from "@/components/ds/price";
-import {
-  InstallmentBadge,
-  ProductBadge,
-  hasDiscount,
-} from "@/components/ds/product-badge";
+import { ProductBadge } from "@/components/ds/product-badge";
 import {
   categoryLabel,
   ipadConnectivityLabel,
@@ -24,11 +20,12 @@ interface ProductCardProps {
 /**
  * Dòng thông số gọn hiển thị dưới tên máy.
  * iPhone: dung lượng · sim · pin. iPad: dung lượng · kết nối · Apple Pencil.
- * Tối đa 3 mục để dòng không bị xuống hàng trên màn 375px.
  */
 function getCardSpecs(product: Product): string[] {
   if (product.category !== "ipad") {
-    return [product.storage, product.simType, product.battery];
+    const specs = [product.storage, product.simType, product.battery];
+    // Tên máy Lock luôn có chữ "Lock"; chỉ ghi loại máy khi tên chưa nói rõ
+    return /lock|quốc tế/i.test(product.name) ? specs : [categoryLabel[product.category], ...specs];
   }
 
   const connectivity = product.connectivity
@@ -54,13 +51,12 @@ function getCardSpecs(product: Product): string[] {
  */
 export function ProductCard({ product, priority, className }: ProductCardProps) {
   const specs = getCardSpecs(product);
-  const discounted = hasDiscount(product);
 
   return (
     <Link
       href={`/products/${product.slug}`}
       className={cn(
-        "group flex flex-col rounded-media outline-none",
+        "group flex flex-col rounded-media outline-none transition-transform duration-150 active:scale-[0.98]",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
         className,
       )}
@@ -79,7 +75,7 @@ export function ProductCard({ product, priority, className }: ProductCardProps) 
 
         {/* Nhãn trạng thái — tối đa 2 nhãn để không che mất máy */}
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1">
-          {product.badge && <ProductBadge label={product.badge} />}
+          {product.badge && <ProductBadge label={product.badge} className="bg-background text-foreground" />}
         </div>
       </div>
 
@@ -89,7 +85,7 @@ export function ProductCard({ product, priority, className }: ProductCardProps) 
         </h3>
 
         <p className="text-caption text-muted-foreground">
-          {categoryLabel[product.category]} · {specs.join(" · ")}
+          {specs.join(" · ")}
         </p>
 
         <Price
@@ -99,9 +95,7 @@ export function ProductCard({ product, priority, className }: ProductCardProps) 
           className="mt-1"
         />
 
-        <div className="mt-auto pt-2">
-          <InstallmentBadge />
-        </div>
+        <p className="mt-auto text-caption text-muted-foreground">Trả góp 0% qua thẻ</p>
       </div>
     </Link>
   );

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, Facebook, MessageCircle } from "lucide-react";
+import { BatteryFull, CardSim, Check, ChevronRight, Facebook, HardDrive, MessageCircle, Sparkles, Wifi } from "lucide-react";
 
+import { ProductBuyBar } from "@/app/components/product-buy-bar";
 import { RecentProducts } from "@/app/components/recent-products";
 import { RelatedProducts } from "@/app/components/related-products";
 import { Button } from "@/components/ui/button";
@@ -11,9 +12,7 @@ import { Price } from "@/components/ds/price";
 import { Breadcrumbs } from "@/components/ds/breadcrumbs";
 import { ProductInstallment } from "@/components/ds/product-installment";
 import {
-  InstallmentBadge,
   ProductBadge,
-  hasDiscount,
 } from "@/components/ds/product-badge";
 import {
   JsonLd,
@@ -110,17 +109,17 @@ export default async function ProductDetailPage({
     return notFound();
   }
 
-  // Bảng thông số kỹ thuật hiển thị ở cột phải
+  // 4 thông số khách hỏi nhiều nhất, đặt ngay dưới giá
   const specs = [
-    { label: "Dung lượng", value: product.storage },
+    { icon: HardDrive, label: "Dung lượng", value: product.storage },
     // iPad bán theo bản Wi-Fi/Cellular nên gọi là "Kết nối" cho đúng
     {
+      icon: product.category === "ipad" ? Wifi : CardSim,
       label: product.category === "ipad" ? "Kết nối" : "Loại sim",
       value: product.simType,
     },
-    { label: "Tình trạng máy", value: product.condition },
-    { label: "Tình trạng pin", value: product.battery },
-    { label: "Danh mục", value: categoryLabel[product.category] },
+    { icon: Sparkles, label: "Tình trạng máy", value: product.condition },
+    { icon: BatteryFull, label: "Tình trạng pin", value: product.battery },
   ];
 
   const siteUrl = "https://www.devpo.vn";
@@ -156,11 +155,11 @@ export default async function ProductDetailPage({
   ]);
 
   return (
-    <main className="container-page py-section-sm">
+    <main className="container-page py-4 lg:py-section-sm">
       <JsonLd data={[productJsonLd, breadcrumbJsonLd]} />
 
       <Breadcrumbs
-        className="mb-block"
+        className="mb-4 lg:mb-block"
         items={[
           { label: "Trang chủ", href: "/" },
           { label: "Sản phẩm", href: "/products" },
@@ -168,7 +167,7 @@ export default async function ProductDetailPage({
         ]}
       />
 
-      <div className="grid gap-8 md:grid-cols-2 md:gap-10 lg:gap-16">
+      <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
         {/* --- Cột ảnh: nền xám, máy nằm trọn trong khung, không bị cắt --- */}
         <div className="media-frame aspect-square w-full self-start md:sticky md:top-24 landscape:max-lg:max-h-[calc(100dvh-6rem)]">
           <Image
@@ -180,7 +179,7 @@ export default async function ProductDetailPage({
             className="product-photo object-contain"
           />
           <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-            {product.badge && <ProductBadge label={product.badge} />}
+            {product.badge && <ProductBadge label={product.badge} className="bg-background text-foreground" />}
           </div>
         </div>
 
@@ -201,11 +200,40 @@ export default async function ProductDetailPage({
               original={product.priceOriginal}
               size="lg"
             />
-            <div>
-              <a href="#tra-gop" aria-label="Xem cách tính trả góp">
-                <InstallmentBadge />
+            <a href="#tra-gop" className="inline-flex min-h-11 items-center gap-1 self-start font-medium text-foreground underline underline-offset-4">
+              Trả góp 0% qua thẻ, tính thử
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <dl className="grid grid-cols-2 gap-2">
+            {specs.map(({ icon: Icon, label, value }) => (
+              <div key={label} className="flex flex-col gap-1 rounded-card bg-surface p-3.5 sm:p-4">
+                <Icon className="mb-1 size-5 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
+                <dt className="text-caption text-muted-foreground">{label}</dt>
+                <dd className="text-body font-semibold text-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* CTA — hai kênh chat chính của cửa hàng */}
+          <div className="flex flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
+            <Button asChild size="lg" className="sm:flex-1 md:flex-none xl:flex-1">
+              <a
+                href={product.zaloLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="size-5" aria-hidden="true" />
+                Nhắn Zalo báo giá
               </a>
-            </div>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="sm:flex-1 md:flex-none xl:flex-1">
+              <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">
+                <Facebook className="size-5" aria-hidden="true" />
+                Chat Messenger
+              </a>
+            </Button>
           </div>
 
           {/* Đặc điểm nổi bật */}
@@ -220,46 +248,6 @@ export default async function ProductDetailPage({
               </li>
             ))}
           </ul>
-
-          {/* CTA — hai kênh chat chính của cửa hàng */}
-          <div className="flex flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
-            <Button asChild size="lg" className="flex-1 md:flex-none lg:flex-1">
-              <a
-                href={product.zaloLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="size-5" aria-hidden="true" />
-                Nhắn Zalo báo giá
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="flex-1 md:flex-none lg:flex-1">
-              <a href={CONTACT.messenger} target="_blank" rel="noopener noreferrer">
-                <Facebook className="size-5" aria-hidden="true" />
-                Chat Messenger
-              </a>
-            </Button>
-          </div>
-
-          {/* Thông số nhanh */}
-          <div className="overflow-hidden rounded-media bg-surface">
-            <h2 className="px-5 py-3 text-h4 text-foreground">
-              Thông số nhanh
-            </h2>
-            <dl className="divide-y divide-border">
-              {specs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="flex items-center justify-between gap-4 px-5 py-3 text-body"
-                >
-                  <dt className="text-muted-foreground">{spec.label}</dt>
-                  <dd className="text-right font-medium text-foreground">
-                    {spec.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
 
           <p className="text-caption text-muted-foreground">
             Xem{" "}
@@ -328,6 +316,8 @@ export default async function ProductDetailPage({
       <RelatedProducts product={product} />
 
       <RecentProducts items={recentItems} currentSlug={product.slug} className="mt-section" />
+
+      <ProductBuyBar name={`${product.name} ${product.storage}`} price={product.priceFrom} zaloLink={product.zaloLink} />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { products } from "@/data/products";
+import { BudgetPicker } from "./components/home/budget-picker";
 import { BuySteps } from "./components/home/buy-steps";
 import { CategoryBand } from "./components/home/category-band";
 import { Closing } from "./components/home/closing";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 /**
  * Trang chủ — sắp theo hành trình mua máy:
- * hero + so giá → cam kết → 3 dòng máy → máy có sẵn → Lock hay Quốc tế →
+ * hero + so giá → cam kết → chọn theo tầm giá → 3 dòng máy → máy có sẵn → Lock hay Quốc tế →
  * cách mua → công cụ → khách hàng → video → hỏi đáp + cửa hàng → CTA.
  *
  * Header dùng chung toàn site (app/components/header.tsx). Trang chủ có footer
@@ -35,6 +36,7 @@ export default function Home() {
     <>
       <HomeHero />
       <PromiseBand />
+      <BudgetPicker />
       <CategoryBand />
       <RecentProducts items={recentItems} className="container-page pt-section" />
       <ProductShowcase />

@@ -28,10 +28,12 @@ export function ConditionalFooter() {
  * dưới 1024px là thanh dưới đáy, từ 1024px là nút nổi góc phải. Ẩn ở khu nội bộ.
  */
 export function ConditionalContacts() {
-  if (matches(usePathname(), "/noi-bo")) return null;
+  const pathname = usePathname();
+  if (matches(pathname, "/noi-bo")) return null;
   return (
     <>
-      <ContactDock />
+      {/* Trang từng máy có thanh mua riêng kèm giá (product-buy-bar.tsx) */}
+      {!pathname.startsWith("/products/") && <ContactDock />}
       <FloatingContacts />
     </>
   );
