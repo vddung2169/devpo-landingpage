@@ -17,6 +17,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
+import { CONTACT } from "@/data/contact";
 import { cn } from "@/lib/utils";
 import { OPEN_SEARCH_EVENT } from "./open-search-button";
 import {
@@ -75,16 +76,19 @@ export function GlobalSearch() {
     if (!open) setQuery("");
   }, [open]);
 
-  const results = useMemo(() => {
+  const { groups: results, exact } = useMemo(() => {
     const searching = query.trim().length > 0;
-    const docs = searching ? searchDocs(query, 12) : SUGGESTIONS;
+    const { items: docs, exact } = searching
+      ? searchDocs(query, 12)
+      : { items: SUGGESTIONS, exact: true };
     // docs đã xếp theo điểm, nên nhóm của kết quả đầu tiên là nhóm khớp nhất
     const order = searching ? [...new Set(docs.map((d) => d.type))] : GROUP_ORDER;
     // Gom theo loại để render thành từng nhóm có tiêu đề
-    return order.map((type) => ({
+    const groups = order.map((type) => ({
       type,
       items: docs.filter((d) => d.type === type),
     })).filter((g) => g.items.length > 0);
+    return { groups, exact };
   }, [query]);
 
   const handleSelect = useCallback(
@@ -133,8 +137,22 @@ export function GlobalSearch() {
             <span className="font-medium text-foreground">
               &ldquo;{query}&rdquo;
             </span>
-            .
+            .{" "}
+            <a
+              href={CONTACT.zalo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              Hỏi Dev Pồ qua Zalo
+            </a>
           </CommandEmpty>
+
+          {!exact && results.length > 0 && (
+            <p className="px-4 pt-3 text-xs text-muted-foreground">
+              Chưa có kết quả khớp hẳn. Đây là các kết quả gần nhất.
+            </p>
+          )}
 
           {results.map((group) => {
             const meta = TYPE_META[group.type];

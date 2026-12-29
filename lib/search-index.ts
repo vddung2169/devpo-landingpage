@@ -5,9 +5,17 @@
 // Dữ liệu build sẵn tại module-load nên tìm kiếm chạy tức thì, không cần API.
 // =============================================================================
 
-import { normalize } from "@/lib/normalize";
+import { CONTACT } from "@/data/contact";
 import { policies } from "@/data/policies";
-import { products, categoryLabel } from "@/data/products";
+import { products, categoryLabel, priceToNumber, type Product } from "@/data/products";
+import { modelName } from "@/lib/lock-savings";
+import {
+  indexDoc,
+  search,
+  type IndexedDoc,
+  type SearchFields,
+  type SearchOutcome,
+} from "@/lib/search-engine";
 import { guides, guideCategoryLabel, getGuidePath } from "@/data/guides";
 
 export type SearchDocType = "product" | "guide" | "page";
@@ -22,12 +30,10 @@ export interface SearchDoc {
   subtitle: string;
   /** Đường dẫn điều hướng khi chọn */
   href: string;
-  /** Chuỗi đã chuẩn hoá (không dấu) để so khớp — không hiển thị */
-  haystack: string;
 }
 
 // Các trang tĩnh quan trọng — để người dùng nhảy nhanh tới điểm đến
-const staticPages: Omit<SearchDoc, "haystack">[] = [
+const staticPages: SearchDoc[] = [
   {
     id: "page-home",
     type: "page",
@@ -55,6 +61,13 @@ const staticPages: Omit<SearchDoc, "haystack">[] = [
     title: "iPhone Quốc tế",
     subtitle: "Danh sách và giá iPhone Quốc tế đang bán",
     href: "/iphone-quoc-te",
+  },
+  {
+    id: "page-contact",
+    type: "page",
+    title: "Cửa hàng, địa chỉ và liên hệ",
+    subtitle: `${CONTACT.address} · ${CONTACT.phone}`,
+    href: "/#cua-hang",
   },
   {
     id: "page-meo",
@@ -128,88 +141,78 @@ const staticPages: Omit<SearchDoc, "haystack">[] = [
   },
 ];
 
-/** Xây một tài liệu tìm kiếm kèm haystack đã chuẩn hoá từ các trường liên quan. */
-function toDoc(
-  base: Omit<SearchDoc, "haystack">,
-  extraKeywords: string[] = [],
-): SearchDoc {
-  const haystack = normalize(
-    [base.title, base.subtitle, ...extraKeywords].join(" "),
-  );
-  return { ...base, haystack };
-}
+// Trang tĩnh: những chữ khách hay gõ mà tiêu đề và mô tả chưa có
+const pageKeywords: Record<string, string> = {
+  "page-contact": "liên hệ hotline số điện thoại zalo messenger bản đồ giờ mở cửa thu máy bán máy thu cũ đổi mới lên đời",
+  "page-fix-loi": "esim mất sóng no service sửa sim",
+  "page-imsi": "iccid mã sim",
+  "page-tools-tra-gop": "trả góp góp trả trước mirae spaylater tpbank",
+  "page-tools-tu-van-may": "chọn máy nên mua máy nào",
+};
 
 // Chỉ mục dựng sẵn 1 lần khi import module
-export const searchIndex: SearchDoc[] = [
-  ...products.map((p) =>
-    toDoc(
-      {
-        id: `product-${p.slug}`,
-        type: "product",
-        title: p.name,
-        subtitle: `${categoryLabel[p.category]} · ${p.storage} · ${p.priceFrom}`,
-        href: `/products/${p.slug}`,
-      },
-      [p.storage, p.simType, p.condition, p.description, ...p.features],
-    ),
-  ),
-  ...guides.map((g) =>
-    toDoc(
-      {
-        id: `guide-${g.slug}`,
-        type: "guide",
-        title: g.title,
-        subtitle: `${guideCategoryLabel[g.category]} · ${g.readingTime} phút đọc`,
-        href: getGuidePath(g),
-      },
-      [g.excerpt, ...g.tags],
-    ),
-  ),
-  ...staticPages.map((p) => toDoc(p)),
-  ...policies.map((p) =>
-    toDoc(
-      {
-        id: `policy-${p.slug}`,
-        type: "page",
-        title: p.title,
-        subtitle: p.summary,
-        href: `/chinh-sach/${p.slug}`,
-      },
-      ["chính sách"],
-    ),
-  ),
-];
+export const searchIndex: SearchDoc[] = [];
+const indexed: IndexedDoc<SearchDoc>[] = [];
 
-export interface SearchResult extends SearchDoc {
-  score: number;
+function add(doc: SearchDoc, fields: SearchFields) {
+  searchIndex.push(doc);
+  indexed.push(indexDoc(doc, fields));
 }
 
-/**
- * Lọc chỉ mục theo truy vấn (không phân biệt dấu). Mọi từ khoá đều phải xuất
- * hiện trong haystack (AND). Điểm số ưu tiên trùng ở tiêu đề và trùng đầu chuỗi
- * để kết quả liên quan nhất nổi lên trên.
- */
-export function searchDocs(query: string, limit = 8): SearchResult[] {
-  const q = normalize(query);
-  if (!q) return [];
-  const tokens = q.split(" ").filter(Boolean);
+/** Trường tìm kiếm của một máy. Tên luôn kèm Lock / Quốc tế, kể cả máy có tên không ghi. */
+export function productFields(p: Product): SearchFields {
+  return {
+    title: p.category === "ipad" ? p.name : `${modelName(p)} ${p.category === "lock" ? "Lock" : "Quốc tế"}`,
+    keywords: [p.storage, p.simType, p.condition, p.battery, ...(p.storageOptions ?? [])].join(" "),
+    body: [p.description, ...p.features].join(" "),
+    price: priceToNumber(p.priceFrom),
+  };
+}
 
-  const results: SearchResult[] = [];
-  for (const doc of searchIndex) {
-    if (!tokens.every((t) => doc.haystack.includes(t))) continue;
+for (const p of products) {
+  add(
+    {
+      id: `product-${p.slug}`,
+      type: "product",
+      title: p.name,
+      subtitle: `${categoryLabel[p.category]} · ${p.storage} · ${p.priceFrom}`,
+      href: `/products/${p.slug}`,
+    },
+    productFields(p),
+  );
+}
 
-    const title = normalize(doc.title);
-    let score = 0;
-    if (title === q) score += 100;
-    else if (title.startsWith(q)) score += 60;
-    else if (title.includes(q)) score += 40;
-    // thưởng thêm khi tiêu đề bắt đầu bằng từ khoá đầu tiên
-    if (tokens[0] && title.startsWith(tokens[0])) score += 15;
-    // ưu tiên nhẹ trang tĩnh & sản phẩm hơn bài viết dài
-    if (doc.type === "page") score += 5;
+for (const g of guides) {
+  add(
+    {
+      id: `guide-${g.slug}`,
+      type: "guide",
+      title: g.title,
+      subtitle: `${guideCategoryLabel[g.category]} · ${g.readingTime} phút đọc`,
+      href: getGuidePath(g),
+    },
+    { title: g.title, keywords: g.tags.join(" "), body: g.excerpt },
+  );
+}
 
-    results.push({ ...doc, score });
-  }
+for (const p of staticPages) {
+  add(p, { title: p.title, keywords: `${p.subtitle} ${pageKeywords[p.id] ?? ""}`, boost: 2 });
+}
 
-  return results.sort((a, b) => b.score - a.score).slice(0, limit);
+for (const p of policies) {
+  add(
+    {
+      id: `policy-${p.slug}`,
+      type: "page",
+      title: p.title,
+      subtitle: p.summary,
+      href: `/chinh-sach/${p.slug}`,
+    },
+    { title: p.title, keywords: "chính sách", body: p.summary, boost: 2 },
+  );
+}
+
+/** Tìm trên toàn bộ sản phẩm, bài viết và trang. exact = false: chỉ là kết quả gần nhất. */
+export function searchDocs(query: string, limit = 8): SearchOutcome<SearchDoc> {
+  return search(indexed, query, limit);
 }

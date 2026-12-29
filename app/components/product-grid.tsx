@@ -5,38 +5,32 @@ import { useMemo, useState } from "react";
 import { Section } from "@/components/ds/section";
 import { EmptyState, FilterChips, SearchField } from "@/components/ds/filters";
 import {
-  categoryLabel,
   productCategories,
   products,
   type ProductCategory,
 } from "@/data/products";
-import { normalize } from "@/lib/normalize";
+import { indexDoc, search } from "@/lib/search-engine";
+import { productFields } from "@/lib/search-index";
 import { ProductCard } from "./product-card";
 
 type Filter = ProductCategory | "all";
+
+const productDocs = products.map((p) => indexDoc(p, productFields(p)));
 
 export function ProductGrid() {
   const [activeCategory, setActiveCategory] = useState<Filter>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredProducts = useMemo(
-    () =>
-      products.filter((product) => {
-        const matchCategory =
-          activeCategory === "all" || product.category === activeCategory;
-
-        // Bỏ dấu và khoảng trắng: gõ "quoc te" hay "promax" đều ra máy
-        const target = normalize(
-          `${product.name} ${categoryLabel[product.category]} ${product.storage}`,
-        ).replace(/\s+/g, "");
-        const matchSearch = normalize(searchQuery)
-          .split(" ")
-          .every((term) => target.includes(term));
-
-        return matchCategory && matchSearch;
-      }),
-    [activeCategory, searchQuery],
-  );
+  const { items: filteredProducts, exact } = useMemo(() => {
+    // Chưa gõ gì thì giữ thứ tự danh mục, có gõ thì máy khớp nhất đứng đầu
+    const { items, exact } = searchQuery.trim()
+      ? search(productDocs, searchQuery)
+      : { items: products, exact: true };
+    return {
+      exact,
+      items: items.filter((p) => activeCategory === "all" || p.category === activeCategory),
+    };
+  }, [activeCategory, searchQuery]);
 
   return (
     <Section tone="plain" size="sm">
@@ -57,11 +51,17 @@ export function ProductGrid() {
         />
       </div>
 
+      {!exact && filteredProducts.length > 0 && (
+        <p className="mb-6 text-body text-muted-foreground">
+          Chưa có máy khớp hẳn với từ khoá này. Đây là các máy gần nhất.
+        </p>
+      )}
+
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
           {filteredProducts.map((product, index) => (
             <ProductCard
-              key={product.id}
+              key={product.slug}
               product={product}
               priority={index < 4}
             />

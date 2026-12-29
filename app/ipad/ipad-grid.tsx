@@ -184,7 +184,7 @@ export function IpadGrid() {
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((product, index) => (
             <ProductCard
-              key={product.id}
+              key={product.slug}
               product={product}
               priority={index < 4}
             />
