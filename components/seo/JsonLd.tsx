@@ -176,7 +176,7 @@ export function productSchema(p: ProductInput) {
           url: `${SITE_URL}/products/${p.slug}`,
           priceCurrency: "VND",
           price: p.priceFrom,
-          priceValidUntil: "2026-12-31", // TODO: cập nhật định kỳ
+          priceValidUntil: "2027-12-31", // TODO: cập nhật định kỳ
           itemCondition: `https://schema.org/${p.condition ?? "RefurbishedCondition"}`,
           availability: `https://schema.org/${p.availability ?? "InStock"}`,
           seller: { "@id": STORE_ID },
