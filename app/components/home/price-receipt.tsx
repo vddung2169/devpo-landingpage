@@ -81,7 +81,7 @@ export function PriceReceipt({ models }: { models: ReceiptModel[] }) {
         ))}
       </div>
 
-      <div key={runKey} className={cn("mt-5 grid grid-cols-[7.5rem_1fr] items-center gap-4 sm:grid-cols-[10rem_1fr]", !reduceMotion && styles.playing)}>
+      <div key={runKey} className={cn("mt-5 grid grid-cols-[5rem_minmax(0,1fr)] items-center min-[360px]:grid-cols-[7.5rem_1fr] gap-4 sm:grid-cols-[10rem_1fr]", !reduceMotion && styles.playing)}>
         <div className="relative aspect-square overflow-hidden rounded-lg bg-surface">
           <Image src={model.image} alt={`iPhone ${model.label} Lock`} fill sizes="160px" priority className={cn("object-cover", styles.blend, styles.phone)} />
         </div>

@@ -35,7 +35,7 @@ export function HomeHero() {
       aria-labelledby="hero-title"
       className="overflow-hidden bg-surface py-[clamp(1.75rem,0.75rem+4vw,5.5rem)]"
     >
-      <div className="container-page grid items-center gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div className="container-page grid grid-cols-[minmax(0,1fr)] items-center gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <p className="inline-flex items-center gap-2 text-caption font-medium text-muted-foreground">
             <span
