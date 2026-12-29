@@ -62,7 +62,7 @@ export function PriceReceipt({ models }: { models: ReceiptModel[] }) {
   return (
     <div className={cn("relative rounded-media bg-background px-5 pt-5 shadow-e3", styles.receipt)}>
       <h2 className="font-mono text-caption font-medium tracking-normal text-muted-foreground">Phiếu so giá · Lock hay Quốc tế?</h2>
-      <div role="radiogroup" aria-label="Chọn đời máy để so giá" onKeyDown={onKeyDown} className="mt-3 flex flex-wrap gap-1.5">
+      <div role="radiogroup" aria-label="Chọn đời máy để so giá" onKeyDown={onKeyDown} className="mt-3 grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-4 sm:flex sm:flex-wrap">
         {models.map((m, i) => (
           <button
             key={m.slug}
@@ -74,7 +74,7 @@ export function PriceReceipt({ models }: { models: ReceiptModel[] }) {
             aria-checked={i === index}
             tabIndex={i === index ? 0 : -1}
             onClick={() => select(i)}
-            className="min-h-9 rounded-full border border-border px-3.5 text-caption font-medium transition-colors hover:border-border-strong aria-checked:border-primary aria-checked:bg-primary aria-checked:text-primary-foreground"
+            className="min-h-9 whitespace-nowrap rounded-full border border-border px-1 text-[0.75rem] font-medium tracking-tight sm:px-3.5 sm:text-caption sm:tracking-normal transition-colors hover:border-border-strong aria-checked:border-primary aria-checked:bg-primary aria-checked:text-primary-foreground"
           >
             {m.label}
           </button>
