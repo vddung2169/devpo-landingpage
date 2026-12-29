@@ -73,7 +73,9 @@ export function HomeHero() {
             </Button>
           </div>
           <p className="mt-5 text-caption text-muted-foreground">
-            Mở cửa {CONTACT.hours} · Ship toàn quốc · Trả góp 0% qua thẻ tín dụng
+            {/* Bản ngắn cho điện thoại để nằm gọn một hàng */}
+            <span className="sm:hidden">Mở {CONTACT.hours.split(",")[0]} · Ship toàn quốc · Góp 0% qua thẻ</span>
+            <span className="max-sm:hidden">Mở cửa {CONTACT.hours} · Ship toàn quốc · Trả góp 0% qua thẻ tín dụng</span>
           </p>
         </div>
 
