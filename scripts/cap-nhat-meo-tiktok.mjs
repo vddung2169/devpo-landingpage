@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Cập nhật mục "Mẹo iPhone iPad" từ kênh TikTok @duc_dung2169.
+ * Cập nhật mục "Mẹo iPhone iPad" từ kênh TikTok @meohay.devpo (trước đây @duc_dung2169).
  *
  * TikTok không có API công khai để liệt kê video của một kênh, nên danh sách
  * link được giữ tay trong data/meo-iphone-links.json. Script này đọc từng link,
@@ -20,7 +20,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LINKS_FILE = path.join(ROOT, "data/meo-iphone-links.json");
-// Tiêu đề viết tay cho video mà câu mở đầu mô tả không hợp làm tiêu đề: { "<id>": "Tiêu đề" }
+// Sửa tay cho video mà mô tả không hợp làm tiêu đề, hoặc tự xếp nhầm nhóm:
+// { "<id>": "Tiêu đề" } hoặc { "<id>": { "title": "...", "category": "android" } }
 const TITLES_FILE = path.join(ROOT, "data/meo-iphone-tieu-de.json");
 const OUT_FILE = path.join(ROOT, "data/meo-iphone-videos.json");
 const COVER_DIR = path.join(ROOT, "public/meo-iphone");
@@ -75,6 +76,8 @@ function makeCategory(item) {
   return "iphone";
 }
 
+const fixedTitle = (v) => (typeof v === "string" ? v : v?.title);
+
 async function main() {
   const links = JSON.parse(await readFile(LINKS_FILE, "utf8"));
   const titles = await readFile(TITLES_FILE, "utf8").then(JSON.parse).catch(() => ({}));
@@ -115,9 +118,9 @@ async function main() {
       videos.push({
         id: item.id,
         url,
-        title: titles[item.id] ?? makeTitle(item.desc),
+        title: fixedTitle(titles[item.id]) ?? makeTitle(item.desc),
         description: item.desc.split("📍")[0].trim(),
-        category: makeCategory(item),
+        category: titles[item.id]?.category ?? makeCategory(item),
         cover: coverPath,
         views: Number(item.stats?.playCount ?? 0),
         duration: Number(item.video?.duration ?? 0),
