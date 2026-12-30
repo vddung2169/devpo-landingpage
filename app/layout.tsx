@@ -2,9 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Geist_Mono } from "next/font/google";
 import "./globals.css";
 // import { PromoBanner } from "./components/promo-banner"; // popup quảng cáo — đang tắt
-import { Header } from "./components/header";
-// Thanh chữ chạy (Ticker) đã bỏ khỏi giao diện mới — cam kết nằm ở dải đen trên trang chủ.
 import {
+  ConditionalHeader,
   ConditionalFooter,
   ConditionalContacts,
 } from "./components/conditional-chrome";
@@ -129,7 +128,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Header />
+          <ConditionalHeader />
 
           <main className="h-full">{children}</main>
 

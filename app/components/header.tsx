@@ -41,12 +41,13 @@ import { SALE_GROUPS, SALE_PITCH, SHOP_LINKS_PAGE } from "@/data/sale-groups";
 
 /** Liên kết chính — mua máy trước, nội dung sau. "/#..." nhảy tới khối trên trang chủ. */
 const NAV_LINKS = [
+  { href: "/tet-2027", label: "Tết 2027" },
   { href: "/iphonelock", label: "iPhone Lock" },
   { href: "/iphone-quoc-te", label: "iPhone Quốc tế" },
   { href: "/ipad", label: "iPad" },
   { href: "/guides", label: "Cẩm nang" },
-  // xlOnly: màn 1024–1279px không đủ chỗ, mục này chỉ hiện từ 1280px (vẫn có ở footer)
-  { href: "/meo-iphone-ipad", label: "Mẹo hay", xlOnly: true },
+  // xxlOnly: giữ thanh điều hướng rộng rãi ở 1280px (vẫn có sẵn ở footer và menu mobile)
+  { href: "/meo-iphone-ipad", label: "Mẹo hay", xxlOnly: true },
   { href: "/#cua-hang", label: "Cửa hàng" },
 ];
 
@@ -176,7 +177,7 @@ export function Header() {
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
                   "rounded-full px-2 py-2 text-body font-medium transition-colors xl:px-2.5",
-                  "xlOnly" in link && link.xlOnly && "hidden xl:inline-flex",
+                  "xxlOnly" in link && link.xxlOnly && "hidden 2xl:inline-flex",
                   isActive(link.href)
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground",

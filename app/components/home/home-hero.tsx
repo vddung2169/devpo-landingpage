@@ -1,4 +1,5 @@
-import { ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { getProductBySlug, priceToNumber } from "@/data/products";
@@ -37,6 +38,14 @@ export function HomeHero() {
     >
       <div className="container-page grid grid-cols-[minmax(0,1fr)] items-center gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
+          <Link
+            href="/tet-2027"
+            className="mb-4 inline-flex min-h-9 items-center gap-2 rounded-full border border-sale/25 bg-sale-soft px-3.5 py-1.5 text-caption font-semibold text-sale-ink transition-colors hover:border-sale/45"
+          >
+            <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
+            <span>Đón Tết Đinh Mùi 2027 · Mở bao lì xì và xem thiệp Xuân</span>
+            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+          </Link>
           <p className="inline-flex items-center gap-2 text-caption font-medium text-muted-foreground">
             <span
               className="size-2 rounded-full bg-success ring-4 ring-success/20"

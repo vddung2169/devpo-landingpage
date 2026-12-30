@@ -1,0 +1,293 @@
+/* ==========================================================================
+   TẾT ĐINH MÙI 2027 — DEV PỒ
+   Áp dụng:
+   - 3-tier OKLCH token system (Son mài đương đại Sài Gòn, tránh #000/#fff)
+   - Modern Web Guidance: CSS Scroll-Driven Animations (view-timeline),
+     Native <dialog> top-layer animation (@starting-style + allow-discrete),
+     content-visibility: auto cho phần dưới màn hình
+   - Nano Banana Parallax: shared 16:9 overscan stage & 3-plane depth
+   ========================================================================== */
+
+.tetRoot {
+  /* Semantic tokens riêng cho không gian lễ hội Sơn Mài Đương Đại */
+  --tet-lacquer: oklch(0.17 0.032 22);
+  --tet-lacquer-deep: oklch(0.125 0.025 20);
+  --tet-lacquer-elevated: oklch(0.22 0.038 24);
+  --tet-silk: oklch(0.972 0.012 80);
+  --tet-silk-soft: oklch(0.942 0.016 76);
+  --tet-silk-card: oklch(0.988 0.007 82);
+  --tet-vermilion: oklch(0.47 0.175 26);
+  --tet-vermilion-hover: oklch(0.41 0.175 26);
+  --tet-vermilion-soft: oklch(0.935 0.032 28);
+  --tet-gold: oklch(0.82 0.13 84);
+  --tet-gold-ink: oklch(0.46 0.115 72);
+  --tet-gold-soft: oklch(0.94 0.04 82);
+  --tet-ink: oklch(0.21 0.016 26);
+  --tet-ink-muted: oklch(0.45 0.016 32);
+  --tet-ivory: oklch(0.965 0.014 82);
+  --tet-ivory-muted: oklch(0.82 0.02 74);
+  --tet-border: oklch(0.875 0.018 70);
+  --tet-border-dark: oklch(0.32 0.035 28);
+  --tet-focus: oklch(0.76 0.14 82);
+
+  background-color: var(--tet-silk);
+  color: var(--tet-ink);
+  overflow-x: clip;
+}
+
+.tetRoot ::selection {
+  background-color: var(--tet-vermilion);
+  color: var(--tet-ivory);
+}
+
+.tetRoot :focus-visible {
+  outline: 2px solid var(--tet-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Corner Header (ẩn ở p = 0 theo nano-banana-parallax) ---------- */
+.cornerHeader {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s;
+}
+
+.cornerHeaderVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.cornerHeaderInner {
+  pointer-events: none;
+}
+
+.cornerHeaderInteractive {
+  pointer-events: auto;
+}
+
+/* ---------- Hero Stage (một khung nền thống nhất sắc nét, không di chuyển khi hover) ---------- */
+.heroSection {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  background-color: var(--tet-lacquer-deep);
+  color: var(--tet-ivory);
+}
+
+.stageFrame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.planeBase {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.titleLayer {
+  position: relative;
+  z-index: 20;
+}
+
+.watermarkYear {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Trên mobile hẹp: tăng lớp phủ tối phía sau chữ để tương phản luôn đạt chuẩn WCAG AA (>= 4.5:1). */
+@media (max-width: 767px) {
+  .copyVeil {
+    z-index: 16;
+    background: linear-gradient(
+      to bottom,
+      oklch(0.11 0.025 20 / 0.78) 0%,
+      oklch(0.11 0.025 20 / 0.62) 55%,
+      oklch(0.11 0.025 20 / 0.88) 100%
+    );
+  }
+}
+
+/* Lớp phủ mềm phía sau khối chữ để đảm bảo tương phản WCAG >= 4.5:1 trên mọi màn hình */
+.copyVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 72% at 32% 42%,
+      oklch(0.11 0.025 20 / 0.72) 0%,
+      oklch(0.11 0.025 20 / 0.34) 55%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      oklch(0.11 0.025 20 / 0.56) 0%,
+      oklch(0.11 0.025 20 / 0.14) 48%,
+      oklch(0.11 0.025 20 / 0.78) 100%
+    );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 35;
+}
+
+.monumentalTitle {
+  font-size: clamp(2.85rem, min(9.5vw, 13dvh), 7.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@keyframes tet-scroll-reveal {
+  from {
+    opacity: 0.25;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .scrollReveal {
+    animation: tet-scroll-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 26%;
+  }
+}
+
+/* ---------- Performance: content-visibility cho phần dưới màn hình ---------- */
+.deferredBand {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+/* ---------- Tabular numerals cho đồng hồ đếm ngược và giá tiền ---------- */
+.tabularNums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Modern Web Guidance: Native <dialog> Top-Layer Animation ---------- */
+.lixiDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  border-radius: 1.25rem;
+  border: 1px solid var(--tet-border-dark);
+  background-color: var(--tet-lacquer);
+  color: var(--tet-ivory);
+  padding: 0;
+  box-shadow: 0 24px 64px oklch(0.06 0.02 20 / 0.65);
+
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Khai báo rời sau transition để không bị reset trên trình duyệt cũ */
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lixiDialog {
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+.lixiDialog::backdrop {
+  background-color: oklch(0.08 0.02 20 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.lixiDialog[open]:not([data-closing]) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lixiDialog[open]:not([data-closing]) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+}
+
+.lixiDialog[open]:not([data-closing])::backdrop {
+  background-color: oklch(0.08 0.02 20 / 0.72);
+  backdrop-filter: blur(6px);
+
+  @starting-style {
+    background-color: oklch(0.08 0.02 20 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* ---------- Finale Multi-Plane Backdrop ---------- */
+.finaleSection {
+  position: relative;
+  overflow: clip;
+  background-color: var(--tet-lacquer-deep);
+  color: var(--tet-ivory);
+}
+
+.finaleVeil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    oklch(0.125 0.025 20 / 0.86) 0%,
+    oklch(0.125 0.025 20 / 0.68) 55%,
+    oklch(0.125 0.025 20 / 0.92) 100%
+  );
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scrollReveal {
+    animation: none !important;
+    transform: none !important;
+    translate: 0 0 !important;
+    opacity: 1 !important;
+  }
+
+  .lixiDialog,
+  .lixiDialog::backdrop,
+  .cornerHeader {
+    transition-duration: 0.08s;
+  }
+}
